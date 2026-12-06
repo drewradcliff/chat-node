@@ -19,13 +19,13 @@ All pins are defined in one place, [`main/board_pins.h`](main/board_pins.h).
 
 | function | part | port / pins |
 |---|---|---|
-| Microphone | TDK ICS-43434, LR = GND (left slot) | I2S0 RX: SCK GPIO11, WS GPIO13, SD GPIO14 |
+| Microphone | TDK T3902 (PDM), SELECT = GND | I2S0 PDM RX: clock GPIO11, data GPIO14 |
 | Amplifier | MAX98357A → 4 Ω 3 W speaker, 5 V | I2S1 TX: DIN GPIO5, BCLK GPIO6, LRCLK GPIO7; SD_MODE GPIO4 |
 | Main button | key switch to GND | GPIO15 (internal pull-up, active low) |
 | Status LED | SK6812MINI-E via 74AHCT1G125 | GPIO16 (RMT) |
 | USB | native USB-Serial-JTAG | GPIO19 D-, GPIO20 D+ (only console and programming port) |
 | BOOT / RESET | development buttons | GPIO0 / EN |
-| Spare, unconnected | | GPIO8, 9, 10, 12, 17, 18 |
+| Spare, unconnected | | GPIO8, 9, 10, 12, 13, 17, 18 |
 
 GPIO35/36/37 belong to the octal PSRAM. UART0 (GPIO43/44) is not brought out:
 the native USB port is the only console.
@@ -52,11 +52,13 @@ Notes that affect firmware and bring-up:
   Espressif's ESP32-S3-DevKitC-1). Firmware never touches GPIO0.
 - **RESET and BOOT buttons** are on the component side of the board and can be
   reached once the enclosure base is removed.
-- **Microphone:** the ICS-43434 needs a continuous SCK and a sample rate of
-  23–51.6 kHz. The firmware always clocks it at 48 kHz (SCK 3.072 MHz) and
-  decimates to the wire rate, so 16 kHz sessions don't push it out of normal
-  mode. The first 100 ms after the clocks start are discarded (start-up is
-  about 85 ms).
+- **Microphone:** the T3902 is a PDM microphone: one clock line, one data
+  line. The ESP32-S3 can receive PDM only on I2S0 and converts it to 16-bit
+  PCM itself. The firmware always clocks the mic at 3.072 MHz (48 kHz × 64,
+  inside its 1.0–3.3 MHz standard mode) and decimates to the wire rate, so
+  16 kHz sessions don't drop it into low-power mode. The first 100 ms after
+  the clock starts are discarded. The data line has no pull resistor, as the
+  datasheet asks.
 
 ## Build
 
@@ -170,9 +172,12 @@ Each step uses only what the steps before it proved. Steps 1–5 need no network
    reset. If `status` later shows `last reset: brownout`, the supply is too weak.
 5. **Microphone.** `miclevel 10`. A quiet room should read around −70 to −55 dBFS
    RMS; talking at 30 cm, around −35 to −20 dBFS; a clap near the mic peaks
-   near 0 dBFS. Silence reading −96 dBFS means no data (check SCK/WS/SD and that
-   the ICS-43434 is powered); a steady reading near full scale means the wrong
-   slot or format. Adjust `CONFIG_CHAT_NODE_MIC_GAIN_SHIFT` (6 dB per step;
+   near 0 dBFS. Silence reading −96 dBFS means no data (check the clock and data
+   lines and that the T3902 is powered). Silence, noise or a steady reading
+   near full scale with the wiring good means the wrong clock half: change
+   `MIC_PDM_SLOT` in `main/board_pins.h` to `I2S_PDM_SLOT_LEFT` and rebuild.
+   The level out of the chip's PDM filter is not known yet, so expect to tune
+   the gain. Adjust `CONFIG_CHAT_NODE_MIC_GAIN_SHIFT` (6 dB per step;
    the gateway can also set `mic_gain_shift`).
 6. **Local loopback.** `loopback 3`, speak during the 3 s, then hear it back.
    It should be clear, at the right pitch (a wrong pitch means a sample-rate

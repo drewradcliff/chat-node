@@ -4,7 +4,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/semphr.h"
-#include "driver/i2s_std.h"
+#include "driver/i2s_pdm.h"
 #include "esp_check.h"
 #include "esp_log.h"
 #include "esp_heap_caps.h"
@@ -18,7 +18,8 @@ static const char *TAG = "audio_in";
 
 #define MIC_FRAME       (AUDIO_MIC_RATE * AUDIO_FRAME_MS / 1000)   // 960 samples
 #define NTAPS           47
-// ICS-43434 start-up is ~85 ms after clocks start; output before that is junk.
+// The T3902 starts within 20 ms of the clock; the ESP32's PDM filter also needs
+// time to settle, so the first 100 ms are dropped.
 #define WARMUP_FRAMES   (100 / AUDIO_FRAME_MS)
 #define MB_FRAMES       (CONFIG_CHAT_NODE_MIC_QUEUE_MS / AUDIO_FRAME_MS)
 #define MB_BYTES        (MB_FRAMES * (sizeof(mic_frame_t) + sizeof(size_t)))
@@ -28,7 +29,7 @@ static MessageBufferHandle_t s_mb;
 static StaticMessageBuffer_t s_mb_struct;
 
 // Hot-path buffers: static, never allocated per frame.
-static int32_t s_raw[MIC_FRAME];
+static int16_t s_raw[MIC_FRAME];
 static float s_fir[NTAPS - 1 + MIC_FRAME];
 static float s_taps[NTAPS];
 static mic_frame_t s_msg;
@@ -80,21 +81,22 @@ static esp_err_t rx_init(void)
     chan_cfg.dma_frame_num = 240;   // 5 ms per descriptor at 48 kHz
     ESP_RETURN_ON_ERROR(i2s_new_channel(&chan_cfg, NULL, &s_rx), TAG, "new channel");
 
-    i2s_std_config_t std_cfg = {
-        .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(AUDIO_MIC_RATE),
-        // 24-bit data in 32-bit slots, Philips I2S, BCLK = 64 fs = 3.072 MHz.
-        .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO),
+    // PDM receive with the chip's own PDM-to-PCM filter: 16-bit mono samples.
+    // Down-sampling by 64 (I2S_PDM_DSR_8S) makes the mic clock
+    // 64 x 48 kHz = 3.072 MHz, inside the T3902's standard mode (1.0-3.3 MHz).
+    // I2S_PDM_DSR_16S would double it and push the mic out of range.
+    i2s_pdm_rx_config_t pdm_cfg = {
+        .clk_cfg = I2S_PDM_RX_CLK_DEFAULT_CONFIG(AUDIO_MIC_RATE),
+        .slot_cfg = I2S_PDM_RX_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO),
         .gpio_cfg = {
-            .mclk = I2S_GPIO_UNUSED,
-            .bclk = PIN_MIC_SCK,
-            .ws = PIN_MIC_WS,
-            .dout = I2S_GPIO_UNUSED,
+            .clk = PIN_MIC_SCK,
             .din = PIN_MIC_SD,
-            .invert_flags = { .mclk_inv = false, .bclk_inv = false, .ws_inv = false },
+            .invert_flags = { .clk_inv = false },
         },
     };
-    std_cfg.slot_cfg.slot_mask = I2S_STD_SLOT_LEFT;   // LR pin tied to GND
-    ESP_RETURN_ON_ERROR(i2s_channel_init_std_mode(s_rx, &std_cfg), TAG, "init std");
+    pdm_cfg.clk_cfg.dn_sample_mode = I2S_PDM_DSR_8S;
+    pdm_cfg.slot_cfg.slot_mask = MIC_PDM_SLOT;
+    ESP_RETURN_ON_ERROR(i2s_channel_init_pdm_rx_mode(s_rx, &pdm_cfg), TAG, "init pdm rx");
     return i2s_channel_enable(s_rx);
 }
 
@@ -175,7 +177,7 @@ static void audio_in_task(void *arg)
         }
 
         for (int i = 0; i < MIC_FRAME; i++) {
-            float x = (float)(s_raw[i] >> 8);          // 24-bit signed, MSB aligned
+            float x = (float)s_raw[i] * 256.0f;        // 16-bit PCM, lifted to the 24-bit scale used below
             float y = x - x1 + a * y1;
             x1 = x;
             y1 = y;

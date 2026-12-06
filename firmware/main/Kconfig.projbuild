@@ -26,7 +26,7 @@ menu "chat-node"
             range 0 8
             default 3
             help
-                Applied when converting the mic's 24-bit samples to 16-bit.
+                Applied to the mic samples on their way to the 16-bit wire format.
 
         config CHAT_NODE_MIC_HPF_HZ
             int "Mic DC-blocking high-pass corner (Hz)"

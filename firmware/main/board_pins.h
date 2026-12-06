@@ -7,17 +7,22 @@
 //   GPIO19/20  native USB D-/D+: the only console and programming port
 //   GPIO35-37  octal PSRAM
 // UART0 (GPIO43/44) is not brought out on this board.
-// Spare, unconnected: GPIO8, GPIO9, GPIO10, GPIO12, GPIO17, GPIO18.
+// Spare, unconnected: GPIO8, GPIO9, GPIO10, GPIO12, GPIO13, GPIO17, GPIO18.
 #pragma once
 
 #include "driver/gpio.h"
 #include "driver/i2s_types.h"
 
-// Microphone: TDK ICS-43434, I2S0 RX only, LR tied to GND -> data in LEFT slot.
+// Microphone: TDK T3902 (PDM), clock and data only. PDM receive exists only on
+// I2S0 of the ESP32-S3, so the mic must stay on this port.
+// SELECT is tied to GND: the mic drives DATA while the clock is low ("DATA1",
+// which TDK calls the right channel). If `miclevel` reads silence or noise at
+// first bring-up, change MIC_PDM_SLOT to I2S_PDM_SLOT_LEFT: vendors and the
+// ESP-IDF do not all name the two clock halves the same way.
 #define MIC_I2S_PORT        I2S_NUM_0
-#define PIN_MIC_SCK         GPIO_NUM_11
-#define PIN_MIC_WS          GPIO_NUM_13
-#define PIN_MIC_SD          GPIO_NUM_14
+#define PIN_MIC_SCK         GPIO_NUM_11     // PDM clock
+#define PIN_MIC_SD          GPIO_NUM_14     // PDM data
+#define MIC_PDM_SLOT        I2S_PDM_SLOT_RIGHT
 
 // Amplifier: MAX98357A, I2S1 TX only, no MCLK.
 #define AMP_I2S_PORT        I2S_NUM_1

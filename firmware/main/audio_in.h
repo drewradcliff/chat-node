@@ -1,6 +1,6 @@
-// Microphone capture. Owns I2S0 (RX) and the "audio_in" task.
+// Microphone capture. Owns I2S0 (PDM RX) and the "audio_in" task.
 //
-// The task always runs (the ICS-43434 needs SCK to stay awake), converts each
+// The task always runs (the T3902 sleeps when its clock stops), converts each
 // 20 ms block to 16-bit mono at the wire rate and, when app_state allows it,
 // posts it to the mic message buffer that the WebSocket sender drains.
 #pragma once
