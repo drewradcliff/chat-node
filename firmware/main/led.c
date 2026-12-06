@@ -28,11 +28,14 @@ static const led_style_t LED_TABLE[LED_STATE_COUNT] = {
     [LED_GATEWAY_CONNECTING] = { 255, 200,   0, PAT_BLINK,   500  },  // yellow blink
     [LED_IDLE]               = {   0,  80,   0, PAT_SOLID,   0    },  // dim green
     [LED_LISTENING]          = {   0,  60, 255, PAT_SOLID,   0    },  // blue
+    [LED_FOLLOW_UP]          = {   0,  60, 255, PAT_BREATHE, 2000 },  // blue, slow breathing
     [LED_THINKING]           = { 160,   0, 255, PAT_BREATHE, 1200 },  // purple breathing
     [LED_SPEAKING]           = {   0, 220, 200, PAT_BREATHE, 600  },  // cyan breathing
     [LED_MUTED]              = { 255,   0,   0, PAT_SOLID,   0    },  // red
     [LED_ERROR]              = { 255,   0,   0, PAT_BLINK,   250  },  // red fast blink
     [LED_FACTORY_RESET]      = { 255, 255, 255, PAT_BLINK,   150  },  // white strobe
+    [LED_HOLD_ARMED]         = { 255, 255, 255, PAT_SOLID,   0    },  // white: release to toggle mute
+    [LED_RESET_ARMED]        = { 255,   0,   0, PAT_BLINK,   100  },  // red strobe: release to erase
 };
 
 static led_strip_handle_t s_strip;

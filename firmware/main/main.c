@@ -8,12 +8,15 @@
 #include "app_state.h"
 #include "audio_in.h"
 #include "audio_out.h"
-#include "button.h"
+#include "aec_ref.h"
+#include "conversation.h"
+#include "front_end.h"
 #include "console_cmds.h"
 #include "led.h"
 #include "net.h"
 #include "protocol.h"
 #include "storage.h"
+#include "touch.h"
 #include "ws_client.h"
 
 static const char *TAG = "main";
@@ -23,6 +26,7 @@ void app_set_mic_muted(bool muted, const char *source)
     app_state_set_muted(muted);     // first: stops audio leaving at once
     ESP_LOGI(TAG, "mic %s (%s)", muted ? "MUTED" : "unmuted", source);
     protocol_send_mic_mute(muted, source);
+    conversation_mute_changed(muted);   // wake word off/on, ends a listening turn
     storage_set_muted(muted);
 }
 
@@ -33,36 +37,35 @@ void app_factory_reset(void)
     esp_restart();
 }
 
-static void on_button(button_event_t ev, uint32_t duration_ms)
+static void on_touch(touch_event_t ev, uint32_t duration_ms)
 {
-    static const char *const names[] = {
-        [BUTTON_PRESS] = "press", [BUTTON_RELEASE] = "release", [BUTTON_LONG_PRESS] = "long_press",
-        [BUTTON_DOUBLE_PRESS] = "double_press", [BUTTON_RESET_WARNING] = "reset_warning",
-        [BUTTON_RESET_CANCEL] = "reset_cancel", [BUTTON_FACTORY_RESET] = "factory_reset",
-    };
-    ESP_LOGI(TAG, "button %s %u ms", names[ev], (unsigned)duration_ms);
+    ESP_LOGI(TAG, "touch %s %u ms", touch_event_name(ev), (unsigned)duration_ms);
     switch (ev) {
-    case BUTTON_PRESS:
-        protocol_send_button("press", 0);
+    case TOUCH_EV_DOWN:
         break;
-    case BUTTON_RELEASE:
-        protocol_send_button("release", duration_ms);
+    case TOUCH_EV_TAP:
+        conversation_tap();
         break;
-    case BUTTON_DOUBLE_PRESS:
-        protocol_send_button("double_press", 0);
+    case TOUCH_EV_HOLD_ARMED:
+        app_state_set_touch_hint(TOUCH_HINT_HOLD_ARMED);
         break;
-    case BUTTON_LONG_PRESS:
-        app_set_mic_muted(!app_state_muted(), "button");
-        protocol_send_button("long_press", duration_ms);
+    case TOUCH_EV_HOLD:
+        app_state_set_touch_hint(TOUCH_HINT_NONE);
+        app_set_mic_muted(!app_state_muted(), "touch");
         break;
-    case BUTTON_RESET_WARNING:
-        ESP_LOGW(TAG, "keep holding to factory-reset stored credentials");
-        app_state_set_reset_warning(true);
+    case TOUCH_EV_RESET_WARNING:
+        ESP_LOGW(TAG, "keep touching to factory-reset stored credentials (release at 10-15 s to confirm)");
+        app_state_set_touch_hint(TOUCH_HINT_RESET_WARNING);
         break;
-    case BUTTON_RESET_CANCEL:
-        app_state_set_reset_warning(false);
+    case TOUCH_EV_RESET_ARMED:
+        ESP_LOGW(TAG, "release NOW to erase stored credentials");
+        app_state_set_touch_hint(TOUCH_HINT_RESET_ARMED);
         break;
-    case BUTTON_FACTORY_RESET:
+    case TOUCH_EV_RESET_CANCEL:
+    case TOUCH_EV_STUCK:
+        app_state_set_touch_hint(TOUCH_HINT_NONE);
+        break;
+    case TOUCH_EV_FACTORY_RESET:
         app_factory_reset();
         break;
     }
@@ -70,7 +73,12 @@ static void on_button(button_event_t ev, uint32_t duration_ms)
 
 static void on_playback_done(void)
 {
-    protocol_send_playback_done();
+    conversation_playback_done();   // audio task: only queues an event
+}
+
+static void on_wake_word(void)
+{
+    conversation_wake_word();       // afe task: only queues an event
 }
 
 void app_main(void)
@@ -87,6 +95,9 @@ void app_main(void)
     app_state_init(storage_get_muted(), full_duplex, CONFIG_CHAT_NODE_SAMPLE_RATE);
     ESP_LOGI(TAG, "device id %s", storage_device_id());
 
+    // The echo-reference ring must exist before audio_out starts pushing.
+    ESP_ERROR_CHECK(aec_ref_init());
+    aec_ref_set_trim_us(storage_get_tuning(STORAGE_KEY_AEC_DELAY, CONFIG_CHAT_NODE_AEC_REF_DELAY_US));
     // Amp pin is driven low inside audio_out_init before anything else plays.
     ESP_ERROR_CHECK(audio_out_init(brownout));
     audio_out_set_volume(storage_get_volume(CONFIG_CHAT_NODE_DEFAULT_VOLUME), false);
@@ -95,8 +106,19 @@ void app_main(void)
     if (led_init() != ESP_OK) {
         ESP_LOGE(TAG, "LED unavailable, continuing without it");
     }
+    // The front end comes up before audio_in so audio_in knows from its first
+    // block whether to feed the AFE or send the plain mic. Without it (no model
+    // partition, out of memory) the device runs on: touch still works.
+    esp_err_t fe = front_end_init(on_wake_word);
+    if (fe != ESP_OK) {
+        ESP_LOGE(TAG, "audio front end unavailable (%s): no wake word, no echo cancellation",
+                 esp_err_to_name(fe));
+    }
     ESP_ERROR_CHECK(audio_in_init());
-    ESP_ERROR_CHECK(button_init(on_button));
+    ESP_ERROR_CHECK(conversation_init());
+    if (touch_init(on_touch) != ESP_OK) {
+        ESP_LOGE(TAG, "touch pad unavailable");    // keep running: wake word and console still work
+    }
     ESP_ERROR_CHECK(net_init());
     ESP_ERROR_CHECK(ws_client_start());
     if (console_start() != ESP_OK) {

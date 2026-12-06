@@ -1,5 +1,6 @@
 #include <stdatomic.h>
 #include <string.h>
+#include "sdkconfig.h"
 #include "app_state.h"
 
 static atomic_int s_link = LINK_BOOTING;
@@ -7,7 +8,10 @@ static atomic_int s_conv = CONV_IDLE;
 static atomic_bool s_fault;
 static atomic_bool s_muted;
 static atomic_bool s_full_duplex;
-static atomic_bool s_reset_warning;
+static atomic_int s_touch_hint;
+static atomic_bool s_follow_up;
+static _Atomic uint32_t s_turn;
+static _Atomic uint32_t s_follow_up_ms = CONFIG_CHAT_NODE_FOLLOW_UP_MS;
 static _Atomic uint32_t s_epoch;
 static _Atomic uint32_t s_rate = 24000;
 
@@ -39,13 +43,28 @@ void app_state_set_link(link_state_t s)
     atomic_store(&s_link, (int)s);
     if (s != LINK_READY) {
         atomic_store(&s_conv, CONV_IDLE);
+        atomic_store(&s_follow_up, false);
     }
 }
 
 link_state_t app_state_link(void) { return (link_state_t)atomic_load(&s_link); }
 
-void app_state_set_conv(conv_state_t s) { atomic_store(&s_conv, (int)s); }
+void app_state_set_conv(conv_state_t s)
+{
+    if (s != CONV_LISTENING) {
+        atomic_store(&s_follow_up, false);
+    }
+    atomic_store(&s_conv, (int)s);
+}
+
 conv_state_t app_state_conv(void) { return (conv_state_t)atomic_load(&s_conv); }
+void app_state_set_follow_up(bool on) { atomic_store(&s_follow_up, on); }
+bool app_state_follow_up(void) { return atomic_load(&s_follow_up); }
+uint32_t app_state_turn(void) { return atomic_load(&s_turn); }
+uint32_t app_state_next_turn(void) { return atomic_fetch_add(&s_turn, 1) + 1; }
+
+void app_state_set_follow_up_ms(uint32_t ms) { atomic_store(&s_follow_up_ms, ms > 30000 ? 30000 : ms); }
+uint32_t app_state_follow_up_ms(void) { return atomic_load(&s_follow_up_ms); }
 
 void app_state_set_fault(bool f) { atomic_store(&s_fault, f); }
 bool app_state_fault(void) { return atomic_load(&s_fault); }
@@ -80,10 +99,11 @@ void app_state_set_sample_rate(uint32_t rate)
 
 uint32_t app_state_sample_rate(void) { return atomic_load(&s_rate); }
 
-void app_state_set_reset_warning(bool on) { atomic_store(&s_reset_warning, on); }
+void app_state_set_touch_hint(touch_hint_t h) { atomic_store(&s_touch_hint, (int)h); }
 
 bool app_state_mic_should_stream(void)
 {
+    // Privacy: never while muted, never without a ready gateway, never idle.
     if (atomic_load(&s_muted) || atomic_load(&s_link) != LINK_READY) {
         return false;
     }
@@ -98,7 +118,12 @@ led_state_t app_state_led_state(void)
 {
     // Priority, highest first. Mute is a privacy indicator, so it beats
     // everything except boot and the factory-reset warning.
-    if (atomic_load(&s_reset_warning)) return LED_FACTORY_RESET;
+    switch ((touch_hint_t)atomic_load(&s_touch_hint)) {
+    case TOUCH_HINT_RESET_ARMED:   return LED_RESET_ARMED;
+    case TOUCH_HINT_RESET_WARNING: return LED_FACTORY_RESET;
+    case TOUCH_HINT_HOLD_ARMED:    return LED_HOLD_ARMED;
+    default: break;
+    }
     link_state_t link = app_state_link();
     if (link == LINK_BOOTING) return LED_BOOTING;
     if (atomic_load(&s_muted)) return LED_MUTED;
@@ -107,7 +132,7 @@ led_state_t app_state_led_state(void)
     if (atomic_load(&s_fault)) return LED_ERROR;
     if (link == LINK_GATEWAY_CONNECTING) return LED_GATEWAY_CONNECTING;
     switch (app_state_conv()) {
-    case CONV_LISTENING: return LED_LISTENING;
+    case CONV_LISTENING: return atomic_load(&s_follow_up) ? LED_FOLLOW_UP : LED_LISTENING;
     case CONV_THINKING:  return LED_THINKING;
     case CONV_SPEAKING:  return LED_SPEAKING;
     case CONV_ERROR:     return LED_ERROR;

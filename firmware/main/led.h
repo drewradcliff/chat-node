@@ -10,11 +10,14 @@ typedef enum {
     LED_GATEWAY_CONNECTING,
     LED_IDLE,
     LED_LISTENING,
+    LED_FOLLOW_UP,          // listening for a follow-up after a reply
     LED_THINKING,
     LED_SPEAKING,
     LED_MUTED,
     LED_ERROR,
-    LED_FACTORY_RESET,
+    LED_FACTORY_RESET,      // touch held past the warning time
+    LED_HOLD_ARMED,         // touch held 1.5 s: release to toggle mute
+    LED_RESET_ARMED,        // touch held 10 s: release now to erase
     LED_STATE_COUNT
 } led_state_t;
 

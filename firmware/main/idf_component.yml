@@ -3,3 +3,9 @@ dependencies:
   espressif/esp_websocket_client: "^1.2.3"
   # Pinned below 3.x: led.c uses the 2.x config fields (led_pixel_format, led_model).
   espressif/led_strip: "^2.5.3"
+  # Audio front end (AEC, NS, VAD) and WakeNet. The 2.x AFE API
+  # (afe_config_init / esp_afe_handle_from_config) and the full-duplex AEC type
+  # (AFE_TYPE_FD, esp-sr >= 2.4.3) are used; "~2.6.2" takes patch releases only,
+  # because the AFE interface has changed between minor releases.
+  # Pulls in espressif/esp-dl 3.3.13, dl_fft and cjson.
+  espressif/esp-sr: "~2.6.2"

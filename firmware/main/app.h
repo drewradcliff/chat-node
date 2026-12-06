@@ -1,4 +1,4 @@
-// Device-level actions shared by the button handler and the console.
+// Device-level actions shared by the touch handler and the console.
 #pragma once
 
 #include <stdbool.h>

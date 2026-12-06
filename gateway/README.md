@@ -6,19 +6,34 @@
 > so a chat-node device can be tested before the real gateway on the Mac mini
 > exists.
 
-What it does:
+What it does (protocol 2):
 
 - checks the device's `Authorization: Bearer <token>` header before accepting
-  the WebSocket (wrong token → HTTP 401)
+  the WebSocket (wrong token → HTTP 401); refuses protocol-1 devices
+  (`unsupported_protocol`)
 - logs every control message in both directions
-- **echo** mode (default): press → `listening` (records the mic audio);
-  release → `thinking` → `speaking` (plays the recording back) → `idle` once
-  the device reports `playback_done`. A press while speaking is a barge-in:
-  `audio_clear` then `listening`. A long press (mute) cancels the turn.
-- **tone** mode: the same turn, but the reply is a 1 s 440 Hz tone at −12 dBFS.
+- **turns:** the device starts a turn itself (`wake`, from the wake word or a
+  tap) and is already streaming 16 kHz echo-cancelled audio; the stub confirms
+  `listening` and records. A crude energy VAD (`--vad-dbfs`,
+  `--end-silence-ms`) stands in for the speech model's server-side VAD: after
+  speech and 0.8 s of quiet the turn ends → `thinking` → `speaking` → the
+  reply. After the device's `playback_done` with `follow_up` the stub keeps
+  listening for a follow-up turn; otherwise it goes `idle`.
+- **echo** mode (default): the reply is your own recording, resampled from
+  16 kHz to the playback rate. **tone** mode: a 1 s 440 Hz tone at −12 dBFS.
+- **interrupts:** `interrupt` (tap or wake word during the reply) cancels the
+  reply and goes `listening` or `idle` as the device says; `cancel` goes
+  `idle`; `listen_end` is accepted (a `silence` / `max_length` turn with
+  speech in it is still answered). With `--barge-in` (default on) and the
+  device's `full_duplex` on, speech on the uplink while `speaking`
+  (`--barge-in-ms`, default 300 ms) stops the reply with `audio_clear` and
+  goes `listening`, as a real gateway would.
+- `state` and `audio_start` carry the `turn`, so the device drops replies for
+  turns it has already left
 - optional TLS (`wss://`) with a self-signed certificate
-- optional WAV dump of what the mic sent (`--record-dir`), handy for judging
-  mic level and quality on a computer
+- optional WAV dump of each user turn as the device sent it (`--record-dir`,
+  16 kHz), handy for judging mic level, echo cancellation and noise
+  suppression on a computer
 
 ## Setup
 
@@ -91,11 +106,17 @@ The `.pem` files are git-ignored. The key stays on the gateway machine.
 | `--mode echo\|tone` | reply with the recording or a test tone |
 | `--host`, `--port` | listen address (default `0.0.0.0:8765`) |
 | `--cert`, `--key` | enable `wss://` |
-| `--sample-rate 16000\|24000\|48000` | override the device's rate (sent in `welcome.config`) |
+| `--sample-rate 16000\|24000\|48000` | override the device's playback rate (sent in `welcome.config`); the uplink is always 16 kHz |
 | `--jitter-ms N` | override the device's playback jitter target |
 | `--volume N` | send a `volume` message on connect |
+| `--full-duplex on\|off` | set the device's open-mic streaming during replies (default: leave the device's setting, which is on) |
+| `--follow-up-ms N` | set the device's follow-up window (0 = off; device default 8000) |
+| `--barge-in` / `--no-barge-in` | stop the reply when speech is heard on the uplink while speaking (default on) |
+| `--barge-in-ms N` | speech needed to barge in (default 300) |
+| `--vad-dbfs X` | uplink frame level the stub counts as speech (default −45) |
+| `--end-silence-ms N` | silence after speech that ends the user's turn (default 800) |
 | `--pace realtime\|burst` | stream playback at ~real time (default) or all at once (tests the device's buffer) |
-| `--record-dir DIR` | save each echo recording as a WAV |
+| `--record-dir DIR` | save each user turn as a 16 kHz WAV |
 | `-v` | debug logging, including the `websockets` library |
 
 Recordings are capped at 8 s so a burst always fits the device's playback
@@ -103,9 +124,11 @@ buffer (≈10.9 s at 24 kHz).
 
 ## Self-test (no hardware)
 
-`selftest.py` starts the stub in-process and drives it with a fake device:
-wrong token rejected, hello/welcome, ping/pong, a full echo turn (checks every
-byte comes back), barge-in, and mute cancelling a turn.
+`selftest.py` starts the stub in-process and drives it with a fake protocol-2
+device: wrong token rejected, hello/welcome, ping/pong, a wake + VAD-ended
+echo turn (checks the reply length after resampling 16 → 24 kHz), the
+follow-up window, wake-word and tap interrupts, open-mic barge-in, cancel,
+and a protocol-1 device being refused.
 
 ```sh
 .venv/bin/python selftest.py
