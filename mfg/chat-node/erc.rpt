@@ -1,4 +1,4 @@
-ERC report (2026-11-18T11:05:05, Encoding UTF8)
+ERC report (2026-12-06T15:21:22, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -38,13 +38,7 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(58.42 mm, 55.88 mm): Symbol R1 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    ; warning
-    @(58.42 mm, 55.88 mm): Symbol R1 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(58.42 mm, 58.42 mm): Symbol R2 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
     ; warning
     @(58.42 mm, 58.42 mm): Symbol R2 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
@@ -93,9 +87,6 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(86.36 mm, 154.94 mm): Symbol R3 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    ; warning
-    @(86.36 mm, 154.94 mm): Symbol R3 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(96.52 mm, 50.80 mm): Symbol #PWR004 [+5V]
@@ -141,13 +132,7 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(140.97 mm, 167.64 mm): Symbol R8 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    ; warning
-    @(140.97 mm, 167.64 mm): Symbol R8 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(140.97 mm, 172.72 mm): Symbol R9 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
     ; warning
     @(140.97 mm, 172.72 mm): Symbol R9 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
@@ -200,9 +185,6 @@ Report includes: Errors, Warnings
     @(193.04 mm, 39.37 mm): Symbol #PWR011 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(226.06 mm, 154.94 mm): Symbol #PWR030 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
     @(233.68 mm, 45.72 mm): Symbol #PWR026 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
     ; warning
@@ -246,9 +228,6 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
     ; warning
     @(254.00 mm, 76.20 mm): Symbol R6 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    ; warning
-    @(254.00 mm, 76.20 mm): Symbol R6 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(254.00 mm, 78.74 mm): Symbol #PWR025 [GND]
@@ -262,9 +241,6 @@ Report includes: Errors, Warnings
     ; warning
     @(287.02 mm, 68.58 mm): Symbol U3 [MAX98357A]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
-    ; warning
-    @(287.02 mm, 154.94 mm): Symbol R7 [R_Small_US]
-[footprint_link_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
     ; warning
     @(287.02 mm, 154.94 mm): Symbol R7 [R_Small_US]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
@@ -397,7 +373,7 @@ Report includes: Errors, Warnings
     ; warning
     @(375.92 mm, 213.36 mm): Symbol H3 [MountingHole]
 
- ** ERC messages: 130  Errors 0  Warnings 130
+ ** ERC messages: 122  Errors 0  Warnings 122
 
  ** Ignored checks:
     - Global label only appears once in the schematic

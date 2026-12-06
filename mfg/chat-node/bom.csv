@@ -16,7 +16,7 @@
 "100k","R6","Resistor_SMD:R_0402_1005Metric","0402WGF1003TCE","UNI-ROYAL","C25741","1","DNP",""
 "100k","R7","Resistor_SMD:R_0402_1005Metric","0402WGF1003TCE","UNI-ROYAL","C25741","1","",""
 "22R","R8,R9","Resistor_SMD:R_0402_1005Metric","0402WGF220JTCE","UNI-ROYAL","C25092","2","",""
-"Kailh Choc V1","SW1","chat-node:SW_Kailh_Choc_V1_Reverse","CPG135001D01","Kailh","","1","","Not fitted by the assembler: plugged in from the back side and hand soldered"
+"1k","R10","Resistor_SMD:R_0402_1005Metric","0402WGF1001TCE","UNI-ROYAL","C11702","1","",""
 "RESET","SW2","Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A","TS-1187A-B-A-B","XKB Connection","C318884","1","",""
 "BOOT","SW3","Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A","TS-1187A-B-A-B","XKB Connection","C318884","1","",""
 "ESP32-S3-WROOM-1-N16R8","U1","RF_Module:ESP32-S3-WROOM-1","ESP32-S3-WROOM-1-N16R8","Espressif Systems","C2913202","1","",""

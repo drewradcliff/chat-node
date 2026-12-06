@@ -1,24 +1,24 @@
 ** Drc report for chat-node.kicad_pcb **
-** Created on 2026-11-18T11:05:06 **
+** Created on 2026-12-06T15:21:22 **
 ** Report includes: Errors, Warnings **
 
-** Found 49 DRC violations **
+** Found 42 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; warning
-    @(103.0000 mm, 78.0000 mm): Segment on Edge.Cuts
-    @(131.2000 mm, 78.6500 mm): Segment of J1 on F.Silkscreen
+    @(121.5000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(121.8000 mm, 69.1500 mm): Segment of J1 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; warning
-    @(103.0000 mm, 78.0000 mm): Segment on Edge.Cuts
-    @(121.8000 mm, 78.6500 mm): Segment of J1 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(103.0000 mm, 114.0000 mm): Arc on Edge.Cuts
-    @(102.8000 mm, 121.1500 mm): Segment of U1 on F.Silkscreen
+    @(121.5000 mm, 68.5000 mm): Segment on Edge.Cuts
+    @(131.2000 mm, 69.1500 mm): Segment of J1 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 115.0000 mm): Segment on Edge.Cuts
     @(121.2000 mm, 121.1500 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(103.0000 mm, 114.0000 mm): Arc on Edge.Cuts
+    @(102.8000 mm, 121.1500 mm): Segment of U1 on F.Silkscreen
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(134.1000 mm, 92.8000 mm): Footprint C15
@@ -28,12 +28,6 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_JST'
     Local override; warning
     @(145.0000 mm, 100.7000 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(139.7000 mm, 98.8300 mm): Footprint R7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(129.5000 mm, 87.1000 mm): Footprint R1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(122.8000 mm, 110.9700 mm): Footprint C4
@@ -79,18 +73,12 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(137.0000 mm, 111.1800 mm): Footprint C12
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(126.7000 mm, 110.4000 mm): Footprint R6
 [lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
     Local override; warning
     @(149.0000 mm, 84.1000 mm): Footprint TP2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
     Local override; warning
     @(126.5000 mm, 90.5000 mm): Footprint U4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(123.0000 mm, 98.2700 mm): Footprint R8
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
     Local override; warning
     @(115.6000 mm, 85.0000 mm): Footprint FB3
@@ -99,7 +87,7 @@
     @(112.0000 mm, 108.2500 mm): Footprint U1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_USB'
     Local override; warning
-    @(126.5000 mm, 80.6500 mm): Footprint J1
+    @(126.5000 mm, 71.1500 mm): Footprint J1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(115.5000 mm, 86.4000 mm): Footprint C7
@@ -121,18 +109,12 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(115.5000 mm, 87.6400 mm): Footprint C8
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(117.8000 mm, 93.7000 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(122.4000 mm, 112.9000 mm): Footprint C6
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(124.8000 mm, 112.9000 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(123.0000 mm, 97.0000 mm): Footprint R9
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'
     Local override; warning
     @(134.2000 mm, 86.8000 mm): Footprint F1
@@ -148,9 +130,6 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(130.5000 mm, 113.4500 mm): Footprint C11
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
-    Local override; warning
-    @(123.0200 mm, 87.1000 mm): Footprint R2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
     Local override; warning
     @(142.3000 mm, 95.2500 mm): Footprint C3
