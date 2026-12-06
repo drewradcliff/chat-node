@@ -52,6 +52,6 @@ BASE / SHELL
   base vs shell                                        common volume 0.0000 mm3  ok
   base to shell: 0.00 mm (seated on the rim step, the bosses and the partition)
 RESULT: all checks pass
-board imported: 383 objects, 1 root(s)
+board imported: 393 objects, 1 root(s)
 exported /Users/drewradcliff/repos/chat-node/mech/assembly.step (coloured, GUI)
 OK
