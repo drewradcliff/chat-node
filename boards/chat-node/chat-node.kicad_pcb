@@ -3647,8 +3647,9 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at -122.045 -85.875 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "425055f5-9ea9-4794-83a6-f0775058d403")
 			(effects
 				(font
@@ -3658,7 +3659,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at -122.045 -83.535 0)
+			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "e5b2c50c-933d-4e83-ac4d-2cf12b7e08fa")
 			(effects
@@ -3694,7 +3695,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "7deab31d-6b4d-468a-be88-45fd9eb5b48e")
+			(uuid "9e6bb8ed-0af5-45c0-925a-d7a457c3e542")
 			(effects
 				(font
 					(size 1 1)
@@ -3707,7 +3708,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c0646cdf-8703-4651-8b7d-132094424149")
+			(uuid "6eb41205-f2ff-44a0-bb9a-55d44c190f23")
 			(effects
 				(font
 					(size 1 1)
@@ -3720,7 +3721,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "93588e62-5a37-4951-b8e0-14ff2d65d58a")
+			(uuid "c9d6e83a-5646-4c1a-b2f8-108cd0dd97d5")
 			(effects
 				(font
 					(size 1 1)
@@ -3733,7 +3734,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b5e01d0b-e015-48fe-8a85-c7ff66db765f")
+			(uuid "24ae006d-a0f9-4a75-811a-cbedd7d6ccc3")
 			(effects
 				(font
 					(size 1 1)
@@ -5817,7 +5818,7 @@
 		(descr "Capacitive touch electrode, 11 mm round copper pad on the BACK of the board under solder mask (no mask opening, no paste). 1 mm copper clearance to the ground pour around it. Drawn as seen from the front (component) side.")
 		(tags "capacitive touch pad electrode")
 		(property "Reference" "TS1"
-			(at -123.225 -102.525 0)
+			(at 0 -1.1 0)
 			(layer "F.Fab")
 			(uuid "b1b8352d-d802-4200-96bb-ca5dc4e310ed")
 			(effects
@@ -5828,13 +5829,13 @@
 			)
 		)
 		(property "Value" "Touch pad 11 mm"
-			(at -123.225 -89.325 0)
+			(at 0 0.9 0)
 			(layer "F.Fab")
 			(uuid "120bea2c-9e6b-4387-8130-a07778498038")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
 			)
 		)
