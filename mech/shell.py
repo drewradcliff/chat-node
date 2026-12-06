@@ -1,117 +1,108 @@
-# chat-node SHELL: lid plus all four side walls in one piece, printed lid-down (MJF PA12, black).
+# chat-node SHELL: round wall plus flat lid in one piece (MJF PA12, black).
+# The board hangs under the lid (lands at the three screw holes), the lens sits in the centre hole
+# with its flange trapped in a counterbore under the lid, the base plate closes it from below.
 # All dimensions are named parameters in params.py (device frame: mm, Z up, front faces -Y).
 import os, sys, math
 MECH = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/Users/drewradcliff/repos/chat-node/mech"
 sys.path.insert(0, MECH)
 import params as P
-from params import V, box, cyl, cone, prism
+from params import V, box, cyl, cone
 import Part
 
-
-def cavity(z0, z1):
-    return prism(P.IN_X0, P.IN_X1, P.IN_Y0, P.IN_Y1, (P.IN_R, P.IN_R_RIGHT, P.IN_R_RIGHT, P.IN_R), z0, z1)
+AX, AY = P.AXIS
 
 
-def rebate_outline():
-    """(x0, x1, y0, y1, r) of the rebate that takes the base plate."""
-    return (P.OUT_X0 + P.LIP_T, P.OUT_X1 - P.LIP_T, P.OUT_Y0 + P.LIP_T, P.OUT_Y1 - P.LIP_T, P.CORNER_R - P.LIP_T)
+def lens_counterbore():
+    """The pocket under the lid that takes the lens flange: round, with a flat towards the mic."""
+    ux, uy, _ = P.mic_dir()
+    cb = cyl(AX, AY, P.LENS_CB_D, P.CEIL_Z - 0.5, P.LENS_CB_TOP_Z)
+    return cb.cut(P.half_space_beyond(P.AXIS, ux, uy, P.LENS_CB_FLAT, P.CEIL_Z - 1, P.LENS_CB_TOP_Z + 1))
 
 
-def grille_holes():
-    """Concentric rings of holes over the speaker opening: [(x, y)]."""
-    cx, cy = P.SPK_XY
-    pts = [(cx, cy)]
-    for k in range(1, P.GRILLE_RINGS + 1):
-        r = k * P.GRILLE_PITCH
-        n = int(math.pi / math.asin(P.GRILLE_PITCH / (2 * r)) + 1e-9)   # chord between holes >= pitch
-        for i in range(n):
-            a = 2 * math.pi * (i + 0.5 * (k % 2)) / n
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    return pts
+def inner_features():
+    """Everything that hangs from the lid or stands on the wall, before clipping to the cavity."""
+    f = []
+    # local flat on the inside of the round wall at the USB-C mouth
+    f.append(box(-50, 50, P.USB_FLAT_Y, 60, P.BASE_T, P.CEIL_Z + 0.5))
+    # PCB lands at the three screw holes
+    for x, y in P.PCB_HOLES:
+        f.append(cyl(x, y, P.PCB_LAND_D, P.BOARD_BACK_Z, P.CEIL_Z + 0.5))
+    # base screw bosses: full-height columns tied into the wall by a radial web
+    for a, (x, y) in zip(P.BASE_SCREW_ANGLES, P.base_screws()):
+        f.append(cyl(x, y, P.BASE_BOSS_D, P.BASE_T, P.CEIL_Z + 0.5))
+        f.append(P.radial_box(P.AXIS, a, P.BASE_SCREW_R, P.R_IN + 1, P.BASE_BOSS_D, P.BASE_T, P.CEIL_Z + 0.5))
+    # board locating ribs: a stop at the front edge (takes the plug insertion force) and two ribs
+    # either side of the USB tab
+    c = P.RIB_CLEAR
+    f.append(box(P.FRONT_RIB_X[0], P.FRONT_RIB_X[1], P.BOARD_Y0 - c - P.RIB_T, P.BOARD_Y0 - c,
+                 P.RIB_BOTTOM_Z, P.CEIL_Z + 0.5))
+    for x0, x1 in ((P.TAB_X0 - c - P.RIB_T, P.TAB_X0 - c), (P.TAB_X1 + c, P.TAB_X1 + c + P.RIB_T)):
+        f.append(box(x0, x1, P.TAB_RIB_Y0, 60, P.RIB_BOTTOM_Z, P.CEIL_Z + 0.5))
+    return f
+
+
+def usb_opening():
+    y_in = P.USB_FLAT_Y - 1
+    o = Part.Face(P.rrect_xz(P.USB_X, P.USB_Z, P.USB_OPEN_W, P.USB_OPEN_H, P.USB_OPEN_R, y_in)).extrude(V(0, 20, 0))
+    return o
 
 
 def build():
     H = P.LID_TOP_Z
-    # outer body with soft top edge and light bottom chamfer
-    body = prism(P.OUT_X0, P.OUT_X1, P.OUT_Y0, P.OUT_Y1, P.CORNER_R, 0, H)
+    body = cyl(AX, AY, 2 * P.R_OUT, 0, H)
     body = body.makeFillet(P.TOP_FILLET, P.edges_at_z(body, H))
     body = body.makeChamfer(P.BOTTOM_CHAMFER, P.edges_at_z(body, 0))
-    # hollow it; rebate for the base plate at the rim
-    body = body.cut(cavity(-1, P.CEIL_Z))
-    rx0, rx1, ry0, ry1, rr = rebate_outline()
-    body = body.cut(prism(rx0, rx1, ry0, ry1, rr, -1, P.BASE_T))
+    body = body.cut(cyl(AX, AY, 2 * P.R_IN, -1, P.CEIL_Z))
+    body = body.cut(cyl(AX, AY, 2 * P.R_REBATE, -1, P.BASE_T))
 
-    # ── features hanging from the lid, clipped to the cavity ──
-    inner = []
-    # partition between speaker chamber and board bay, with the wire notch at the base side
-    part = box(P.PART_X0, P.PART_X1, P.OUT_Y0, P.OUT_Y1, P.BASE_T, P.CEIL_Z)
-    part = part.cut(box(P.PART_X0 - 1, P.PART_X1 + 1, P.NOTCH_Y - P.NOTCH_W / 2, P.NOTCH_Y + P.NOTCH_W / 2,
-                        P.BASE_T - 1, P.BASE_T + P.NOTCH_H))
-    inner.append(part)
-    # PCB bosses and microphone boss
-    for x, y in P.PCB_HOLES:
-        inner.append(cyl(x, y, P.PCB_BOSS_D, P.BOARD_BACK_Z, P.CEIL_Z))
-    mx, my = P.MIC_XY
-    inner.append(cyl(mx, my, P.MIC_BOSS_D, P.BOARD_BACK_Z + P.MIC_GASKET_GAP, P.CEIL_Z))
-    # base screw bosses: full-height columns tied to the two nearest walls
-    w = P.BOSS_WEB / 2
-    for x, y in P.BASE_SCREWS:
-        inner.append(cyl(x, y, P.BASE_BOSS_D, P.BASE_T, P.CEIL_Z))
-        ywall = P.OUT_Y1 if y > 0 else P.OUT_Y0
-        inner.append(box(x - w, x + w, min(y, ywall), max(y, ywall), P.BASE_T, P.CEIL_Z))
-        if x < P.IN_X0 + 2 * P.BASE_BOSS_D:                      # corner boss: tie to the left wall too
-            inner.append(box(P.OUT_X0, x, y - w, y + w, P.BASE_T, P.CEIL_Z))
-    # speaker locating ring (open towards the solder tabs)
-    sx, sy = P.SPK_XY
-    ring = cyl(sx, sy, P.SPK_RING_ID + 2 * P.SPK_RING_WALL, P.CEIL_Z - P.SPK_RING_H, P.CEIL_Z)
-    ring = ring.cut(cyl(sx, sy, P.SPK_RING_ID, P.CEIL_Z - P.SPK_RING_H - 1, P.CEIL_Z + 1))
-    a = math.radians(P.SPK_TAB_ANGLE)
-    nb = box(0, P.SPK_RING_ID, -P.SPK_RING_NOTCH / 2, P.SPK_RING_NOTCH / 2, P.CEIL_Z - P.SPK_RING_H - 1, P.CEIL_Z + 1)
-    nb.rotate(V(0, 0, 0), V(0, 0, 1), P.SPK_TAB_ANGLE)
-    nb.translate(V(sx, sy, 0))
-    inner.append(ring.cut(nb))
-    clip = cavity(P.BASE_T, P.CEIL_Z + 0.5)
-    for f in inner:
+    clip = cyl(AX, AY, 2 * P.R_IN + 1.0, P.BASE_T, P.CEIL_Z + 0.5)
+    for feat in inner_features():
         v0 = body.Volume
-        body = body.fuse(f.common(clip))
-        if body.Volume < v0:
+        body = body.fuse(feat.common(clip))
+        if body.Volume < v0 - 1e-6:
             raise RuntimeError("fusing an inner feature failed")
 
-    # bevel hook shelf in the rebate on the right: the base plate's bevelled edge hooks over it
-    hx = P.IN_X1
-    body = body.fuse(P.xz_prism([(hx, 0), (hx + P.HOOK_SIZE + 0.2, 0), (hx + P.HOOK_SIZE + 0.2, P.HOOK_SIZE),
-                                 (hx + P.HOOK_SIZE, P.HOOK_SIZE)], -P.HOOK_LEN / 2, P.HOOK_LEN / 2))
-
-    # ── cuts ──
     cuts = []
-    # button hole, 45 degree seat cone underneath (captures the cap flange), small top chamfer
-    cuts.append(cyl(0, 0, P.CAP_HOLE_D, P.CEIL_Z - 1, H + 1))
-    cuts.append(cone(0, 0, 2 * P.LID_SEAT_R, P.CEIL_Z, P.CAP_HOLE_D, P.LID_SEAT_TOP_Z))
+    # lens: hole, counterbore for the flange, small chamfer on top
+    cuts.append(cyl(AX, AY, P.LENS_HOLE_D, P.CEIL_Z - 1, H + 1))
+    cuts.append(lens_counterbore())
     c = P.LID_HOLE_TOP_CHAMFER
-    cuts.append(cone(0, 0, P.CAP_HOLE_D, H - c, P.CAP_HOLE_D + 2 * c + 0.2, H + 0.1))
-    # speaker: thinned lid over the baffle opening, grille holes
-    cuts.append(cyl(sx, sy, P.SPK_OPEN_D, P.CEIL_Z - 0.01, P.CEIL_Z + P.SPK_RECESS))
-    for x, y in grille_holes():
-        cuts.append(cyl(x, y, P.GRILLE_HOLE_D, P.CEIL_Z, H + 1))
-    # microphone tube and countersunk dish from the top
-    cuts.append(cyl(mx, my, P.MIC_HOLE_D, P.BOARD_BACK_Z, H + 1))
-    cuts.append(cone(mx, my, P.MIC_HOLE_D, H - P.MIC_DISH_DEPTH, P.MIC_DISH_D + 0.2, H + 0.1))
+    cuts.append(cone(AX, AY, P.LENS_HOLE_D, H - c, P.LENS_HOLE_D + 2 * c + 0.2, H + 0.1))
+    # microphone: straight port, countersink on top, recess for the foam ring underneath
+    mx, my = P.MIC_XY
+    cuts.append(cyl(mx, my, P.MIC_HOLE_D, P.BOARD_BACK_Z - 1, H + 1))
+    cuts.append(cone(mx, my, P.MIC_HOLE_D, H - P.MIC_CSK, P.MIC_HOLE_D + 2 * P.MIC_CSK + 0.2, H + 0.1))
+    cuts.append(cyl(mx, my, P.MIC_RECESS_D, P.CEIL_Z - 1, P.CEIL_Z + P.MIC_RECESS))
+    # pockets for the USB-C shield legs sticking out of the board back
+    w = P.USB_LEG_POCKET_W
+    for x in sorted(set(x for x, _ in P.USB_LEGS)):
+        cuts.append(P.prism(x - w / 2, x + w / 2, P.USB_LEG_POCKET_Y0, P.USB_LEG_POCKET_Y1, w / 2 - 0.01,
+                            P.CEIL_Z - 1, P.USB_LEG_POCKET_TOP))
     # pilot holes
     for x, y in P.PCB_HOLES:
         cuts.append(cyl(x, y, P.PCB_PILOT_D, P.BOARD_BACK_Z - 1, P.BOARD_BACK_Z + P.PCB_PILOT_DEPTH))
-    for x, y in P.BASE_SCREWS:
+    for x, y in P.base_screws():
         cuts.append(cyl(x, y, P.BASE_PILOT_D, P.BASE_T - 1, P.BASE_T + P.BASE_PILOT_DEPTH))
-    # USB-C: rounded opening through the back wall, chamfered outside, plus the slide-in channel inside
-    cuts.append(Part.Face(P.rrect_xz(P.USB_X, P.USB_Z, P.USB_OPEN_W, P.USB_OPEN_H, P.USB_OPEN_R, P.IN_Y1 - 1))
-                .extrude(V(0, P.WALL + 2, 0)))
+    # USB-C opening through the round wall
+    cuts.append(usb_opening())
+    for cu in cuts:
+        body = body.cut(cu)
+    body = body.removeSplitter()
+
+    # chamfer the outside edge of the USB opening (edges on the outer cylinder inside the opening box)
     ch = P.USB_OPEN_CHAMFER
-    cuts.append(Part.makeLoft([P.rrect_xz(P.USB_X, P.USB_Z, P.USB_OPEN_W, P.USB_OPEN_H, P.USB_OPEN_R, P.OUT_Y1 - ch),
-                               P.rrect_xz(P.USB_X, P.USB_Z, P.USB_OPEN_W + 2 * ch + 0.2, P.USB_OPEN_H + 2 * ch + 0.2,
-                                          P.USB_OPEN_R + ch + 0.1, P.OUT_Y1 + 0.1)], True))
-    cuts.append(box(P.USB_X - P.USB_SLIDE_W / 2, P.USB_X + P.USB_SLIDE_W / 2, P.IN_Y1 - 1, P.IN_Y1 + P.USB_SLIDE_DEPTH,
-                    P.BASE_T, P.USB_Z))
-    for c in cuts:
-        body = body.cut(c)
+    hw, hh = P.USB_OPEN_W / 2 + 0.01, P.USB_OPEN_H / 2 + 0.01
+    sel = []
+    for e in body.Edges:
+        bb = e.BoundBox
+        if (bb.XMin > P.USB_X - hw and bb.XMax < P.USB_X + hw and bb.ZMin > P.USB_Z - hh and bb.ZMax < P.USB_Z + hh
+                and bb.YMin > P.USB_FLAT_Y + 1.0
+                and all(abs(math.hypot(v.X - AX, v.Y - AY) - P.R_OUT) < 1e-3 for v in e.Vertexes)):
+            sel.append(e)
+    try:
+        body = body.makeChamfer(ch, sel)
+    except Exception as ex:
+        print("USB opening chamfer failed:", ex)
     return body.removeSplitter()
 
 
@@ -122,14 +113,13 @@ def main(log):
     log("shell box X %.2f..%.2f  Y %.2f..%.2f  Z %.2f..%.2f" % (bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
     if len(s.Solids) != 1:
         raise RuntimeError("shell is not one solid")
-    n = len(grille_holes())
-    open_a = n * math.pi * P.GRILLE_HOLE_D ** 2 / 4
-    log("grille: %d holes of %.1f, open area %.0f mm2 = %.0f%% of the %.1f opening, web %.2f"
-        % (n, P.GRILLE_HOLE_D, open_a, 100 * open_a / (math.pi * P.SPK_OPEN_D ** 2 / 4), P.SPK_OPEN_D,
-           P.GRILLE_PITCH - P.GRILLE_HOLE_D))
-    log("mic tube length: %.2f (hole %.1f)" % (P.LID_TOP_Z - P.MIC_DISH_DEPTH - P.BOARD_BACK_Z - P.MIC_GASKET_GAP,
-                                                P.MIC_HOLE_D))
-    log("lid left over PCB pilot holes: %.2f" % (P.LID_TOP_Z - P.BOARD_BACK_Z - P.PCB_PILOT_DEPTH))
+    log("outer diameter %.1f, height %.1f, axis device (%.1f, %.1f) = KiCad (%.1f, %.1f)"
+        % (2 * P.R_OUT, P.LID_TOP_Z, AX, AY, 130 - AX, 100 - AY))
+    log("mic tube: %.2f long (hole %.1f, countersink %.1f), foam recess %.1f x %.1f"
+        % (P.LID_TOP_Z - P.MIC_CSK - P.CEIL_Z - P.MIC_RECESS, P.MIC_HOLE_D, P.MIC_CSK, P.MIC_RECESS_D, P.MIC_RECESS))
+    log("lid left over PCB pilot holes: %.2f; over the lens flange: %.2f; over the USB leg pockets: %.2f"
+        % (P.LID_TOP_Z - P.BOARD_BACK_Z - P.PCB_PILOT_DEPTH, P.LID_TOP_Z - P.LENS_CB_TOP_Z,
+           P.LID_TOP_Z - P.USB_LEG_POCKET_TOP))
     P.save("shell", [("shell", s, P.COL_SHELL)], log)
     P.write_fab("shell", "Shell", s, {"process": "mjf", "material": "pa12", "color": "black"}, log)
 

@@ -1,0 +1,6 @@
+lens valid: True solids: 1 volume cm3: 1.322
+lens box X -9.40..18.00  Y -13.00..14.40  Z 26.80..29.50
+thickness over the touch pad: 2.35 .. 2.70 (rim 2.70, dish 0.35 deep, 20 wide)
+exported /Users/drewradcliff/repos/chat-node/mech/lens.step (coloured, GUI)
+fab: {"volume_cm3": 1.322, "area_cm2": 13.71, "size_x_mm": 27.4, "size_y_mm": 27.4, "size_z_mm": 2.7}
+OK

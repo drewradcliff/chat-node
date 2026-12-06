@@ -1,57 +1,96 @@
-board body in the device frame: X -20.00..28.00  Y -15.00..22.00  Z 15.99..17.50
+board body in the device frame: X -20.00..28.00  Y -15.00..31.50  Z 25.29..26.80
+module shield can: X 10.20..26.00  Y -14.15..3.45  Z 22.11..24.41
+INTERFERENCE (every pair)
+  shell vs base                                                common volume 0.0000 mm3  ok
+  shell vs lens                                                common volume 0.0000 mm3  ok
+  shell vs board (STEP)                                        common volume 0.0000 mm3  ok
+  shell vs speaker                                             common volume 0.0000 mm3  ok
+  shell vs speaker gasket                                      common volume 0.0000 mm3  ok
+  base vs lens                                                 common volume 0.0000 mm3  ok
+  base vs board (STEP)                                         common volume 0.0000 mm3  ok
+  base vs board stand-ins (USB, legs, JST plug, tacts, M2 screws) common volume 0.0000 mm3  ok
+  base vs speaker                                              common volume 0.0000 mm3  ok
+  base vs speaker gasket                                       common volume 0.0000 mm3  ok
+  lens vs board (STEP)                                         common volume 0.0000 mm3  ok
+  lens vs board stand-ins (USB, legs, JST plug, tacts, M2 screws) common volume 0.0000 mm3  ok
+  lens vs speaker                                              common volume 0.0000 mm3  ok
+  lens vs speaker gasket                                       common volume 0.0000 mm3  ok
+  board (STEP) vs speaker                                      common volume 0.0000 mm3  ok
+  board (STEP) vs speaker gasket                               common volume 0.0000 mm3  ok
+  board stand-ins (USB, legs, JST plug, tacts, M2 screws) vs speaker common volume 0.0000 mm3  ok
+  board stand-ins (USB, legs, JST plug, tacts, M2 screws) vs speaker gasket common volume 0.0000 mm3  ok
+  speaker vs speaker gasket                                    common volume 0.0000 mm3  ok
+  board stand-ins without screws vs shell                      common volume 0.0000 mm3  ok
+  M2 x 3 screw tip below the pilot bottom                      0.60 mm (need 0.20)  ok
+  M2 thread engagement in the shell: 1.40 mm; lid left over the pilot: 0.70 mm
 BOARD
-  board (STEP) vs shell                                common volume 0.0000 mm3  ok
-  board stand-ins (switch, USB, JST plug, tacts, screw heads) vs shell common volume 0.0000 mm3  ok
-  board (STEP) vs base                                 common volume 0.0000 mm3  ok
-  board stand-ins vs base                              common volume 0.0000 mm3  ok
-  PCB outline to the shell walls                       1.00 mm (need 1.00)  ok
-  lowest board part (JST plug) to the base             3.90 mm (need 1.00)  ok
-  JST connector to the partition                       4.00 mm (need 1.00)  ok
-BUTTON CAP
-  cap vs shell, at rest                                common volume 0.0000 mm3  ok
-  cap vs shell, full press                             common volume 0.0000 mm3  ok
-  cap to shell, at rest                                0.30 mm (need 0.25)  ok
-  cap to shell, full press                             0.31 mm (need 0.25)  ok
-  cap vs board, full press                             common volume 0.0000 mm3  ok
-  cap flange to the board back, full press             0.90 mm (need 0.30)  ok
-  cap vs switch housing + stem (prongs in slots), at rest common volume 0.0000 mm3  ok
-  cap (without prongs) vs switch housing, full press   common volume 0.0000 mm3  ok
-  cap ceiling to switch housing top at full press: 0.00 mm (they meet: the housing is the hard stop)
-  cap skirt to switch housing corners (radial)         2.19 mm (need 1.00)  ok
-  cap flange to the H3 boss (radial)                   0.40 mm (need 0.30)  ok
-  cap flange to the microphone boss (radial)           2.17 mm (need 0.30)  ok
-  cap lift before the flange cone meets the lid seat: 0.50 mm
+  PCB outline to the walls and locating ribs                   0.25 mm (need 0.20)  ok
+  board back to the lid underside (lands excluded)             0.29 mm (need 0.29..0.31)  ok
+  board back to the PCB lands                                  0.00 mm  (seated)
+  USB-C shield legs to their pockets in the lid                0.40 mm (need 0.20)  ok
+  lowest board part (JST plug) to the base                     9.44 mm (need 1.00)  ok
+  RESET/BOOT straight below, base off (vs shell)               common volume 0.0000 mm3  ok
+LENS
+  lens bottom over the 11 mm touch pad, coverage within 0.15 (percent) 100.00 mm (need 99.99)  ok
+  lens bottom to the board back                                0.00 mm  (resting on the board: gravity and the finger push it down)
+  lens thickness over the touch pad (max)                      2.70 mm (need 0.00..2.70)  ok
+  lens thickness over the touch pad (min, in the finger dish)  2.35 mm  
+  LED slot under the lens (percent covered)                    100.00 mm (need 99.99)  ok
+  LED slot farthest corner from the axis                       8.20 mm  (lens radius 11.8)
+  touch pad farthest point from the axis                       10.98 mm  (lens radius 11.8)
+  LED dimple edge to the touch pad edge (not over the pad)     0.40 mm (need 0.00)  ok
+  lens to shell (radial fit and flange play)                   0.20 mm (need 0.20)  ok
+  shell over the lens flange                                   1.10 mm (need 1.00)  ok
+  shell between the lens counterbore and the mic foam recess   1.01 mm (need 1.00)  ok
+  shell between the lens hole and the mic countersink          2.06 mm (need 1.00)  ok
+  lens flange to the nearest PCB land                          5.62 mm (need 1.00)  ok
+  lens retention: flange 1.40 thick, counterbore 1.30 deep, flange overlap under the lid 1.70 radial; D-flat at 12.5 towards the mic keys its rotation
+MICROPHONE
+  mic port outside the lens hole (centre distance minus radii) 3.16 mm (need 1.00)  ok
+  port 1.5 mm, tube 1.20 mm + 0.8 countersink; foam ring 2.0/4.0 x 1.0 compressed to 0.70
 SPEAKER
-  speaker vs shell                                     common volume 0.0000 mm3  ok
-  gasket vs shell                                      common volume 0.0000 mm3  ok
-  speaker vs base                                      common volume 0.0000 mm3  ok
-  speaker rim to the locating ring (radial, nominal)   0.30 mm (need 0.15)  ok
-  speaker to shell (anywhere)                          0.30 mm (need 0.15)  ok
-  magnet to the base pad: 0.70 mm, filled by the 1.0 mm foam pad
-  free air in front of the speaker's front face: 1.80 mm (gasket 1.2 + lid recess 0.6)
+  JST plug to the speaker                                      1.10 mm (need 1.00)  ok
+  module shield can to the speaker magnet                      1.81 mm (need 1.00)  ok
+  all board parts (STEP) to the speaker                        1.81 mm (need 1.00)  ok
+  board stand-ins to the speaker                               1.10 mm (need 1.00)  ok
+  speaker rim to the locating ring (radial, nominal)           0.30 mm (need 0.15)  ok
+  speaker to shell (anywhere)                                  6.19 mm (need 1.00)  ok
+  snap-arm lips to the flange top                              0.00 mm  (lips hold the flange; gasket 1.0 -> 0.8)
+  free air in front of the cone: 1.40 mm (gasket 0.8 + base recess 0.6)
+  grille open area, mm2 (old lid grille 381.8)                 381.77 mm (need 381.77)  ok
+  speaker tabs to the JST header: about 16 mm direct; an 80 mm lead leaves about 64 mm for laying the base beside the upturned shell
 USB-C
-  receptacle vs shell                                  common volume 0.0000 mm3  ok
-  plug overmould (12.35 x 6.5, r 1.5) vs shell         common volume 0.0000 mm3  ok
-  receptacle to shell                                  2.04 mm (need 0.20)  ok
-  plug overmould to the opening                        0.27 mm (need 0.20)  ok
-  opening 13.4 x 7.4 centred X 3.50 Z 14.32; receptacle 8.94 x 3.16 centred X 3.50 Z 14.32; mouth 2.6 inside the outer wall surface
+  receptacle mouth to the inner wall flat                      0.20 mm (need 0.00..0.30)  ok
+  receptacle to shell                                          1.78 mm (need 0.20)  ok
+  plug overmould (12.35 x 6.5, r 1.5) to the opening           0.22 mm (need 0.20)  ok
+  front stop rib to the board front edge                       0.25 mm (need 0.20..0.30)  ok
+  opening 13.1 x 7.0 r 2.0 centred X 3.50 Z 23.62; flat at Y 32.7, outer wall at Y 35.89 on the opening axis
 ANTENNA KEEP-OUT
-  antenna to shell (plastic)                           2.00 mm (need 1.50)  ok
-  antenna to base (plastic)                            10.70 mm (need 1.50)  ok
-  antenna to button cap, full press (plastic)          3.39 mm (need 1.50)  ok
-  antenna to base screw 1 at (-62.5, 19.2) (metal)     76.78 mm (need 15.00)  ok
-  antenna to base screw 2 at (-62.5, -19.2) (metal)    69.02 mm (need 15.00)  ok
-  antenna to base screw 3 at (-24.5, 19.5) (metal)     45.62 mm (need 15.00)  ok
-  antenna to base screw 4 at (-10.0, -19.6) (metal)    16.59 mm (need 15.00)  ok
-  antenna to PCB screw H1 (metal)                      32.10 mm (need 15.00)  ok
-  antenna to PCB screw H2 (metal)                      40.66 mm (need 15.00)  ok
-  antenna to PCB screw H3 (metal)                      20.23 mm (need 15.00)  ok
-  antenna to speaker (metal)                           36.19 mm (need 15.00)  ok
-  note: the Choc switch (board part, metal contacts) is 7.8 mm from the antenna region
+  antenna to shell (plastic)                                   1.60 mm (need 1.50)  ok
+  antenna to base (plastic)                                    15.97 mm (need 1.50)  ok
+  antenna to lens (plastic)                                    3.13 mm (need 1.50)  ok
+  antenna to base screw 1 at (33.3, 8.5) (metal)               25.90 mm (need 15.00)  ok
+  antenna to base screw 2 at (-10.7, 26.7) (metal)             45.79 mm (need 15.00)  ok
+  antenna to base screw 3 at (-10.7, -25.3) (metal)            22.54 mm (need 15.00)  ok
+  antenna to PCB screw H1 (metal)                              32.10 mm (need 15.00)  ok
+  antenna to PCB screw H2 (metal)                              40.66 mm (need 15.00)  ok
+  antenna to PCB screw H3 (metal)                              20.23 mm (need 15.00)  ok
+  antenna to speaker (metal)                                   5.18 mm (goal 15.00: NOT met, the 40 mm speaker sits under the board in a 70 mm puck)
+    of which: antenna to the magnet                            5.18 mm; to the flange 17.50 mm
 BASE / SHELL
-  base vs shell                                        common volume 0.0000 mm3  ok
-  base to shell: 0.00 mm (seated on the rim step, the bosses and the partition)
+  base to shell                                                0.00 mm  (seated on the rim step and the three bosses)
+  base screw 1 to the board                                    17.75 mm (need 1.00)  ok
+  base screw 1 to the speaker                                  8.75 mm (need 1.00)  ok
+  base screw 2 to the board                                    17.63 mm (need 1.00)  ok
+  base screw 2 to the speaker                                  8.75 mm (need 1.00)  ok
+  base screw 3 to the board                                    19.51 mm (need 1.00)  ok
+  base screw 3 to the speaker                                  8.75 mm (need 1.00)  ok
+  base screw tip below the pilot bottom                        1.00 mm (need 0.50)  ok
+  gap under the base (printed feet, no pads)                   4.50 mm (need 4.00)  ok
+  gap under the base with 2.2 mm bumpers: 6.2 mm; feet on radius 27.5 (support triangle reaches 13.8 from the axis, lens radius 11.8)
+ENVELOPE: diameter 70.4, body height 29.5, standing height 34.0 (with bumpers 35.7); axis device (4.3, 0.7) = KiCad (125.7, 99.3)
 RESULT: all checks pass
-board imported: 393 objects, 1 root(s)
+exported /Users/drewradcliff/repos/chat-node/mech/build/assembly_section.step (coloured, GUI)
+board imported: 403 objects, 1 root(s)
 exported /Users/drewradcliff/repos/chat-node/mech/assembly.step (coloured, GUI)
 OK
