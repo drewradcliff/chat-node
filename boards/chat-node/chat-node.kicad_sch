@@ -4566,171 +4566,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "chat-node:SW_Kailh_Choc_V1"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 1.27 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "Kailh Choc V1"
-				(at 0 -1.524 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "chat-node:SW_Kailh_Choc_V1_Reverse"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.kailhswitch.com/mechanical-keyboard-switches/low-profile-key-switches/"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Kailh Choc V1 (PG1350) low-profile keyboard switch, SPST momentary"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "keyboard switch choc PG1350"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_Kailh_Choc_V1_0_1"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "SW_Kailh_Choc_V1_1_1")
-			(embedded_fonts no)
-		)
 		(symbol "chat-node:T3902"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6134,10 +5969,6 @@
 		(uuid "9b3c7c1e-23a0-541d-987d-317f17c565f9")
 	)
 	(no_connect
-		(at 100.33 182.88)
-		(uuid "9cce47da-5d03-5059-b749-2f984f2377cd")
-	)
-	(no_connect
 		(at 130.81 182.88)
 		(uuid "a60ad6ff-2207-5881-a046-77ab885d27e7")
 	)
@@ -6456,17 +6287,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 152.4) (xy 248.92 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 20 140 60 1)
-		)
-		(uuid "31105a38-35cc-533b-b739-590f70b7283c")
-	)
-	(wire
-		(pts
 			(xy 185.42 46.99) (xy 185.42 44.45)
 		)
 		(stroke
@@ -6698,16 +6518,6 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 152.4) (xy 226.06 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57bee9bd-acf9-5305-9f5e-3b006eb20d0f")
-	)
-	(wire
-		(pts
 			(xy 144.78 46.99) (xy 185.42 46.99)
 		)
 		(stroke
@@ -6747,16 +6557,6 @@
 			(color 170 130 0 1)
 		)
 		(uuid "65657b51-aea5-5404-bcdd-df1713e8aa98")
-	)
-	(wire
-		(pts
-			(xy 226.06 152.4) (xy 226.06 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "677c071f-6c40-5f63-87d2-94d3e89e3614")
 	)
 	(wire
 		(pts
@@ -6912,17 +6712,6 @@
 			(color 200 30 30 1)
 		)
 		(uuid "7d7ce974-1fc6-5aaf-89d7-afa54e6305e5")
-	)
-	(wire
-		(pts
-			(xy 100.33 200.66) (xy 92.71 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 20 140 60 1)
-		)
-		(uuid "841ce752-11e2-5811-8ac3-d60510eca84d")
 	)
 	(wire
 		(pts
@@ -7564,17 +7353,6 @@
 		)
 		(uuid "9a91ebdf-84de-54ee-af68-75997bca3620")
 	)
-	(label "BTN"
-		(at 92.71 200.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 20 140 60 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a2af0291-0f9b-5db6-bfc0-c162ffe5e5fe")
-	)
 	(label "USB_D+"
 		(at 99.06 66.04 0)
 		(effects
@@ -7660,17 +7438,6 @@
 			(justify left bottom)
 		)
 		(uuid "cc03c42b-1c77-5d1a-b498-ed08f263f65b")
-	)
-	(label "BTN"
-		(at 248.92 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 20 140 60 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "e28871d3-cb4f-591d-bf2d-9c3c84133989")
 	)
 	(label "EN"
 		(at 60.96 157.48 0)
@@ -10722,18 +10489,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "TDK InvenSense"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "LCSC" "C3171752"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "5"
 			(uuid "8322cfa4-45a3-464f-a60a-06de73782aae")
@@ -11295,18 +11077,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
 			(at 140.97 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "LCSC" "C25092"
 			(at 140.97 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "b8ee081d-464f-44d4-a605-3cad9862268e")
@@ -11706,84 +11503,6 @@
 			(project "chat-node"
 				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
 					(reference "#PWR036")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 226.06 154.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "73f0daf9-d6c3-5b2d-adab-e1de5942be80")
-		(property "Reference" "#PWR030"
-			(at 226.06 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 226.06 158.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 226.06 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 226.06 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b4c50667-f0a7-576b-ac08-12b1e6a9420f")
-		)
-		(instances
-			(project "chat-node"
-				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
-					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -12206,129 +11925,6 @@
 			(project "chat-node"
 				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
 					(reference "C12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "chat-node:SW_Kailh_Choc_V1")
-		(at 236.22 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "7c31b081-3972-5199-82e7-c3e822774b82")
-		(property "Reference" "SW1"
-			(at 236.22 146.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Kailh Choc V1"
-			(at 236.22 148.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "chat-node:SW_Kailh_Choc_V1_Reverse"
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CPG135001D01"
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Kailh"
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Customer Note" "Not fitted by the assembler: plugged in from the back side and hand soldered"
-			(at 236.22 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5139711e-c127-5a02-8e30-729a9d9efcce")
-		)
-		(pin "2"
-			(uuid "c9658dbc-6bdd-5a65-a463-4b73b8ce34b3")
-		)
-		(instances
-			(project "chat-node"
-				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
-					(reference "SW1")
 					(unit 1)
 				)
 			)
@@ -14709,18 +14305,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
 			(at 140.97 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "LCSC" "C25092"
 			(at 140.97 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "d0e00dca-b21f-40bd-8a78-27bc08564533")
