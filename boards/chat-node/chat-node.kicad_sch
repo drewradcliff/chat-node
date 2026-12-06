@@ -5794,17 +5794,6 @@
 		)
 		(uuid "e8defdf1-b326-5411-89c7-9351b3bbffb4")
 	)
-	(text "SW1 sits on the back of the board (the side facing the lid);\nD1 is reverse mounted and shines up through the board\ninto the switch and the translucent button cap."
-		(exclude_from_sim no)
-		(at 213.36 180.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "13551147-eeb2-588a-8b74-8ef59a16af35")
-	)
 	(text "Same LDO as Espressif's ESP32-S3-DevKitC-1."
 		(exclude_from_sim no)
 		(at 123.19 60.96 0)
@@ -5816,29 +5805,16 @@
 		)
 		(uuid "13e1a0c6-bcb7-524f-92ef-92059f4f7be4")
 	)
-	(text "GPIO35-37: octal PSRAM inside the module, not usable.\nGPIO0, 3, 45, 46: strapping pins, left at their defaults\n(GPIO0: BOOT button plus the chip pull-up, as on the DevKitC-1).\nGPIO8, 9, 10, 12, 13, 17, 18: free for later use. UART0 (GPIO43/44) is unused:\nthe console is the native USB port. R8/R9 are the series resistors\nEspressif asks for next to the USB pins.\nMic on I2S0 (PDM) and amplifier on I2S1 keep separate clocks,\nso full duplex can be tried later."
+	(text "TS1 is bare copper on the back of the board (the side facing the lid):\nan 11 mm pad under solder mask, pressed against the inside of the lid.\nR10 sits next to the module pin. D1 is reverse mounted and shines\nup through the board into a thin window in the lid."
 		(exclude_from_sim no)
-		(at 20.32 231.14 0)
+		(at 213.36 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "1b7ac305-c376-5a7a-b110-d1e49a2b0ff2")
-	)
-	(text "MAIN BUTTON AND RGB STATUS LED"
-		(exclude_from_sim no)
-		(at 210.18 126.32 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-				(bold yes)
-				(color 20 120 60 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "268f6e60-884a-558a-9a50-52a9d371e0fc")
+		(uuid "251d9eff-e57a-448c-87a3-461761e05fbf")
 	)
 	(text "GAIN open: 9 dB. Fit R6 (100k to GND) for 15 dB.\nSD_MODE has a 100k pull-down inside: amplifier stays off until GPIO4 goes high (left channel)."
 		(exclude_from_sim no)
@@ -5863,6 +5839,19 @@
 			(justify left bottom)
 		)
 		(uuid "49f690e2-1e19-5ff6-8b63-4df61b43c3f3")
+	)
+	(text "TOUCH PAD AND RGB STATUS LED"
+		(exclude_from_sim no)
+		(at 210.18 126.32 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+				(color 20 120 60 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ffd4d90-b0a2-47de-84f8-2b2f071811d6")
 	)
 	(text "SELECT low: data on the clock-low half (DATA1, right slot).\nNo pull resistor on DATA, per the T3902 datasheet."
 		(exclude_from_sim no)
@@ -5955,6 +5944,17 @@
 			(justify left bottom)
 		)
 		(uuid "afd35629-2b04-50ba-b352-6ceb616d8662")
+	)
+	(text "GPIO35-37: octal PSRAM inside the module, not usable.\nGPIO0, 3, 45, 46: strapping pins, left at their defaults\n(GPIO0: BOOT button plus the chip pull-up, as on the DevKitC-1).\nGPIO8: capacitive touch pad (touch channel 8).\nGPIO9, 10, 12, 13, 15, 17, 18: free for later use. UART0 (GPIO43/44) is unused:\nthe console is the native USB port. R8/R9 are the series resistors\nEspressif asks for next to the USB pins.\nMic on I2S0 (PDM) and amplifier on I2S1 are separate ports, so the\ndevice listens while it plays (wake word and interruption)."
+		(exclude_from_sim no)
+		(at 20.32 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba2d4714-90b3-413c-af18-03bc5e53ad69")
 	)
 	(text "USB-C INPUT (5 V SINK, USB 2.0)"
 		(exclude_from_sim no)
@@ -6352,6 +6352,17 @@
 			(color 130 50 180 1)
 		)
 		(uuid "07bca886-86d9-5ac2-9c27-b216ca1e32be")
+	)
+	(wire
+		(pts
+			(xy 228.6 152.4) (xy 241.3 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 20 140 60 1)
+		)
+		(uuid "0845df83-f1b8-497c-ac96-9fafed65cbba")
 	)
 	(wire
 		(pts
@@ -6864,16 +6875,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 182.88) (xy 92.71 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a472607-28d5-4448-99b7-1c8d1915190d")
-	)
-	(wire
-		(pts
 			(xy 304.8 139.7) (xy 314.96 139.7)
 		)
 		(stroke
@@ -6881,6 +6882,17 @@
 			(type default)
 		)
 		(uuid "6b2bb804-2796-523d-8d19-d0ea65e83a0e")
+	)
+	(wire
+		(pts
+			(xy 219.71 152.4) (xy 223.52 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 20 140 60 1)
+		)
+		(uuid "6b514d76-11e4-4ac1-992f-b9da2d48975e")
 	)
 	(wire
 		(pts
@@ -7280,13 +7292,14 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 152.4) (xy 223.52 152.4)
+			(xy 100.33 182.88) (xy 92.71 182.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
+			(color 20 140 60 1)
 		)
-		(uuid "cdabf27b-6ef6-410f-9254-466db4d103a2")
+		(uuid "cffe5875-8037-46cb-b32a-0c68f05ceb1b")
 	)
 	(wire
 		(pts
@@ -7451,16 +7464,6 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 152.4) (xy 241.3 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fbabf71b-1a17-4065-9c53-64800306f54c")
-	)
-	(wire
-		(pts
 			(xy 50.8 68.58) (xy 54.61 68.58)
 		)
 		(stroke
@@ -7491,16 +7494,6 @@
 			(justify left bottom)
 		)
 		(uuid "01e3db31-023d-50a0-99be-8f604b7f1bef")
-	)
-	(label "TOUCH"
-		(at 92.71 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "034d1e28-27d6-4db2-acd2-e7d5e636b634")
 	)
 	(label "EN"
 		(at 215.9 222.25 0)
@@ -7567,16 +7560,6 @@
 		)
 		(uuid "3b9de609-ea85-5142-b1b8-c9f646da4ec7")
 	)
-	(label "TOUCH_PAD"
-		(at 230.505 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "41e66914-4089-4002-be6a-924cbb0ada4a")
-	)
 	(label "BOOT"
 		(at 60.96 175.26 0)
 		(effects
@@ -7632,16 +7615,6 @@
 		)
 		(uuid "601b1929-3609-51af-9cc4-434d694e7aed")
 	)
-	(label "TOUCH"
-		(at 219.71 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6149e9da-0371-45a3-9ccb-57fd88bfc0c8")
-	)
 	(label "MIC_SCK"
 		(at 271.78 209.55 0)
 		(effects
@@ -7652,6 +7625,17 @@
 			(justify left bottom)
 		)
 		(uuid "62a83a42-ac08-5b1c-9e1f-3e12fec51291")
+	)
+	(label "TOUCH"
+		(at 219.71 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 20 140 60 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a4b1dbe-a8d1-404e-b004-f3a2e922bcc1")
 	)
 	(label "MIC_SD"
 		(at 182.88 97.79 180)
@@ -7749,6 +7733,17 @@
 		)
 		(uuid "b8da0c7b-30a4-5705-9070-e4562a001ed0")
 	)
+	(label "TOUCH_PAD"
+		(at 229.87 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 20 140 60 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c1035a0f-b0b8-486f-9961-01bda66b7bda")
+	)
 	(label "AMP_SD_MODE"
 		(at 92.71 172.72 180)
 		(effects
@@ -7792,6 +7787,17 @@
 			(justify left bottom)
 		)
 		(uuid "e98c3770-071e-59d5-967c-4622097d9c8f")
+	)
+	(label "TOUCH"
+		(at 92.71 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 20 140 60 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec03c7dd-a76b-4dc0-a60c-22b11b1866bc")
 	)
 	(label "LED_DATA"
 		(at 92.71 203.2 180)
