@@ -1,7 +1,7 @@
-base valid: True solids: 1 volume cm3: 7.31
+base valid: True solids: 1 volume cm3: 7.29
 base box X -29.50..38.10  Y -33.10..34.50  Z -4.50..6.20
 grille: 62 holes of 2.8, open area 382 mm2, plate 1.4 thick under the cone
 snap arms: length 10.2, thickness 1.2, deflection 0.65 -> bending strain 1.1 %
 exported /Users/drewradcliff/repos/chat-node/mech/base.step (coloured, GUI)
-fab: {"volume_cm3": 7.308, "area_cm2": 87.32, "size_x_mm": 67.6, "size_y_mm": 67.6, "size_z_mm": 10.7}
+fab: {"volume_cm3": 7.291, "area_cm2": 87.18, "size_x_mm": 67.6, "size_y_mm": 67.6, "size_z_mm": 10.7}
 OK

@@ -1,4 +1,4 @@
 speaker stand-in valid: True True
-speaker box X -15.70..24.30  Y -19.30..20.70  Z 2.80..20.30
+speaker box X -18.71..21.29  Y -9.24..30.76  Z 2.80..20.30
 exported /Users/drewradcliff/repos/chat-node/mech/speaker_standin.step (coloured, GUI)
 OK

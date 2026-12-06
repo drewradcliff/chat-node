@@ -50,11 +50,29 @@ BOARD_Y0, BOARD_Y1 = -15.0, 22.0
 BOARD_R = 1.0
 TAB_X0, TAB_X1, TAB_Y1 = -2.5, 9.5, 31.5        # USB-C tab at the back
 PCB_HOLES = [(24.8, 19.0), (-16.6, 19.0), (-13.0, -12.6)]   # H1, H2, H3
-PCB_LAND_D = 5.0                    # lands under the lid, LID_GAP tall
-PCB_PILOT_D = 1.7                   # M2 thread-forming
-PCB_PILOT_DEPTH = 2.0               # from the land face: leaves 0.7 under the lid top
-PCB_SCREW_L = 3.0                   # M2 x 3: 1.4 mm in the plastic
-M2_HEAD_D, M2_HEAD_H = 3.8, 1.6
+PCB_LAND_D = 5.0                    # lands under the lid at the holes, LID_GAP tall
+PIN_HOLES = (0, 2)                  # printed locating pins in H1 and H3; H2 only gets a land
+PIN_D = 1.9                         # in the 2.2 mm holes: 0.15 radial
+PIN_LEN = 1.2                       # below the board back (board 1.6)
+PIN_TIP_CHAMFER = 0.3
+
+# board clamps: thread-forming screws from below into stub bosses hanging from the lid just outside the
+# board outline; a large washer under the pan head overlaps the board's component side and clamps it up
+# against a land under the lid
+CLAMP_OFF = 1.9                     # screw axis outside the board edge (0.25 gap + 0.85 pilot + 0.8 wall)
+CLAMPS = [(BOARD_X0 - CLAMP_OFF, 11.0, (-1, 0)),          # A: left edge, back part (J2 blocks the middle)
+          (-10.0, BOARD_Y0 - CLAMP_OFF, (0, -1)),         # B: front edge, as far right as the antenna allows
+          (21.5, BOARD_Y1 + CLAMP_OFF, (0, 1))]           # C: back edge, right of the USB tab
+                                    # (x, y, outward normal of the board edge); the right edge is blocked by
+                                    # the module (X <= 27), RESET/BOOT (X <= 27.75) and the wall
+CLAMP_WASHER_D, CLAMP_WASHER_T = 6.0, 0.5       # DIN 9021 M2 (2.2 x 6 x 0.5)
+CLAMP_SCREW_L = 4.0                 # M2 x 4 pan head thread-forming
+CLAMP_HEAD_D, CLAMP_HEAD_H = 3.8, 1.6
+CLAMP_PILOT_D = 1.7
+CLAMP_BOSS_D = 5.4                  # stub boss round the screw
+CLAMP_FACE_GAP = 0.1                # boss face above the board's component side: the washer bears on the board
+CLAMP_LAND_D = 6.0                  # land under the lid over the clamp, LID_GAP tall
+CLAMP_SKIN = 0.6                    # lid left over the pilot hole
 
 TOUCH_XY, TOUCH_D = (0.0, -2.7), 11.0           # copper pad on the board back (TS1)
 LED_XY = (0.0, 4.7)                             # reverse-mount LED D1, shines up through a slot
@@ -94,6 +112,7 @@ USB_Z = BOARD_COMP_Z - 1.58         # 23.62: receptacle centre
 USB_MOUTH_Y = 32.5
 USB_SHELL_W, USB_SHELL_H, USB_SHELL_L = 8.94, 3.16, 7.30
 USB_FLAT_Y = 32.7                   # local flat on the inside of the round wall, 0.2 from the mouth
+USB_FLAT_Z0 = 18.5                  # the flat starts here (leaves the bottom of the back free for the speaker)
 USB_OPEN_W, USB_OPEN_H = 13.1, 7.0  # rounded-rectangle opening through the wall
 USB_OPEN_R = 2.0
 USB_OPEN_CHAMFER = 0.4
@@ -104,7 +123,7 @@ USB_PLUG_R = 1.5                    # assumed corner radius of that overmould
 RIB_CLEAR = 0.25                    # rib to board edge
 RIB_T = 2.0
 RIB_BOTTOM_Z = BOARD_COMP_Z - 0.6   # 24.6
-FRONT_RIB_X = (-14.0, 6.0)          # stop at the board's front edge: takes the plug insertion force
+FRONT_RIB_X = (-6.0, 6.0)           # stop at the board's front edge (with clamp boss B): takes the plug force
 TAB_RIB_Y0 = 23.3                   # ribs either side of the USB tab, from here to the wall
 
 # ───────────────────────── ESP32 module / antenna keep-out ─────────────────────────
@@ -122,7 +141,9 @@ JST_X, JST_Y, JST_H = 5.0, 8.0, 6.6
 TACT_XY = [(24.0, 13.7), (24.0, 8.0)]
 
 # ───────────────────────── speaker: Same Sky CMS-4017-34SP (bought), on the base, firing down ─────────────────────────
-SPK_XY = AXIS
+SPK_SHIFT = 10.5                    # speaker moved away from the antenna, along the line from the antenna's
+SPK_SHIFT_DIR = (-4.7 / 16.39, 15.7 / 16.39)    # nearest corner (9, -15) through the axis; limit: the locating
+SPK_XY = (AXIS[0] + SPK_SHIFT * SPK_SHIFT_DIR[0], AXIS[1] + SPK_SHIFT * SPK_SHIFT_DIR[1])   # ring 0.9 from the wall
 SPK_D = 40.0
 SPK_D_TOL = 0.3
 SPK_FLANGE_T = 1.7
@@ -130,7 +151,7 @@ SPK_BASKET_D = 37.0                 # stand-in envelope between flange and shoul
 SPK_MAGNET_D = 23.0
 SPK_GASKET_ID, SPK_GASKET_OD = 36.0, 38.8
 SPK_OPEN_D = 35.6                   # free area in front of the cone
-SPK_TAB_ANGLE = 180.0               # solder tabs point at the JST connector (-X)
+SPK_TAB_ANGLE = 215.0               # solder tabs point at the JST connector
 SPK_FLANGE_TOP_Z = SPK_FRONT_Z + SPK_FLANGE_T   # 4.5
 SPK_BASKET_TOP_Z = SPK_FRONT_Z + SPK_SHOULDER   # 14.1
 SPK_BACK_Z = SPK_FRONT_Z + SPK_DEPTH            # 20.3
@@ -144,7 +165,8 @@ GRILLE_PITCH = 4.0                  # ring and hole spacing: web 1.2
 GRILLE_RINGS = 4
 
 # snap arms: tangential cantilevers on the base, the lip at the free end hooks over the flange
-SNAP_ANGLES = (90.0, 210.0, 330.0)  # post angle; the arm runs counter-clockwise from it
+SNAP_ANGLES = (40.0, 160.0, 280.0)  # post angle; the arm runs counter-clockwise from it (clear of the
+                                    # wall towards the shift and of the solder tabs)
 SNAP_POST_A = 6.0                   # post width, degrees
 SNAP_ARM_A = 28.0                   # arm length, degrees (about 10 mm)
 SNAP_LIP_A = 5.0
@@ -155,7 +177,8 @@ SNAP_LIP_LAND = 0.4                 # vertical land of the lip before the 45 deg
 
 # ───────────────────────── base fixing: M2.5 x 8 thread-forming countersunk, into shell bosses ─────────────────────────
 BASE_SCREW_R = 30.0                 # from the axis
-BASE_SCREW_ANGLES = (15.0, 120.0, 240.0)        # kept > 15 mm from the antenna, outside the board
+BASE_SCREW_ANGLES = (5.0, 185.0, 240.0)         # > 15 mm from the antenna, outside the board, clear of the
+                                    # speaker (which now fills the back) and of the clamp screws' paths
 BASE_BOSS_D = 6.0
 BASE_PILOT_D = 2.1
 BASE_PILOT_DEPTH = 7.0              # from the base top
@@ -169,10 +192,13 @@ LIP_T = 1.2                         # shell wall left outside the base plate
 BASE_CLEAR = 0.2                    # radial gap base edge to rebate
 R_REBATE = R_OUT - LIP_T            # 34.0
 R_BASE = R_REBATE - BASE_CLEAR      # 33.8
+HOOK_ANGLE, HOOK_SPAN = 90.0, 50.0  # bevel hook at the back rim (no screw fits there): the base hooks under a
+HOOK_SIZE = 1.0                     # 45 degree shelf in the rebate, then swings down onto the screws
+HOOK_CLEAR = 0.25
 
 # ───────────────────────── feet ─────────────────────────
-FOOT_ANGLES = (60.0, 180.0, 300.0)
-FOOT_R = 27.5                       # from the axis
+FOOT_ANGLES = (40.0, 160.0, 280.0)  # 120 degrees apart, clear of the grille (which moved with the speaker)
+FOOT_R = 28.5                       # from the axis
 FOOT_D, FOOT_H = 10.0, 4.5          # printed feet: gap under the base 4.5 bare, more with pads
 FOOT_PAD_D, FOOT_PAD_DEPTH = 8.3, 0.5   # recess for an 8 mm stick-on bumper
 FOOT_PAD_H = 2.2                    # 3M Bumpon SJ5302 (7.9 x 2.2)
@@ -374,13 +400,25 @@ def tact_switches():
                               for x, y in TACT_XY])
 
 
-def pcb_screws():
-    """M2 pan heads under the board plus the shank up into the lid."""
-    out = []
-    for x, y in PCB_HOLES:
-        s = cyl(x, y, M2_HEAD_D, BOARD_COMP_Z - M2_HEAD_H, BOARD_COMP_Z)
-        out.append(s.fuse(cyl(x, y, 2.0, BOARD_COMP_Z, BOARD_COMP_Z + PCB_SCREW_L)))
-    return Part.makeCompound(out)
+def clamp_screw_z():
+    """(washer bottom, head bottom, screw tip) Z of a clamp screw."""
+    zw = BOARD_COMP_Z - CLAMP_WASHER_T
+    return zw, zw - CLAMP_HEAD_H, zw + CLAMP_SCREW_L
+
+
+def clamp_washers():
+    zw, _, _ = clamp_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_WASHER_D, zw, BOARD_COMP_Z) for x, y, _ in CLAMPS])
+
+
+def clamp_screws():
+    """M2 pan head + shank (the washer is separate)."""
+    zw, zh, zt = clamp_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_HEAD_D, zh, zw).fuse(cyl(x, y, 2.0, zw, zt)) for x, y, _ in CLAMPS])
+
+
+def clamp_boss_z():
+    return BOARD_COMP_Z + CLAMP_FACE_GAP
 
 
 def base_screw_solids():

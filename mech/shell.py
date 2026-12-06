@@ -23,10 +23,21 @@ def inner_features():
     """Everything that hangs from the lid or stands on the wall, before clipping to the cavity."""
     f = []
     # local flat on the inside of the round wall at the USB-C mouth
-    f.append(box(-50, 50, P.USB_FLAT_Y, 60, P.BASE_T, P.CEIL_Z + 0.5))
-    # PCB lands at the three screw holes
-    for x, y in P.PCB_HOLES:
+    f.append(box(-50, 50, P.USB_FLAT_Y, 60, P.USB_FLAT_Z0, P.CEIL_Z + 0.5))
+    # lands at the three mounting holes, printed locating pins in two of them
+    for i, (x, y) in enumerate(P.PCB_HOLES):
         f.append(cyl(x, y, P.PCB_LAND_D, P.BOARD_BACK_Z, P.CEIL_Z + 0.5))
+        if i in P.PIN_HOLES:
+            z0, c = P.BOARD_BACK_Z - P.PIN_LEN, P.PIN_TIP_CHAMFER
+            pin = cyl(x, y, P.PIN_D, z0 + c, P.BOARD_BACK_Z + 0.01).fuse(cone(x, y, P.PIN_D - 2 * c, z0, P.PIN_D, z0 + c))
+            f.append(pin)
+    # board clamps: land over the board edge, stub boss beside it (cut back 0.25 from the board edge)
+    for x, y, (nx, ny) in P.CLAMPS:
+        f.append(cyl(x, y, P.CLAMP_LAND_D, P.BOARD_BACK_Z, P.CEIL_Z + 0.5))
+        boss = cyl(x, y, P.CLAMP_BOSS_D, P.clamp_boss_z(), P.CEIL_Z + 0.5)
+        d = P.CLAMP_OFF - P.RIB_CLEAR                     # screw axis to the cut, towards the board
+        boss = boss.cut(P.half_space_beyond((x, y), -nx, -ny, d, 0, 40))
+        f.append(boss)
     # base screw bosses: full-height columns tied into the wall by a radial web
     for a, (x, y) in zip(P.BASE_SCREW_ANGLES, P.base_screws()):
         f.append(cyl(x, y, P.BASE_BOSS_D, P.BASE_T, P.CEIL_Z + 0.5))
@@ -39,6 +50,16 @@ def inner_features():
     for x0, x1 in ((P.TAB_X0 - c - P.RIB_T, P.TAB_X0 - c), (P.TAB_X1 + c, P.TAB_X1 + c + P.RIB_T)):
         f.append(box(x0, x1, P.TAB_RIB_Y0, 60, P.RIB_BOTTOM_Z, P.CEIL_Z + 0.5))
     return f
+
+
+def hook_shelf():
+    """45 degree shelf in the rebate at the back: the base plate's bevelled edge rests on it."""
+    r, h = P.R_IN, P.HOOK_SIZE
+    prof = Part.Face(Part.makePolygon([V(r, 0, 0), V(r + h + 0.2, 0, 0), V(r + h + 0.2, 0, h), V(r + h, 0, h), V(r, 0, 0)]))
+    sh = prof.revolve(V(0, 0, 0), V(0, 0, 1), P.HOOK_SPAN)
+    sh.rotate(V(0, 0, 0), V(0, 0, 1), P.HOOK_ANGLE - P.HOOK_SPAN / 2)
+    sh.translate(V(AX, AY, 0))
+    return sh
 
 
 def usb_opening():
@@ -79,15 +100,15 @@ def build():
         cuts.append(P.prism(x - w / 2, x + w / 2, P.USB_LEG_POCKET_Y0, P.USB_LEG_POCKET_Y1, w / 2 - 0.01,
                             P.CEIL_Z - 1, P.USB_LEG_POCKET_TOP))
     # pilot holes
-    for x, y in P.PCB_HOLES:
-        cuts.append(cyl(x, y, P.PCB_PILOT_D, P.BOARD_BACK_Z - 1, P.BOARD_BACK_Z + P.PCB_PILOT_DEPTH))
+    for x, y, _ in P.CLAMPS:
+        cuts.append(cyl(x, y, P.CLAMP_PILOT_D, P.clamp_boss_z() - 1, P.LID_TOP_Z - P.CLAMP_SKIN))
     for x, y in P.base_screws():
         cuts.append(cyl(x, y, P.BASE_PILOT_D, P.BASE_T - 1, P.BASE_T + P.BASE_PILOT_DEPTH))
     # USB-C opening through the round wall
     cuts.append(usb_opening())
     for cu in cuts:
         body = body.cut(cu)
-    body = body.removeSplitter()
+    body = body.fuse(hook_shelf()).removeSplitter()
 
     # chamfer the outside edge of the USB opening (edges on the outer cylinder inside the opening box)
     ch = P.USB_OPEN_CHAMFER
@@ -117,8 +138,10 @@ def main(log):
         % (2 * P.R_OUT, P.LID_TOP_Z, AX, AY, 130 - AX, 100 - AY))
     log("mic tube: %.2f long (hole %.1f, countersink %.1f), foam recess %.1f x %.1f"
         % (P.LID_TOP_Z - P.MIC_CSK - P.CEIL_Z - P.MIC_RECESS, P.MIC_HOLE_D, P.MIC_CSK, P.MIC_RECESS_D, P.MIC_RECESS))
-    log("lid left over PCB pilot holes: %.2f; over the lens flange: %.2f; over the USB leg pockets: %.2f"
-        % (P.LID_TOP_Z - P.BOARD_BACK_Z - P.PCB_PILOT_DEPTH, P.LID_TOP_Z - P.LENS_CB_TOP_Z,
+    log("clamp bosses: face Z %.2f, pilot %.1f x %.2f deep, %.1f of lid over it; over the lens flange: %.2f; "
+        "over the USB leg pockets: %.2f"
+        % (P.clamp_boss_z(), P.CLAMP_PILOT_D, P.LID_TOP_Z - P.CLAMP_SKIN - P.clamp_boss_z(), P.CLAMP_SKIN,
+           P.LID_TOP_Z - P.LENS_CB_TOP_Z,
            P.LID_TOP_Z - P.USB_LEG_POCKET_TOP))
     P.save("shell", [("shell", s, P.COL_SHELL)], log)
     P.write_fab("shell", "Shell", s, {"process": "mjf", "material": "pa12", "color": "black"}, log)

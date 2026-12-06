@@ -27,8 +27,15 @@ def snap_arm(a):
 
 
 def build():
-    b = cyl(C[0], C[1], 2 * P.R_BASE, 0, P.BASE_T)
+    b = cyl(P.AXIS[0], P.AXIS[1], 2 * P.R_BASE, 0, P.BASE_T)
     b = b.makeChamfer(P.BOTTOM_CHAMFER, P.edges_at_z(b, 0))
+    # 45 degree bevel under the back rim: hooks over the shelf in the shell rebate
+    hx, r1 = P.R_IN - P.HOOK_CLEAR, P.R_BASE + 1
+    prof = Part.Face(Part.makePolygon([V(hx - 1, 0, -1), V(r1, 0, -1), V(r1, 0, r1 - hx), V(hx - 1, 0, -1)]))
+    cut = prof.revolve(V(0, 0, 0), V(0, 0, 1), P.HOOK_SPAN + 6)
+    cut.rotate(V(0, 0, 0), V(0, 0, 1), P.HOOK_ANGLE - P.HOOK_SPAN / 2 - 3)
+    cut.translate(V(P.AXIS[0], P.AXIS[1], 0))
+    b = b.cut(cut)
     # thinned under the cone (free air) and the grille
     b = b.cut(cyl(C[0], C[1], P.SPK_OPEN_D, P.BASE_T - P.SPK_RECESS, P.BASE_T + 1))
     for x, y in P.grille_holes():

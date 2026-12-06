@@ -1,8 +1,8 @@
-shell valid: True solids: 1 volume cm3: 22.70
+shell valid: True solids: 1 volume cm3: 22.61
 shell box X -33.80..42.40  Y -37.40..38.80  Z -0.00..29.50
 outer diameter 70.4, height 29.5, axis device (4.3, 0.7) = KiCad (125.7, 99.3)
 mic tube: 1.20 long (hole 1.5, countersink 0.8), foam recess 4.4 x 0.4
-lid left over PCB pilot holes: 0.70; over the lens flange: 1.10; over the USB leg pockets: 1.30
+clamp bosses: face Z 25.30, pilot 1.7 x 3.60 deep, 0.6 of lid over it; over the lens flange: 1.10; over the USB leg pockets: 1.30
 exported /Users/drewradcliff/repos/chat-node/mech/shell.step (coloured, GUI)
-fab: {"volume_cm3": 22.699, "area_cm2": 200.3, "size_x_mm": 70.4, "size_y_mm": 70.4, "size_z_mm": 29.5}
+fab: {"volume_cm3": 22.605, "area_cm2": 201.61, "size_x_mm": 70.4, "size_y_mm": 70.4, "size_z_mm": 29.5}
 OK
