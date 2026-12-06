@@ -15015,25 +15015,23 @@
 		(dnp no)
 		(uuid "dbebee7e-5a4c-4a6c-9257-a018ac72a736")
 		(property "Reference" "R10"
-			(at 225.552 151.638 0)
+			(at 226.06 150.114 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 227.076 151.638 0)
+			(at 226.06 154.686 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
@@ -15087,11 +15085,11 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
-		(pin "1"
-			(uuid "df51eb8a-ac41-4228-be24-1ace7dc25a9b")
-		)
 		(pin "2"
 			(uuid "0a499d03-a15e-49ea-ae6c-16817849c40c")
+		)
+		(pin "1"
+			(uuid "df51eb8a-ac41-4228-be24-1ace7dc25a9b")
 		)
 		(instances
 			(project "chat-node"
