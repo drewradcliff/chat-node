@@ -21703,17 +21703,6 @@
 		(layer "Edge.Cuts")
 		(uuid "593cf727-760e-44b1-8fed-53bae18f14c7")
 	)
-	(gr_text "RST"
-		(at 137.9 119.6 0)
-		(layer "F.SilkS")
-		(uuid "055477e4-9f92-4235-9d15-11611ecc7c39")
-		(effects
-			(font
-				(size 0.7 0.7)
-				(thickness 0.11)
-			)
-		)
-	)
 	(gr_text "BOOT"
 		(at 110 96.3 0)
 		(layer "F.SilkS")
