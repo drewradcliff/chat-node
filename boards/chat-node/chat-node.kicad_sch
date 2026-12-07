@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260830)
+	(version 20261025)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "3b3ca154-9241-5c62-8dd2-be353e53b093")
@@ -7055,10 +7055,52 @@
 		(uuid "d36dbad8-50f0-4665-b36d-a96ce4caa774")
 	)
 	(junction
+		(at 264.16 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "03b66565-c729-5126-a424-1e7235583795")
+	)
+	(junction
+		(at 60.96 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "03d2e776-97d0-5233-85b9-96817d51a7e2")
+	)
+	(junction
+		(at 264.16 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "041960ef-ffdc-502c-8141-ee9cc73c014a")
+	)
+	(junction
+		(at 254 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "05fa30c8-40a1-561c-bfdd-ac25696ce13c")
+	)
+	(junction
 		(at 185.42 39.37)
 		(diameter 0)
 		(color 225 120 0 1)
 		(uuid "082c3d32-563e-5d6d-a1e3-486002a72070")
+	)
+	(junction
+		(at 93.98 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0c538f45-81af-5f70-9d47-f058388474c9")
+	)
+	(junction
+		(at 160.02 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "146d6f7d-413f-5c37-9cb3-8e901fa9b918")
+	)
+	(junction
+		(at 93.98 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "16bcfaf6-0186-5eef-a103-ec07ccbb7987")
 	)
 	(junction
 		(at 86.36 50.8)
@@ -7079,10 +7121,34 @@
 		(uuid "20959daa-f4cb-57c2-85a2-9f3c5d1c47e5")
 	)
 	(junction
+		(at 274.32 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "251d9c07-5b1a-5aca-a6f1-36b4a642e215")
+	)
+	(junction
 		(at 127 147.32)
 		(diameter 0)
 		(color 225 120 0 1)
 		(uuid "25f9c90d-c807-52d8-b8a8-5e328c9ebc07")
+	)
+	(junction
+		(at 243.84 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2aae0c2a-12e5-53bb-a80e-94f1ee4f5b6e")
+	)
+	(junction
+		(at 228.6 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2d8a544b-ada8-5d8f-9f7b-ec609b37e96b")
+	)
+	(junction
+		(at 228.6 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2dd168da-5312-5ab0-bb88-15fb89615b13")
 	)
 	(junction
 		(at 135.89 152.4)
@@ -7097,16 +7163,34 @@
 		(uuid "3c6e955b-5f47-517d-81d5-1f5d1eed7810")
 	)
 	(junction
+		(at 274.32 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3eeb1de5-4a1d-5884-94d9-38bfc4ec3fbe")
+	)
+	(junction
 		(at 57.15 50.8)
 		(diameter 0)
 		(color 200 30 30 1)
 		(uuid "3fc69058-55c0-5816-8b1f-96af8acc1f51")
 	)
 	(junction
+		(at 254 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "42d9ce10-7a48-5575-b162-25131cebf121")
+	)
+	(junction
 		(at 154.94 81.28)
 		(diameter 0)
 		(color 225 120 0 1)
 		(uuid "4418d531-bdab-5c3f-a967-fdd66e194771")
+	)
+	(junction
+		(at 110.49 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "44426ffc-a60d-5e1b-8cec-7f2bfffd88c5")
 	)
 	(junction
 		(at 330.2 81.28)
@@ -7125,6 +7209,24 @@
 		(diameter 0)
 		(color 225 120 0 1)
 		(uuid "51e3e797-d994-59f9-9091-50227c490529")
+	)
+	(junction
+		(at 193.04 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "52642121-1608-5b5c-8733-83cca54cfec3")
+	)
+	(junction
+		(at 254 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "55cd2111-14c3-5a1d-8481-aa680b2440c6")
+	)
+	(junction
+		(at 292.1 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "56071615-c871-5492-aaf5-e6ec0da2c323")
 	)
 	(junction
 		(at 287.02 152.4)
@@ -7151,16 +7253,46 @@
 		(uuid "5e89cc7c-45b5-583a-af53-981b7830d72b")
 	)
 	(junction
+		(at 243.84 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "60b4f100-43da-517f-88f5-afd9b7f26401")
+	)
+	(junction
+		(at 127 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "668c9a49-1e8a-5ff2-b761-836432eedaf9")
+	)
+	(junction
 		(at 243.84 45.72)
 		(diameter 0)
 		(color 200 30 30 1)
 		(uuid "683939cd-9aa8-54af-abe5-5dd35aebcd33")
 	)
 	(junction
+		(at 44.45 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a93cdcd-e3c2-513c-a075-58ee006e0168")
+	)
+	(junction
+		(at 243.84 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6aa48372-9776-520a-9515-214b01397210")
+	)
+	(junction
 		(at 254 45.72)
 		(diameter 0)
 		(color 200 30 30 1)
 		(uuid "6e00ad1d-b710-576d-91ef-6ed20e70dfee")
+	)
+	(junction
+		(at 264.16 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6ed4068a-90f3-5ad1-afc9-ad3c73e55b8c")
 	)
 	(junction
 		(at 243.84 50.8)
@@ -7175,10 +7307,64 @@
 		(uuid "737c3b1a-4b43-590c-adfe-d3684bc03809")
 	)
 	(junction
+		(at 274.32 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7521b3e7-253d-5122-b550-429371e94533")
+	)
+	(junction
+		(at 176.53 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78155bbd-82fd-59e9-ab34-5461c42cd9e9")
+	)
+	(junction
+		(at 193.04 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8089d995-bdd3-570f-a48b-b40b9d3f580d")
+	)
+	(junction
+		(at 143.51 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8d6f8f35-f9fe-5f7b-a3f4-36876a64020a")
+	)
+	(junction
+		(at 143.51 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8e4d89c4-e08b-5125-812b-06cf7840cf17")
+	)
+	(junction
+		(at 284.48 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "915c5533-db39-5267-b094-b527b29b6550")
+	)
+	(junction
 		(at 176.53 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "919e25b6-f406-5c67-ad3b-8da369718a5a")
+	)
+	(junction
+		(at 127 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "92d30ce2-e277-50f9-a314-8a53b4288db7")
+	)
+	(junction
+		(at 209.55 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "94a5cb9e-4216-54d4-9ca5-09b99321e3b8")
+	)
+	(junction
+		(at 233.68 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95c408f1-2d46-55ee-a0b8-10b482652d91")
 	)
 	(junction
 		(at 161.29 46.99)
@@ -7193,10 +7379,34 @@
 		(uuid "a2688c67-669a-55a0-9ff7-293938da706f")
 	)
 	(junction
+		(at 209.55 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a2f0c2c8-7439-524b-b13a-f76243f4135c")
+	)
+	(junction
+		(at 110.49 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a416b7db-3afe-5b2b-85a0-3e014528db2c")
+	)
+	(junction
+		(at 160.02 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa98712b-808b-5340-a4a1-1d461e0b8336")
+	)
+	(junction
 		(at 63.5 50.8)
 		(diameter 0)
 		(color 200 30 30 1)
 		(uuid "aac5dcac-58f2-5575-af28-d24ab024f903")
+	)
+	(junction
+		(at 264.16 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b16d9ddd-7996-5154-abfd-58506bf7f3fa")
 	)
 	(junction
 		(at 330.2 69.85)
@@ -7211,16 +7421,64 @@
 		(uuid "b41ecc95-8230-5849-a828-f7071de70da7")
 	)
 	(junction
+		(at 254 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b42fbbdf-c735-5b1b-9020-e015e80c0d3f")
+	)
+	(junction
+		(at 77.47 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bc74f287-f087-5e36-ac7e-bc955c49f85d")
+	)
+	(junction
+		(at 60.96 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bcd47102-d2d6-5b85-ad92-7a0469b52086")
+	)
+	(junction
 		(at 284.48 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c0e8dcf3-a480-40bd-a04a-58c06fdb0566")
 	)
 	(junction
+		(at 176.53 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c2635215-5aa2-57a0-bf00-b41c423ecb64")
+	)
+	(junction
+		(at 233.68 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c522d882-2a69-5317-94bb-0d9ece952a75")
+	)
+	(junction
+		(at 44.45 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf4831eb-1c96-5b6f-b756-586eee2e645a")
+	)
+	(junction
 		(at 165.1 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cf568583-09ed-4ed2-a6fe-e3977f4d4cec")
+	)
+	(junction
+		(at 243.84 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e01548c8-8cf6-5731-a1c2-03ddeda70689")
+	)
+	(junction
+		(at 77.47 252.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e7cf4439-1855-5464-a3ac-d7b5f760def4")
 	)
 	(junction
 		(at 54.61 63.5)
@@ -7239,6 +7497,24 @@
 		(diameter 0)
 		(color 225 120 0 1)
 		(uuid "f44e6f5f-0c41-59a7-8ada-aaa8199c2d36")
+	)
+	(junction
+		(at 284.48 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f93b0f3d-3750-588b-b540-06057ba68252")
+	)
+	(junction
+		(at 274.32 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fc250eb9-f78e-5e0b-ba28-2b22f31a249b")
+	)
+	(junction
+		(at 292.1 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fee58b52-0e09-575c-b988-3618774edef8")
 	)
 	(no_connect
 		(at 100.33 170.18)
@@ -10835,7 +11111,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "chat-node:SW_Push_1P1T_XKB_TS-1187A"
 			(at 48.26 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -11365,7 +11641,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "chat-node:SW_Push_1P1T_XKB_TS-1187A"
 			(at 48.26 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -12709,7 +12985,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"
+		(property "Footprint" "chat-node:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"
 			(at 287.02 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -13291,7 +13567,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(property "Footprint" "chat-node:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 			(at 35.56 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -15559,7 +15835,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1U"
+		(property "Footprint" "chat-node:ESP32-S3-WROOM-1U"
 			(at 115.57 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -19733,7 +20009,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+		(property "Footprint" "chat-node:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
 			(at 373.38 69.85 0)
 			(hide yes)
 			(show_name no)
