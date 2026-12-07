@@ -27621,41 +27621,6 @@
 		)
 	)
 	(zone
-		(layer "B.Cu")
-		(uuid "086211a9-eed7-4dfe-9800-396edcce6392")
-		(name "touch_keepout_1")
-		(hatch edge 0)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 132.65 100) (xy 132.324526 102.054963) (xy 131.379963 103.908772) (xy 129.908772 105.379963)
-				(xy 128.054963 106.324526) (xy 126 106.65) (xy 123.945037 106.324526) (xy 122.091228 105.379963)
-				(xy 120.620037 103.908772) (xy 119.675474 102.054963) (xy 119.35 100) (xy 119.675474 97.945037)
-				(xy 120.620037 96.091228) (xy 122.091228 94.620037) (xy 123.945037 93.675474) (xy 126 93.35) (xy 128.054963 93.675474)
-				(xy 129.908772 94.620037) (xy 131.379963 96.091228) (xy 132.324526 97.945037)
-			)
-		)
-	)
-	(zone
 		(net "GND")
 		(layer "B.Cu")
 		(uuid "73c059dd-26ec-469b-84e4-990f9d885a5f")
@@ -28963,76 +28928,6 @@
 				(xy 114.874152 80.385857) (xy 114.874154 80.385857) (xy 117.284827 78.99368) (xy 117.308702 78.98379)
 				(xy 119.182642 78.481723) (xy 119.182645 78.481723) (xy 123.019043 77.453872) (xy 123.044664 77.4505)
 				(xy 125.49502 77.4505)
-			)
-		)
-	)
-	(zone
-		(layer "B.Cu")
-		(uuid "8c5fb6aa-3255-4275-8068-bfb7eaa9e671")
-		(name "touch_keepout_3")
-		(hatch edge 0)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 116.15 100) (xy 115.848998 101.900455) (xy 114.975455 103.614879) (xy 113.614879 104.975455)
-				(xy 111.900455 105.848998) (xy 110 106.15) (xy 108.099545 105.848998) (xy 106.385121 104.975455)
-				(xy 105.024545 103.614879) (xy 104.151002 101.900455) (xy 103.85 100) (xy 104.151002 98.099545)
-				(xy 105.024545 96.385121) (xy 106.385121 95.024545) (xy 108.099545 94.151002) (xy 110 93.85) (xy 111.900455 94.151002)
-				(xy 113.614879 95.024545) (xy 114.975455 96.385121) (xy 115.848998 98.099545)
-			)
-		)
-	)
-	(zone
-		(layer "B.Cu")
-		(uuid "8fa29360-b833-4c64-b828-cee380baf3f9")
-		(name "touch_keepout_2")
-		(hatch edge 0)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 148.15 100) (xy 147.848998 101.900455) (xy 146.975455 103.614879) (xy 145.614879 104.975455)
-				(xy 143.900455 105.848998) (xy 142 106.15) (xy 140.099545 105.848998) (xy 138.385121 104.975455)
-				(xy 137.024545 103.614879) (xy 136.151002 101.900455) (xy 135.85 100) (xy 136.151002 98.099545)
-				(xy 137.024545 96.385121) (xy 138.385121 95.024545) (xy 140.099545 94.151002) (xy 142 93.85) (xy 143.900455 94.151002)
-				(xy 145.614879 95.024545) (xy 146.975455 96.385121) (xy 147.848998 98.099545)
 			)
 		)
 	)
