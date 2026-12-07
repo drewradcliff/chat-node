@@ -4604,215 +4604,6 @@
 			(symbol "SW_Push_1_1")
 			(embedded_fonts no)
 		)
-		(symbol "T3902_1"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "MK"
-				(at 5.08 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "T3902"
-				(at 8.89 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Microphone MEMS"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*T3902* Knowles*LGA*3.5x2.65mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "T3902_1_1_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 1.27) (xy -5.08 -1.27)
-					)
-					(stroke
-						(width 0.381)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -3.81 0)
-					(radius 1.27)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin output line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "DATA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "SELECT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CLK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 7.62 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "TouchPad_1"
 			(pin_numbers
 				(hide yes)
@@ -6167,7 +5958,7 @@
 						(type none)
 					)
 				)
-				(pin output line
+				(pin tri_state line
 					(at 10.16 -2.54 180)
 					(length 2.54)
 					(name "DATA"
@@ -7197,19 +6988,6 @@
 		)
 		(uuid "49f690e2-1e19-5ff6-8b63-4df61b43c3f3")
 	)
-	(text "PDM MEMS MICROPHONE"
-		(exclude_from_sim no)
-		(at 121.28 72.98 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-				(bold yes)
-				(color 0 120 120 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b8906ac-bb82-5017-a03e-b08ea687d1ef")
-	)
 	(text "Board mounts with three M2 screws\ninto bosses in the enclosure lid."
 		(exclude_from_sim no)
 		(at 331.47 229.87 0)
@@ -7289,17 +7067,6 @@
 		)
 		(uuid "9bf07e50-a262-4cf1-a129-cc4976afdd8e")
 	)
-	(text "MK1 SELECT low, MK2 SELECT high: both share one data line\n(MK1 on the clock-low half, MK2 on the clock-high half).\nNo pull resistor on DATA, per the T3902 datasheet."
-		(exclude_from_sim no)
-		(at 146.05 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3d585c5-bbec-40e2-b5f9-c9492cb492f1")
-	)
 	(text "3.3 V REGULATOR"
 		(exclude_from_sim no)
 		(at 121.28 22.18 0)
@@ -7349,19 +7116,6 @@
 			(justify left bottom)
 		)
 		(uuid "c77dfde1-d8ff-5ce9-8ccc-c12e96a43565")
-	)
-	(text "ESP32-S3-WROOM-1-N16R8 (Wi-Fi, native USB)"
-		(exclude_from_sim no)
-		(at 17.14 126.32 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-				(bold yes)
-				(color 40 70 150 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "ef898f1d-e553-577a-aba4-80e2d37bd481")
 	)
 	(junction
 		(at 185.42 39.37)
@@ -7648,16 +7402,6 @@
 	(no_connect
 		(at 130.81 157.48)
 		(uuid "f5da8dcb-f32d-5871-b715-b5eb43658976")
-	)
-	(wire
-		(pts
-			(xy 143.51 102.87) (xy 149.86 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01709a3e-0c30-47af-b861-359a40aae304")
 	)
 	(wire
 		(pts
@@ -8060,16 +7804,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 97.79) (xy 149.86 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "303d9d54-c0e5-412c-9259-c3276982b2e8")
-	)
-	(wire
-		(pts
 			(xy 274.32 269.24) (xy 274.32 266.7)
 		)
 		(stroke
@@ -8232,16 +7966,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 100.33) (xy 149.86 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3caa6cb0-3477-43ce-b071-9b59cbb442f6")
-	)
-	(wire
-		(pts
 			(xy 54.61 63.5) (xy 81.28 63.5)
 		)
 		(stroke
@@ -8271,16 +7995,6 @@
 			(type default)
 		)
 		(uuid "43c95f14-4ecd-42bf-b013-a9a9a8b26feb")
-	)
-	(wire
-		(pts
-			(xy 317.5 152.4) (xy 335.28 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47484c3c-8fff-4d11-a881-dce89050e588")
 	)
 	(wire
 		(pts
@@ -9567,16 +9281,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 190.5) (xy 153.67 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf58a2ae-2129-4cdf-b999-25109b1912cc")
-	)
-	(wire
-		(pts
 			(xy 27.94 278.13) (xy 44.45 278.13)
 		)
 		(stroke
@@ -10758,6 +10462,112 @@
 			(project "chat-node"
 				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
 					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "chat-node:T3902")
+		(at 133.35 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "03448ddb-44ff-4c09-a6a0-1a9df33db475")
+		(property "Reference" "MK2"
+			(at 138.43 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "T3902"
+			(at 142.24 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMICT3902-00-012"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "TDK InvenSense"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC" "C3171752"
+			(at 133.35 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(pin "5"
+			(uuid "c606a295-2116-4771-98d1-284c10879464")
+		)
+		(pin "4"
+			(uuid "052635aa-d289-45cd-80b2-a5b5bef29cfc")
+		)
+		(pin "3"
+			(uuid "5fcb2990-ce4a-400a-980b-d34341add23b")
+		)
+		(pin "1"
+			(uuid "f870be26-5ae9-44a1-97e2-a0c925efecda")
+		)
+		(pin "2"
+			(uuid "17058b21-6d45-4618-8b4a-0b00db911eb9")
+		)
+		(instances
+			(project "chat-node"
+				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
+					(reference "MK2")
 					(unit 1)
 				)
 			)
@@ -12178,113 +11988,6 @@
 			(project "chat-node"
 				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
 					(reference "#PWR027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "T3902_1")
-		(lib_id "chat-node:T3902")
-		(at 133.35 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1b8eb0f1-7a6a-4e55-9df7-0e6e30be07cb")
-		(property "Reference" "MK2"
-			(at 138.43 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "T3902"
-			(at 142.24 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MMICT3902-00-012"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-		)
-		(property "Manufacturer" "TDK InvenSense"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-		)
-		(property "LCSC" "C3171752"
-			(at 133.35 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-		)
-		(pin "4"
-			(uuid "31da9aa0-e334-4741-a37f-4067b77008a8")
-		)
-		(pin "3"
-			(uuid "5c6454de-5a49-45f8-93e3-a7700d665ac7")
-		)
-		(pin "2"
-			(uuid "78963399-fdcf-427b-bdc3-b736433da711")
-		)
-		(pin "1"
-			(uuid "89e98a2e-a86f-4ae4-8b7c-507ad9e7c96b")
-		)
-		(pin "5"
-			(uuid "bd27be72-5244-4949-a786-7109c633c1ea")
-		)
-		(instances
-			(project "chat-node"
-				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
-					(reference "MK2")
 					(unit 1)
 				)
 			)
@@ -13882,127 +13585,6 @@
 		)
 	)
 	(symbol
-		(lib_id "chat-node:T3902")
-		(at 165.1 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "35a9bbdc-67c5-4ac6-9df2-ffab12c4fdb8")
-		(property "Reference" "MK1"
-			(at 170.18 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "T3902"
-			(at 173.99 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MMICT3902-00-012"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "TDK InvenSense"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C3171752"
-			(at 165.1 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "5"
-			(uuid "8322cfa4-45a3-464f-a60a-06de73782aae")
-		)
-		(pin "4"
-			(uuid "3a352430-b7b4-4b41-b407-1119eccb3e47")
-		)
-		(pin "3"
-			(uuid "762b86ff-050a-42dc-975d-19629bed2c99")
-		)
-		(pin "2"
-			(uuid "819b80e4-ce5d-4abd-b9e1-da8eb5785c15")
-		)
-		(pin "1"
-			(uuid "0dbfc8cb-25b1-40d4-86c5-394d6fa119a1")
-		)
-		(instances
-			(project "chat-node"
-				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
-					(reference "MK1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 43.18 91.44 0)
 		(unit 1)
@@ -14483,6 +14065,112 @@
 			(project "chat-node"
 				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
 					(reference "#FLG002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "chat-node:T3902")
+		(at 165.1 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "45641a67-9eb6-4237-91c5-2cb864a9d281")
+		(property "Reference" "MK1"
+			(at 170.18 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "T3902"
+			(at 173.99 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMICT3902-00-012"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "TDK InvenSense"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "LCSC" "C3171752"
+			(at 165.1 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(pin "1"
+			(uuid "d2542434-1dcc-422c-b8e2-7845e6be5a1a")
+		)
+		(pin "4"
+			(uuid "1c1f38aa-d4ad-4dc6-9418-77923694cacc")
+		)
+		(pin "3"
+			(uuid "6c6d762e-a188-4f70-b708-16c6c7e4c10e")
+		)
+		(pin "2"
+			(uuid "7fe77afa-779a-4cda-abd4-d6082613e6cf")
+		)
+		(pin "5"
+			(uuid "87e22409-fc8a-4c46-9f3d-d996c1fed33b")
+		)
+		(instances
+			(project "chat-node"
+				(path "/3b3ca154-9241-5c62-8dd2-be353e53b093"
+					(reference "MK1")
 					(unit 1)
 				)
 			)
@@ -18161,7 +17849,7 @@
 	)
 	(symbol
 		(lib_id "chat-node:GND")
-		(at 124.46 95.25 0)
+		(at 121.92 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18171,7 +17859,7 @@
 		(dnp no)
 		(uuid "a9f6ff03-3026-419f-a5ef-7f91ff071de1")
 		(property "Reference" "#PWR040"
-			(at 124.46 101.6 0)
+			(at 121.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18182,7 +17870,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 99.06 0)
+			(at 121.92 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18192,7 +17880,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 95.25 0)
+			(at 121.92 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18203,7 +17891,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 95.25 0)
+			(at 121.92 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18214,7 +17902,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 124.46 95.25 0)
+			(at 121.92 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20833,7 +20521,7 @@
 	)
 	(symbol
 		(lib_id "chat-node:C_Small")
-		(at 124.46 92.71 0)
+		(at 121.92 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20843,7 +20531,7 @@
 		(dnp no)
 		(uuid "f1ba388d-1f34-4806-8696-5df0659ae9b4")
 		(property "Reference" "C27"
-			(at 124.714 90.932 0)
+			(at 122.174 90.932 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20854,7 +20542,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 124.714 94.742 0)
+			(at 122.174 94.742 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20865,7 +20553,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20876,7 +20564,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20887,7 +20575,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20898,19 +20586,19 @@
 			)
 		)
 		(property "MPN" "CL05B104KO5NNNC"
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C1525"
-			(at 124.46 92.71 0)
+			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
