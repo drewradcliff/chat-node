@@ -7495,6 +7495,16 @@
 		)
 		(uuid "01e3db31-023d-50a0-99be-8f604b7f1bef")
 	)
+	(label "TOUCH_DN"
+		(at 92.71 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0e856dbe-30ce-49ee-8a97-190e61695ef7")
+	)
 	(label "EN"
 		(at 215.9 222.25 0)
 		(effects
@@ -7787,17 +7797,6 @@
 			(justify left bottom)
 		)
 		(uuid "e98c3770-071e-59d5-967c-4622097d9c8f")
-	)
-	(label "TOUCH"
-		(at 92.71 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 20 140 60 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "ec03c7dd-a76b-4dc0-a60c-22b11b1866bc")
 	)
 	(label "LED_DATA"
 		(at 92.71 203.2 180)
@@ -15072,18 +15071,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
 			(at 226.06 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "LCSC" "C11702"
 			(at 226.06 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "0a499d03-a15e-49ea-ae6c-16817849c40c")

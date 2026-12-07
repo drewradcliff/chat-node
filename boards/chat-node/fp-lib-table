@@ -2,4 +2,7 @@
   (version 7)
   (lib (name "chat-node")(type "KiCad")(uri "${KIPRJMOD}/lib/chat-node.pretty")(options "")(descr "chat-node project footprints"))
   (lib (name "Resistor_SMD")(type "KiCad")(uri "${KIPRJMOD}/lib/Resistor_SMD.pretty")(options "")(descr "Project copy of the one stock resistor footprint the board uses"))
+  (lib (name "RF_Module")(type "KiCad")(uri "${KIPRJMOD}/lib/RF_Module.pretty")(options "")(descr "Project copy of the ESP32-S3-WROOM-1U footprint"))
+  (lib (name "LED_SMD")(type "KiCad")(uri "${KIPRJMOD}/lib/LED_SMD.pretty")(options "")(descr "Project copy of the SK6812MINI-E reverse-mount footprint"))
+  (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KIPRJMOD}/lib/Capacitor_SMD.pretty")(options "")(descr "Project copy of the 0402 capacitor footprint"))
 )
