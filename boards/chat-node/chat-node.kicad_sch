@@ -6899,6 +6899,17 @@
 		)
 		(uuid "45ab45a2-1e23-5f9c-9c7c-3dcb256ac32f")
 	)
+	(text "U1 is the external-antenna module: a 2.4 GHz antenna plugs into its connector.\nGPIO35-37: octal PSRAM inside the module, not usable.\nGPIO0, 3, 45, 46: strapping pins, left at their defaults\n(GPIO0: BOOT button plus the chip pull-up, as on the DevKitC-1).\nTouch: GPIO12 centre pad, GPIO8 volume down, GPIO1 volume up.\nPins are chosen by where they sit on the round board: mics on GPIO4/5,\namplifier on GPIO38-41, LED ring on GPIO16. Other GPIOs are free.\nUART0 (GPIO43/44) is unused: the console is the native USB port.\nR8/R9 are the series resistors Espressif asks for next to the USB pins."
+		(exclude_from_sim no)
+		(at 20.32 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c7eb815-5d0b-4c4b-b21e-77d2cf9a8777")
+	)
 	(text "ESP32-S3-WROOM-1U-N16R8 (Wi-Fi, native USB, external antenna)"
 		(exclude_from_sim no)
 		(at 17.14 126.32 0)
@@ -7005,17 +7016,6 @@
 			(justify left bottom)
 		)
 		(uuid "afd35629-2b04-50ba-b352-6ceb616d8662")
-	)
-	(text "U1 is the external-antenna module: a 2.4 GHz antenna plugs into its connector.\nGPIO35-37: octal PSRAM inside the module, not usable.\nGPIO0, 3, 45, 46: strapping pins, left at their defaults\n(GPIO0: BOOT button plus the chip pull-up, as on the DevKitC-1).\nTouch: GPIO12 centre pad, GPIO8 volume down, GPIO1 volume up.\nGPIO2, 9-11, 13-18, 21, 39, 40: free. UART0 (GPIO43/44) is unused:\nthe console is the native USB port. R8/R9 are the series resistors\nEspressif asks for next to the USB pins.\nMics on I2S0 (PDM, one clock and one data line for both) and amplifier on I2S1."
-		(exclude_from_sim no)
-		(at 20.32 231.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b711d930-3ae5-42dd-9579-6ab1916f9eb8")
 	)
 	(text "USB-C INPUT (5 V SINK, USB 2.0)"
 		(exclude_from_sim no)
@@ -7253,8 +7253,8 @@
 		(uuid "122692c0-2ac7-4bb5-a971-30ab819e4bf3")
 	)
 	(no_connect
-		(at 100.33 203.2)
-		(uuid "21aff3f0-9fe3-49b3-8472-2d09a3c9f7bb")
+		(at 100.33 180.34)
+		(uuid "195775d4-88c9-488c-bf9b-983fd0aa09d6")
 	)
 	(no_connect
 		(at 130.81 195.58)
@@ -7273,16 +7273,20 @@
 		(uuid "62a18ae4-12c3-518e-8c78-cf03eeee1989")
 	)
 	(no_connect
+		(at 100.33 177.8)
+		(uuid "66b6d947-b763-4e38-88d2-40e4214a288c")
+	)
+	(no_connect
 		(at 100.33 198.12)
 		(uuid "6aae9dfd-850a-48ec-b8f7-4fd4f73523e9")
 	)
 	(no_connect
-		(at 130.81 180.34)
-		(uuid "755eb605-7b5c-505a-ad4c-ffe924e8995c")
+		(at 130.81 193.04)
+		(uuid "6d0eed06-6f8d-4bfc-811f-1626b6b72d8b")
 	)
 	(no_connect
-		(at 130.81 187.96)
-		(uuid "7b99a312-c32c-5ec1-992a-c1e63fa4087a")
+		(at 130.81 180.34)
+		(uuid "755eb605-7b5c-505a-ad4c-ffe924e8995c")
 	)
 	(no_connect
 		(at 130.81 177.8)
@@ -7335,10 +7339,6 @@
 	(no_connect
 		(at 50.8 78.74)
 		(uuid "e9d9f35c-673a-508d-b808-deb6ac2d6bc4")
-	)
-	(no_connect
-		(at 130.81 185.42)
-		(uuid "f2c612c9-8a42-5b19-979f-04d79a955f7e")
 	)
 	(no_connect
 		(at 130.81 157.48)
@@ -7580,6 +7580,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 175.26) (xy 97.79 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13e3f810-ace4-4fc5-b7d5-8ec71b530994")
+	)
+	(wire
+		(pts
 			(xy 50.8 71.12) (xy 54.61 71.12)
 		)
 		(stroke
@@ -7660,17 +7670,6 @@
 			(type default)
 		)
 		(uuid "233e9c12-3823-51e1-baaa-68e27b720b3c")
-	)
-	(wire
-		(pts
-			(xy 100.33 180.34) (xy 92.71 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 30 90 200 1)
-		)
-		(uuid "251ce8cb-7e15-5e49-8ee1-a7ac33cdf5fb")
 	)
 	(wire
 		(pts
@@ -8196,6 +8195,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 185.42) (xy 138.43 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fe0e6ad-6178-4afd-8cca-23fede1e4cb7")
+	)
+	(wire
+		(pts
 			(xy 215.9 209.55) (xy 233.68 209.55)
 		)
 		(stroke
@@ -8541,16 +8550,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 193.04) (xy 146.05 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7fdbec85-dfa5-4390-8fca-c43ee53b4300")
-	)
-	(wire
-		(pts
 			(xy 144.78 44.45) (xy 144.78 46.99)
 		)
 		(stroke
@@ -8755,6 +8754,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 187.96) (xy 138.43 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9efcb095-e4d4-42a6-863f-96eb908435f4")
+	)
+	(wire
+		(pts
 			(xy 85.09 265.43) (xy 86.36 265.43)
 		)
 		(stroke
@@ -8803,16 +8812,6 @@
 			(type default)
 		)
 		(uuid "a2013ccd-643f-4b58-9f70-8a30a8a1ea97")
-	)
-	(wire
-		(pts
-			(xy 130.81 193.04) (xy 138.43 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4e0ebfd-0327-44f4-97fd-f7d0e893657e")
 	)
 	(wire
 		(pts
@@ -9027,17 +9026,6 @@
 			(type default)
 		)
 		(uuid "b9de2de6-e7fd-4ebf-82c8-85f95924ff3c")
-	)
-	(wire
-		(pts
-			(xy 100.33 177.8) (xy 92.71 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 30 90 200 1)
-		)
-		(uuid "bb9d62f4-41f0-548d-a4f8-ebf30de9af9d")
 	)
 	(wire
 		(pts
@@ -9577,17 +9565,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 175.26) (xy 92.71 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 30 90 200 1)
-		)
-		(uuid "efab5678-d670-520e-b352-44d406238c06")
-	)
-	(wire
-		(pts
 			(xy 264.16 266.7) (xy 274.32 266.7)
 		)
 		(stroke
@@ -9667,6 +9644,16 @@
 			(type default)
 		)
 		(uuid "f49e124b-6015-4867-b078-51a69adf5c93")
+	)
+	(wire
+		(pts
+			(xy 100.33 203.2) (xy 92.71 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6907c79-bb75-4d09-8584-c6852139a471")
 	)
 	(wire
 		(pts
@@ -9754,6 +9741,17 @@
 		)
 		(uuid "01e3db31-023d-50a0-99be-8f604b7f1bef")
 	)
+	(label "AMP_BCLK"
+		(at 138.43 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 41 92 199 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d3b4cd1-d91a-4873-a3fe-5bf2c78a8794")
+	)
 	(label "TOUCH_DN"
 		(at 92.71 182.88 180)
 		(effects
@@ -9807,28 +9805,6 @@
 		)
 		(uuid "2bf0c5f4-c08e-4044-8354-591daf35968a")
 	)
-	(label "AMP_LRCLK"
-		(at 92.71 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 30 90 200 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "32410c60-6ad0-5e6a-9bff-f48729445cc3")
-	)
-	(label "AMP_BCLK"
-		(at 92.71 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 30 90 200 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "3b9de609-ea85-5142-b1b8-c9f646da4ec7")
-	)
 	(label "BOOT"
 		(at 60.96 175.26 0)
 		(effects
@@ -9862,6 +9838,16 @@
 		)
 		(uuid "48f15302-3e34-5c5d-8ade-07ac65f0f880")
 	)
+	(label "LED_DATA"
+		(at 92.71 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4b6faa18-70b7-41de-957f-fa04183b36ad")
+	)
 	(label "AMP_LRCLK"
 		(at 266.7 66.04 180)
 		(effects
@@ -9873,12 +9859,12 @@
 		)
 		(uuid "50482b53-2de7-596f-b467-6fba9ab6449f")
 	)
-	(label "LED_DATA"
+	(label "AMP_LRCLK"
 		(at 138.43 182.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 170 130 0 1)
+				(color 41 92 199 1)
 			)
 			(justify left bottom)
 		)
@@ -9894,17 +9880,6 @@
 			(justify left bottom)
 		)
 		(uuid "5ba8374f-c3e2-4e29-9012-aba14d5d927c")
-	)
-	(label "AMP_DIN"
-		(at 92.71 175.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 30 90 200 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "601b1929-3609-51af-9cc4-434d694e7aed")
 	)
 	(label "MIC_SCK"
 		(at 271.78 209.55 0)
@@ -10086,12 +10061,12 @@
 		)
 		(uuid "b8da0c7b-30a4-5705-9070-e4562a001ed0")
 	)
-	(label "MIC_SD"
+	(label "AMP_SD_MODE"
 		(at 138.43 190.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 0 140 140 1)
+				(color 41 92 199 1)
 			)
 			(justify left bottom)
 		)
@@ -10108,12 +10083,12 @@
 		)
 		(uuid "c1035a0f-b0b8-486f-9961-01bda66b7bda")
 	)
-	(label "AMP_SD_MODE"
+	(label "MIC_SD"
 		(at 92.71 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 30 90 200 1)
+				(color 0 140 140 1)
 			)
 			(justify right bottom)
 		)
@@ -10173,6 +10148,27 @@
 		)
 		(uuid "ddbb5be1-5b0d-4610-a7a1-9bb742c9832b")
 	)
+	(label "MIC_SCK"
+		(at 92.71 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e5ec477c-7793-4ec8-8721-fafd54286de0")
+	)
+	(label "AMP_DIN"
+		(at 138.43 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 41 92 199 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6f0e2b1-2506-4ae4-8692-8d9bbf25bf58")
+	)
 	(label "EN"
 		(at 60.96 157.48 0)
 		(effects
@@ -10183,17 +10179,6 @@
 			(justify left bottom)
 		)
 		(uuid "e98c3770-071e-59d5-967c-4622097d9c8f")
-	)
-	(label "MIC_SCK"
-		(at 146.05 193.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 0 140 140 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "f4188b21-7d70-43d9-90d1-68bf3344d660")
 	)
 	(label "SPK_P"
 		(at 339.09 60.96 0)
@@ -18666,7 +18651,7 @@
 	(symbol
 		(lib_name "R_Small_US_3")
 		(lib_id "chat-node:R_Small_US")
-		(at 140.97 193.04 90)
+		(at 95.25 175.26 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18676,7 +18661,7 @@
 		(dnp no)
 		(uuid "c78fb595-1223-453f-b964-2c6253143fa3")
 		(property "Reference" "R11"
-			(at 139 195.3 90)
+			(at 93.6 177.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18686,7 +18671,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 143.3 195.3 90)
+			(at 97.2 177.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18696,7 +18681,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18707,7 +18692,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18718,7 +18703,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18729,7 +18714,7 @@
 			)
 		)
 		(property "MPN" "0402WGF220JTCE"
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -18740,7 +18725,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -18751,7 +18736,7 @@
 			)
 		)
 		(property "LCSC" "C25092"
-			(at 140.97 193.04 0)
+			(at 95.25 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
