@@ -1,5 +1,5 @@
 (kicad_pcb
-	(version 20260901)
+	(version 20261031)
 	(generator "pcbnew")
 	(generator_version "10.99")
 	(general
@@ -257,7 +257,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -3.13 -3.31) (xy -3.37 -3.64) (xy -2.89 -3.64) (xy -3.13 -3.31)
+				(xy -3.13 -3.31) (xy -3.37 -3.64) (xy -2.89 -3.64)
 			)
 			(stroke
 				(width 0.12)
@@ -3722,7 +3722,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -1.44 -1.86) (xy -1.72 -1.86) (xy -1.44 -2.14) (xy -1.44 -1.86)
+				(xy -1.44 -1.86) (xy -1.72 -1.86) (xy -1.44 -2.14)
 			)
 			(stroke
 				(width 0.12)
@@ -11257,7 +11257,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -9.2 -9.05) (xy -9.7 -9.05) (xy -9.2 -9.55) (xy -9.2 -9.05)
+				(xy -9.2 -9.05) (xy -9.7 -9.05) (xy -9.2 -9.55)
 			)
 			(stroke
 				(width 0.12)
@@ -12508,7 +12508,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -1.44 -1.86) (xy -1.72 -1.86) (xy -1.44 -2.14) (xy -1.44 -1.86)
+				(xy -1.44 -1.86) (xy -1.72 -1.86) (xy -1.44 -2.14)
 			)
 			(stroke
 				(width 0.12)
@@ -25290,6 +25290,38 @@
 		(uuid "e962b65b-bc60-499c-964f-638e25dee6da")
 	)
 	(segment
+		(start 136.39 112.83)
+		(end 134.75 112.83)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U1-IO5)")
+		(uuid "f0a74d79-f428-4726-9d93-0f7cca1d2351")
+	)
+	(segment
+		(start 134.75 101.4)
+		(end 135.3 100.85)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U1-USB_D+)")
+		(uuid "014a72c0-b344-43ab-9ceb-7d181772af13")
+	)
+	(segment
+		(start 135.3 100.85)
+		(end 135.3 93.11)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U1-USB_D+)")
+		(uuid "de9d56a2-a818-4a0a-a62a-e91c77b940e3")
+	)
+	(segment
+		(start 117.25 116.64)
+		(end 115.61 116.64)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/TOUCH_UP")
+		(uuid "a106f372-9d08-41f0-9803-daed813d961c")
+	)
+	(segment
 		(start 114.59 116.64)
 		(end 111.95 114)
 		(width 0.2)
@@ -25458,14 +25490,6 @@
 		(uuid "4dee1a5f-f476-4bb6-bd78-90962c767ba9")
 	)
 	(segment
-		(start 136.39 112.83)
-		(end 134.75 112.83)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U1-IO5)")
-		(uuid "f0a74d79-f428-4726-9d93-0f7cca1d2351")
-	)
-	(segment
 		(start 96.127738 107.227838)
 		(end 96.127738 99.447022)
 		(width 0.2)
@@ -25504,30 +25528,6 @@
 		(layer "F.Cu")
 		(net "Net-(D6-DOUT)")
 		(uuid "399b0388-26ba-44c4-abcc-be36a83efc42")
-	)
-	(segment
-		(start 134.75 101.4)
-		(end 135.3 100.85)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U1-USB_D+)")
-		(uuid "014a72c0-b344-43ab-9ceb-7d181772af13")
-	)
-	(segment
-		(start 135.3 100.85)
-		(end 135.3 93.11)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U1-USB_D+)")
-		(uuid "de9d56a2-a818-4a0a-a62a-e91c77b940e3")
-	)
-	(segment
-		(start 117.25 116.64)
-		(end 115.61 116.64)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/TOUCH_UP")
-		(uuid "a106f372-9d08-41f0-9803-daed813d961c")
 	)
 	(zone
 		(net "GND")
