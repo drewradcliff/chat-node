@@ -14325,25 +14325,23 @@
 		(dnp no)
 		(uuid "44621e80-51c2-4eae-b964-415c28067c94")
 		(property "Reference" "R13"
-			(at 225.552 166.878 0)
+			(at 226.06 165.354 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 227.076 166.878 0)
+			(at 226.06 169.926 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
@@ -15631,25 +15629,23 @@
 		(dnp no)
 		(uuid "6f39d5b6-c6b9-470e-9e19-5a7d202179c8")
 		(property "Reference" "R12"
-			(at 225.552 159.258 0)
+			(at 226.06 157.734 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 227.076 159.258 0)
+			(at 226.06 162.306 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
@@ -15784,7 +15780,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-S3-WROOM-1-N16R8"
+		(property "MPN" "ESP32-S3-WROOM-1U-N16R8"
 			(at 115.57 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -15806,7 +15802,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2913202"
+		(property "LCSC" "C3013946"
 			(at 115.57 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -18820,25 +18816,23 @@
 		(dnp no)
 		(uuid "c78fb595-1223-453f-b964-2c6253143fa3")
 		(property "Reference" "R11"
-			(at 140.462 189.738 0)
+			(at 139 188.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "22R"
-			(at 141.986 189.738 0)
+			(at 143.3 188.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
@@ -21149,7 +21143,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Touch pad 11 mm"
+		(property "Value" "Touch pad 11 mm (wake / stop)"
 			(at 250.19 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
