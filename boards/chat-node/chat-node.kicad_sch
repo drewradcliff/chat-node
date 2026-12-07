@@ -6774,17 +6774,6 @@
 		)
 		(uuid "4ffd4d90-b0a2-47de-84f8-2b2f071811d6")
 	)
-	(text "SELECT low: data on the clock-low half (DATA1, right slot).\nNo pull resistor on DATA, per the T3902 datasheet."
-		(exclude_from_sim no)
-		(at 121.92 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "584ec007-f268-5782-ae20-c117d0af1fd4")
-	)
 	(text "PDM MEMS MICROPHONE"
 		(exclude_from_sim no)
 		(at 121.28 72.98 0)
@@ -6852,6 +6841,17 @@
 			(justify left bottom)
 		)
 		(uuid "9b5f7a5a-a2c9-55bc-b12d-42ccb9bea40f")
+	)
+	(text "MK1 SELECT low, MK2 SELECT high: both share one data line\n(MK1 on the clock-low half, MK2 on the clock-high half).\nNo pull resistor on DATA, per the T3902 datasheet."
+		(exclude_from_sim no)
+		(at 146.05 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3d585c5-bbec-40e2-b5f9-c9492cb492f1")
 	)
 	(text "3.3 V REGULATOR"
 		(exclude_from_sim no)
@@ -7204,23 +7204,13 @@
 	)
 	(wire
 		(pts
-			(xy 127 210.82) (xy 134.62 210.82)
+			(xy 143.51 102.87) (xy 149.86 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0066c2a4-96f3-44d8-9ee8-2e8007047fa9")
-	)
-	(wire
-		(pts
-			(xy 96.52 193.04) (xy 88.9 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01e9cc2c-bda7-4458-a3e5-9c5463097209")
+		(uuid "01709a3e-0c30-47af-b861-359a40aae304")
 	)
 	(wire
 		(pts
@@ -7351,16 +7341,6 @@
 			(color 200 0 140 1)
 		)
 		(uuid "0dbf601b-fda2-5345-b884-64eed4166c36")
-	)
-	(wire
-		(pts
-			(xy 133.35 110.49) (xy 133.35 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e641d28-2bc3-474a-bae4-75487a33f606")
 	)
 	(wire
 		(pts
@@ -7503,6 +7483,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 97.79) (xy 149.86 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "303d9d54-c0e5-412c-9259-c3276982b2e8")
+	)
+	(wire
+		(pts
 			(xy 185.42 46.99) (xy 185.42 44.45)
 		)
 		(stroke
@@ -7530,6 +7520,16 @@
 			(type default)
 		)
 		(uuid "3592ecd5-de2a-5ccb-b844-40ef7b017853")
+	)
+	(wire
+		(pts
+			(xy 100.33 193.04) (xy 92.71 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "363ec957-5538-498d-8ef6-6fbe35d228d2")
 	)
 	(wire
 		(pts
@@ -7582,6 +7582,16 @@
 			(color 0 140 140 1)
 		)
 		(uuid "3c20bd9d-b3bf-5ab2-b4dd-b17eaea97bd1")
+	)
+	(wire
+		(pts
+			(xy 143.51 100.33) (xy 149.86 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3caa6cb0-3477-43ce-b071-9b59cbb442f6")
 	)
 	(wire
 		(pts
@@ -7701,16 +7711,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 218.44) (xy 153.67 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4fb7cc8d-4839-4985-8334-77e825496eac")
-	)
-	(wire
-		(pts
 			(xy 60.96 66.04) (xy 81.28 66.04)
 		)
 		(stroke
@@ -7785,23 +7785,13 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 102.87) (xy 151.13 102.87)
+			(xy 100.33 165.1) (xy 92.71 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "61c02eea-134d-40c1-b24e-6563826c21cb")
-	)
-	(wire
-		(pts
-			(xy 133.35 95.25) (xy 133.35 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62e05e7d-5565-45c7-a4cc-e862c31abe33")
+		(uuid "6289c311-cad3-41ba-8eff-2fed11bca41b")
 	)
 	(wire
 		(pts
@@ -7928,16 +7918,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 220.98) (xy 134.62 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7839d2a1-aeb7-4813-9cc6-4809f2060ff5")
-	)
-	(wire
-		(pts
 			(xy 54.61 71.12) (xy 54.61 68.58)
 		)
 		(stroke
@@ -7987,26 +7967,6 @@
 			(color 200 30 30 1)
 		)
 		(uuid "8a1b92b4-4531-56ff-b5a3-e1b48a3b2a63")
-	)
-	(wire
-		(pts
-			(xy 143.51 105.41) (xy 151.13 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c7e1250-32f2-4eaf-a9ba-42548c200fb4")
-	)
-	(wire
-		(pts
-			(xy 151.13 95.25) (xy 151.13 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ed854ba-42d8-47ae-8d9a-3ee0208f9a9f")
 	)
 	(wire
 		(pts
@@ -8121,6 +8081,16 @@
 			(color 200 30 30 1)
 		)
 		(uuid "a0d476c6-018a-5637-a958-137b3679c530")
+	)
+	(wire
+		(pts
+			(xy 130.81 193.04) (xy 138.43 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4e0ebfd-0327-44f4-97fd-f7d0e893657e")
 	)
 	(wire
 		(pts
@@ -8239,23 +8209,23 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 87.63) (xy 125.73 90.17)
+			(xy 130.81 190.5) (xy 138.43 190.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ca936fea-a4f0-4bb3-b120-4d407bff7d3c")
+		(uuid "c6a44144-2f1e-498a-ba43-62adafaef6eb")
 	)
 	(wire
 		(pts
-			(xy 134.62 190.5) (xy 134.62 218.44)
+			(xy 133.35 90.17) (xy 124.46 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cb15c51c-a18d-4e04-8427-8adae2359018")
+		(uuid "c9f64973-efee-4ce9-8b0a-a6bb44eb649a")
 	)
 	(wire
 		(pts
@@ -8280,13 +8250,13 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 100.33) (xy 151.13 100.33)
+			(xy 143.51 190.5) (xy 153.67 190.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ce98d508-9ab2-4e72-9010-54a81e60f91e")
+		(uuid "cf58a2ae-2129-4cdf-b999-25109b1912cc")
 	)
 	(wire
 		(pts
@@ -8298,6 +8268,16 @@
 			(color 20 140 60 1)
 		)
 		(uuid "cffe5875-8037-46cb-b32a-0c68f05ceb1b")
+	)
+	(wire
+		(pts
+			(xy 133.35 92.71) (xy 133.35 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d29a6982-0999-4403-a40d-f7ae3dcac5b3")
 	)
 	(wire
 		(pts
@@ -8342,6 +8322,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 182.88) (xy 138.43 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dea46472-2eae-4591-8c50-4adfa86302e0")
+	)
+	(wire
+		(pts
 			(xy 134.62 39.37) (xy 153.67 39.37)
 		)
 		(stroke
@@ -8374,26 +8364,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 218.44) (xy 153.67 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8848792-3429-4762-a506-dd309d5d78a8")
-	)
-	(wire
-		(pts
-			(xy 130.81 190.5) (xy 134.62 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8e79776-a778-46a1-93ec-a21fdf4ac5b2")
-	)
-	(wire
-		(pts
 			(xy 115.57 147.32) (xy 135.89 147.32)
 		)
 		(stroke
@@ -8402,16 +8372,6 @@
 			(color 225 120 0 1)
 		)
 		(uuid "e9947322-a153-5c59-8d69-bca45a4d39ab")
-	)
-	(wire
-		(pts
-			(xy 96.52 220.98) (xy 88.9 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecbff4c6-3967-48bd-920b-a236ad9113c5")
 	)
 	(wire
 		(pts
@@ -8490,16 +8450,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 87.63) (xy 125.73 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb5cbbe0-b6aa-42f3-ac97-deb08eaa54b8")
-	)
-	(wire
-		(pts
 			(xy 53.34 175.26) (xy 60.96 175.26)
 		)
 		(stroke
@@ -8563,26 +8513,6 @@
 		)
 		(uuid "1d58366f-6370-5c44-a2bd-9fe2ed6e7cc5")
 	)
-	(label "MIC_SCK"
-		(at 146.05 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1ef36df2-e141-48ea-924f-f8eac83389a6")
-	)
-	(label "MIC_SD"
-		(at 134.62 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1f5f4902-e42d-4bfb-99f3-407309f9645c")
-	)
 	(label "LED_DATA"
 		(at 284.48 152.4 180)
 		(effects
@@ -8626,16 +8556,6 @@
 		)
 		(uuid "32410c60-6ad0-5e6a-9bff-f48729445cc3")
 	)
-	(label "MIC_SCK"
-		(at 144.78 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3aab4bd3-72f2-462c-a345-6b031a486e84")
-	)
 	(label "AMP_BCLK"
 		(at 92.71 177.8 180)
 		(effects
@@ -8669,16 +8589,6 @@
 		)
 		(uuid "426cb03a-acb9-5f19-a7e5-33c919795f9f")
 	)
-	(label "TOUCH"
-		(at 88.9 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "44b3b657-e34c-48da-9eaa-84c62eef2773")
-	)
 	(label "AMP_BCLK"
 		(at 266.7 63.5 180)
 		(effects
@@ -8701,15 +8611,15 @@
 		)
 		(uuid "50482b53-2de7-596f-b467-6fba9ab6449f")
 	)
-	(label "MIC_VDD"
-		(at 144.78 95.25 180)
+	(label "LED_DATA"
+		(at 138.43 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "53a4781c-8024-4fa9-adaf-6b8fc848a477")
+		(uuid "55bca735-b118-4364-b300-4cff54144ce3")
 	)
 	(label "TOUCH_DN_PAD"
 		(at 229.87 160.02 180)
@@ -8754,6 +8664,16 @@
 		)
 		(uuid "6a4b1dbe-a8d1-404e-b004-f3a2e922bcc1")
 	)
+	(label "MIC_VDD"
+		(at 144.78 97.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6b965e68-eb71-48e5-9894-904e7de50585")
+	)
 	(label "TOUCH_UP_PAD"
 		(at 229.87 167.64 180)
 		(effects
@@ -8774,15 +8694,25 @@
 		)
 		(uuid "70e0abd0-45dc-4df7-9b2e-d3de6df2ffda")
 	)
-	(label "MIC_SD"
-		(at 144.78 100.33 180)
+	(label "TOUCH_UP"
+		(at 92.71 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "8519d077-6390-4952-b17c-1e48a33eff30")
+		(uuid "71cf2a2f-d390-45cd-9f52-0e343782f306")
+	)
+	(label "TOUCH"
+		(at 92.71 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "84690df4-c4d3-4bed-85de-1a7b8ee665d9")
 	)
 	(label "TOUCH_UP"
 		(at 219.71 167.64 180)
@@ -8805,15 +8735,15 @@
 		)
 		(uuid "9a91ebdf-84de-54ee-af68-75997bca3620")
 	)
-	(label "LED_DATA"
-		(at 134.62 210.82 180)
+	(label "MIC_SD"
+		(at 144.78 102.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "a8518a60-99a7-4e41-83b8-89f40ef99c02")
+		(uuid "a0d58ace-88fb-4df9-bfce-67cb3d8cdaea")
 	)
 	(label "TOUCH_DN"
 		(at 219.71 160.02 180)
@@ -8878,6 +8808,16 @@
 		)
 		(uuid "b8da0c7b-30a4-5705-9070-e4562a001ed0")
 	)
+	(label "MIC_SD"
+		(at 138.43 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b9ee29c1-d059-4c9f-a6a3-5357f060e8e5")
+	)
 	(label "TOUCH_PAD"
 		(at 229.87 152.4 0)
 		(effects
@@ -8900,15 +8840,15 @@
 		)
 		(uuid "c4e8ee73-f220-5ebf-9640-6613f4b90546")
 	)
-	(label "TOUCH_UP"
-		(at 88.9 193.04 180)
+	(label "MIC_VDD"
+		(at 125.73 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "c843d99b-b1ab-4704-9e24-9d1133929227")
+		(uuid "c80bf097-1b46-48e4-99bf-32739eacc5e1")
 	)
 	(label "BOOT"
 		(at 92.71 162.56 180)
@@ -8942,15 +8882,15 @@
 		)
 		(uuid "dc955b79-05fa-4b62-baea-cfd73b07f5d8")
 	)
-	(label "MIC_VDD"
-		(at 127 87.63 180)
+	(label "MIC_SCK"
+		(at 144.78 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "dfce7693-4540-475b-86e4-436154ed3dba")
+		(uuid "ddbb5be1-5b0d-4610-a7a1-9bb742c9832b")
 	)
 	(label "EN"
 		(at 60.96 157.48 0)
@@ -8962,6 +8902,16 @@
 			(justify left bottom)
 		)
 		(uuid "e98c3770-071e-59d5-967c-4622097d9c8f")
+	)
+	(label "MIC_SCK"
+		(at 146.05 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4188b21-7d70-43d9-90d1-68bf3344d660")
 	)
 	(label "SPK_P"
 		(at 339.09 60.96 0)
@@ -10453,7 +10403,7 @@
 	(symbol
 		(lib_name "T3902_1")
 		(lib_id "chat-node:T3902")
-		(at 133.35 102.87 0)
+		(at 133.35 100.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10463,7 +10413,7 @@
 		(dnp no)
 		(uuid "1b8eb0f1-7a6a-4e55-9df7-0e6e30be07cb")
 		(property "Reference" "MK2"
-			(at 138.43 96.52 0)
+			(at 138.43 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10473,7 +10423,7 @@
 			)
 		)
 		(property "Value" "T3902"
-			(at 142.24 109.22 0)
+			(at 142.24 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10483,7 +10433,7 @@
 			)
 		)
 		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10494,7 +10444,7 @@
 			)
 		)
 		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10505,7 +10455,7 @@
 			)
 		)
 		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10516,19 +10466,19 @@
 			)
 		)
 		(property "MPN" "MMICT3902-00-012"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "Manufacturer" "TDK InvenSense"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C3171752"
-			(at 133.35 102.87 0)
+			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -11875,7 +11825,7 @@
 	)
 	(symbol
 		(lib_id "chat-node:GND")
-		(at 133.35 113.03 0)
+		(at 133.35 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11885,7 +11835,7 @@
 		(dnp no)
 		(uuid "35837709-6b96-4df9-8af6-1dc437bc686f")
 		(property "Reference" "#PWR041"
-			(at 133.35 119.38 0)
+			(at 133.35 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11896,7 +11846,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 133.35 116.84 0)
+			(at 133.35 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11906,7 +11856,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 133.35 113.03 0)
+			(at 133.35 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11917,7 +11867,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 113.03 0)
+			(at 133.35 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11928,7 +11878,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 133.35 113.03 0)
+			(at 133.35 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14921,7 +14871,7 @@
 	)
 	(symbol
 		(lib_id "chat-node:GND")
-		(at 125.73 100.33 0)
+		(at 124.46 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14931,7 +14881,7 @@
 		(dnp no)
 		(uuid "a9f6ff03-3026-419f-a5ef-7f91ff071de1")
 		(property "Reference" "#PWR040"
-			(at 125.73 106.68 0)
+			(at 124.46 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14942,7 +14892,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 125.73 104.14 0)
+			(at 124.46 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14952,7 +14902,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 100.33 0)
+			(at 124.46 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14963,7 +14913,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 100.33 0)
+			(at 124.46 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14974,7 +14924,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 100.33 0)
+			(at 124.46 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15459,7 +15409,7 @@
 	(symbol
 		(lib_name "R_Small_US_3")
 		(lib_id "chat-node:R_Small_US")
-		(at 137.16 218.44 90)
+		(at 140.97 190.5 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15469,7 +15419,7 @@
 		(dnp no)
 		(uuid "c78fb595-1223-453f-b964-2c6253143fa3")
 		(property "Reference" "R11"
-			(at 136.652 217.678 0)
+			(at 140.462 189.738 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15480,7 +15430,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 138.176 217.678 0)
+			(at 141.986 189.738 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15491,7 +15441,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15502,7 +15452,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15513,7 +15463,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15524,19 +15474,19 @@
 			)
 		)
 		(property "MPN" "0402WGF220JTCE"
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C25092"
-			(at 137.16 218.44 0)
+			(at 140.97 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -16977,7 +16927,7 @@
 	)
 	(symbol
 		(lib_id "chat-node:C_Small")
-		(at 125.73 92.71 0)
+		(at 124.46 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16987,7 +16937,7 @@
 		(dnp no)
 		(uuid "f1ba388d-1f34-4806-8696-5df0659ae9b4")
 		(property "Reference" "C27"
-			(at 125.984 90.932 0)
+			(at 124.714 90.932 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16998,7 +16948,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 125.984 94.742 0)
+			(at 124.714 94.742 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17009,7 +16959,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17020,7 +16970,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17031,7 +16981,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17042,19 +16992,19 @@
 			)
 		)
 		(property "MPN" "CL05B104KO5NNNC"
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
 		)
 		(property "LCSC" "C1525"
-			(at 125.73 92.71 0)
+			(at 124.46 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
