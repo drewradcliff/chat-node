@@ -6951,6 +6951,19 @@
 		)
 		(uuid "13e1a0c6-bcb7-524f-92ef-92059f4f7be4")
 	)
+	(text "PDM MEMS MICROPHONES"
+		(exclude_from_sim no)
+		(at 121.28 72.98 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+				(color 0 120 120 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "181320d7-34f6-49f4-b461-90a9b1de7823")
+	)
 	(text "TOUCH PADS AND LED DATA BUFFER"
 		(exclude_from_sim no)
 		(at 210.18 126.32 0)
@@ -6998,6 +7011,19 @@
 			(justify left bottom)
 		)
 		(uuid "5c28841e-387d-5d40-af56-b490ee274946")
+	)
+	(text "ESP32-S3-WROOM-1U-N16R8 (Wi-Fi, native USB, external antenna)"
+		(exclude_from_sim no)
+		(at 17.14 126.32 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+				(color 41 64 153 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "63227254-d6ac-4a58-b2b6-fd5cbe944027")
 	)
 	(text "Speaker: 40 mm, 4 ohm, 3 W\n(Same Sky CMS-4017-34SP),\nleads on a JST PH plug."
 		(exclude_from_sim no)
@@ -7116,6 +7142,17 @@
 			(justify left bottom)
 		)
 		(uuid "c77dfde1-d8ff-5ce9-8ccc-c12e96a43565")
+	)
+	(text "MK1 SELECT low, MK2 SELECT high: both share one data line\n(MK1 on the clock-low half, MK2 on the clock-high half).\nNo pull resistor on DATA, per the T3902 datasheet."
+		(exclude_from_sim no)
+		(at 142.24 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d36dbad8-50f0-4665-b36d-a96ce4caa774")
 	)
 	(junction
 		(at 185.42 39.37)
@@ -7364,6 +7401,10 @@
 		(uuid "9b3c7c1e-23a0-541d-987d-317f17c565f9")
 	)
 	(no_connect
+		(at 217.17 265.43)
+		(uuid "c24c3971-cc22-4083-b663-aa33dbd229cc")
+	)
+	(no_connect
 		(at 100.33 187.96)
 		(uuid "c3500f02-b654-56c4-a10d-c5c57ba269d9")
 	)
@@ -7584,6 +7625,16 @@
 			(color 200 0 140 1)
 		)
 		(uuid "101294d5-b7e4-5127-9cd6-69a36e5d0b2f")
+	)
+	(wire
+		(pts
+			(xy 143.51 100.33) (xy 144.78 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1086e496-dd8a-44f5-be32-9e5df333d87b")
 	)
 	(wire
 		(pts
@@ -8600,6 +8651,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 190.5) (xy 146.05 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86a3e7b6-c27e-4fca-a68b-534a1bd1522d")
+	)
+	(wire
+		(pts
 			(xy 143.51 252.73) (xy 160.02 252.73)
 		)
 		(stroke
@@ -9130,6 +9191,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 97.79) (xy 144.78 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2b8eab3-ee35-41b2-9868-836351540b6f")
+	)
+	(wire
+		(pts
 			(xy 44.45 273.05) (xy 44.45 278.13)
 		)
 		(stroke
@@ -9157,6 +9228,16 @@
 			(type default)
 		)
 		(uuid "c4348b9c-ec5a-4123-9420-0e7262745675")
+	)
+	(wire
+		(pts
+			(xy 317.5 152.4) (xy 322.58 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c46d9719-e28b-4a09-a8db-fd9e428691cd")
 	)
 	(wire
 		(pts
@@ -9217,16 +9298,6 @@
 			(type default)
 		)
 		(uuid "c935d80f-06a1-4318-b4b6-2c9325783333")
-	)
-	(wire
-		(pts
-			(xy 133.35 90.17) (xy 124.46 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c9f64973-efee-4ce9-8b0a-a6bb44eb649a")
 	)
 	(wire
 		(pts
@@ -9596,6 +9667,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 102.87) (xy 144.78 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef3abac5-9c55-477f-9178-b71f0cf34d0d")
+	)
+	(wire
+		(pts
 			(xy 100.33 175.26) (xy 92.71 175.26)
 		)
 		(stroke
@@ -9676,6 +9757,16 @@
 			(color 200 0 140 1)
 		)
 		(uuid "f41c7d11-9ec2-5368-aebd-ebee2dea72d2")
+	)
+	(wire
+		(pts
+			(xy 121.92 90.17) (xy 133.35 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f49e124b-6015-4867-b078-51a69adf5c93")
 	)
 	(wire
 		(pts
@@ -9883,22 +9974,24 @@
 		(uuid "50482b53-2de7-596f-b467-6fba9ab6449f")
 	)
 	(label "LED_DATA"
-		(at 138.43 182.88 180)
+		(at 138.43 182.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 170 130 0 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "55bca735-b118-4364-b300-4cff54144ce3")
 	)
 	(label "TOUCH_DN_PAD"
-		(at 229.87 160.02 180)
+		(at 229.87 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 20 140 60 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "5ba8374f-c3e2-4e29-9012-aba14d5d927c")
 	)
@@ -9936,22 +10029,24 @@
 		(uuid "6a4b1dbe-a8d1-404e-b004-f3a2e922bcc1")
 	)
 	(label "MIC_VDD"
-		(at 144.78 97.79 180)
+		(at 144.78 97.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "6b965e68-eb71-48e5-9894-904e7de50585")
 	)
 	(label "TOUCH_UP_PAD"
-		(at 229.87 167.64 180)
+		(at 229.87 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 20 140 60 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "6f9336b6-1046-4fe6-8293-2b3cf3b66d34")
 	)
@@ -9986,12 +10081,13 @@
 		(uuid "84690df4-c4d3-4bed-85de-1a7b8ee665d9")
 	)
 	(label "LED_DIN_5V"
-		(at 20.32 247.65 180)
+		(at 20.32 247.65 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 170 130 0 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "890593f4-d0c0-4104-9c70-fa2db62706de")
 	)
@@ -10017,12 +10113,13 @@
 		(uuid "9a91ebdf-84de-54ee-af68-75997bca3620")
 	)
 	(label "MIC_SD"
-		(at 144.78 102.87 180)
+		(at 144.78 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "a0d58ace-88fb-4df9-bfce-67cb3d8cdaea")
 	)
@@ -10090,12 +10187,13 @@
 		(uuid "b8da0c7b-30a4-5705-9070-e4562a001ed0")
 	)
 	(label "MIC_SD"
-		(at 138.43 193.04 180)
+		(at 138.43 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "b9ee29c1-d059-4c9f-a6a3-5357f060e8e5")
 	)
@@ -10122,12 +10220,13 @@
 		(uuid "c4e8ee73-f220-5ebf-9640-6613f4b90546")
 	)
 	(label "MIC_VDD"
-		(at 125.73 90.17 180)
+		(at 125.73 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "c80bf097-1b46-48e4-99bf-32739eacc5e1")
 	)
@@ -10164,12 +10263,13 @@
 		(uuid "dc955b79-05fa-4b62-baea-cfd73b07f5d8")
 	)
 	(label "MIC_SCK"
-		(at 144.78 100.33 180)
+		(at 144.78 100.33 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "ddbb5be1-5b0d-4610-a7a1-9bb742c9832b")
 	)
@@ -10185,12 +10285,13 @@
 		(uuid "e98c3770-071e-59d5-967c-4622097d9c8f")
 	)
 	(label "MIC_SCK"
-		(at 146.05 190.5 180)
+		(at 146.05 190.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 0 140 140 1)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "f4188b21-7d70-43d9-90d1-68bf3344d660")
 	)
@@ -13531,6 +13632,7 @@
 		)
 		(property "Value" "GND"
 			(at 133.35 111.76 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17871,6 +17973,7 @@
 		)
 		(property "Value" "GND"
 			(at 121.92 99.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20756,6 +20859,7 @@
 		)
 		(property "Value" "GND"
 			(at 292.1 281.94 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
