@@ -1,8 +1,8 @@
 ** Drc report for chat-node.kicad_pcb **
-** Created on 2026-12-08T08:24:48 **
+** Created on 2026-12-08T08:54:15 **
 ** Report includes: Errors, Warnings **
 
-** Found 7 DRC violations **
+** Found 6 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; warning
     @(132.0000 mm, 68.5675 mm): Segment on Edge.Cuts
@@ -23,10 +23,6 @@
 [lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
     Local override; warning
     @(143.8000 mm, 95.2500 mm): Footprint C2
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(110.0000 mm, 96.3000 mm): PCB text 'BOOT' on F.Silkscreen
-    @(110.0000 mm, 96.2500 mm): Reference field of SW3
 
 ** Found 0 unconnected pads **
 
