@@ -86,6 +86,30 @@ menu "chat-node"
     endmenu
 
     menu "Audio front end (esp-sr)"
+        choice CHAT_NODE_MICS
+            prompt "Microphones fed to the front end"
+            default CHAT_NODE_MICS_2
+            help
+                Both T3902s are always captured (stereo PDM on one clock and
+                data line). 2: esp-sr "MMR" pipeline, AEC on both mics then
+                blind source separation (BSS) and 2-channel WakeNet; about
+                2.4x the CPU and 1.5x the PSRAM of one mic. 1: "MR" with MK1
+                only (the right-hand mic), as on the previous board.
+            config CHAT_NODE_MICS_2
+                bool "Two (MK1 + MK2)"
+            config CHAT_NODE_MICS_1
+                bool "One (MK1 only)"
+        endchoice
+
+        config CHAT_NODE_AFE_SE_CORE
+            int "Core for esp-sr's own SE (BSS) task"
+            range 0 1
+            default 0
+            help
+                With two mics esp-sr runs BSS in a task it creates itself
+                (afe_perferred_core). Core 0 splits the load: the AEC (in
+                audio_in) and VAD/WakeNet (in afe) run on core 1.
+
         choice CHAT_NODE_WAKE_WORD
             prompt "Wake word"
             default CHAT_NODE_WW_JARVIS
@@ -189,9 +213,9 @@ menu "chat-node"
             default 30000
     endmenu
 
-    menu "Touch pad"
+    menu "Touch pads"
         config CHAT_NODE_TOUCH_THRESHOLD_PERMILLE
-            int "Touch threshold, per mille above the baseline"
+            int "Centre pad threshold, per mille above the baseline"
             range 2 500
             default 20
             help
@@ -200,6 +224,23 @@ menu "chat-node"
                 measure it with the `touch` command and set it about halfway
                 between the noise and a light touch. `touch thresh <n> save`
                 stores a per-unit value that overrides this one.
+        config CHAT_NODE_TOUCH_VOL_THRESHOLD_PERMILLE
+            int "Volume pads threshold, per mille above the baseline"
+            range 2 500
+            default 20
+            help
+                Same idea as the centre pad; each pad has its own baseline
+                and can get its own saved value (`touch thresh vol- <n> save`).
+        config CHAT_NODE_VOLUME_STEP
+            int "Volume change per step (0-100 scale)"
+            range 1 25
+            default 5
+        config CHAT_NODE_VOLUME_REPEAT_DELAY_MS
+            int "Hold a volume pad this long before steps repeat (ms)"
+            default 500
+        config CHAT_NODE_VOLUME_REPEAT_MS
+            int "Repeat interval while a volume pad is held (ms)"
+            default 150
         config CHAT_NODE_TOUCH_DEBOUNCE_MS
             int "Debounce: a change must last this long (ms)"
             range 10 200
@@ -232,10 +273,41 @@ menu "chat-node"
             default 30000
     endmenu
 
-    config CHAT_NODE_LED_BRIGHTNESS
-        int "LED brightness (0-255)"
-        range 0 255
-        default 48
+    menu "LED ring"
+        config CHAT_NODE_LED_BRIGHTNESS
+            int "LED brightness (0-255)"
+            range 0 255
+            default 48
+            help
+                Scales every colour. The gateway can change it at runtime
+                (config led_brightness).
+        config CHAT_NODE_LED_IDLE_GLOW
+            bool "Faint green glow when idle (otherwise dark)"
+            default n
+        config CHAT_NODE_LED_VOLUME_SHOW_MS
+            int "Show the volume arc this long after the last volume touch (ms)"
+            default 1500
+        config CHAT_NODE_LED_MA_PER_CHANNEL
+            int "Current of one colour channel at full (mA)"
+            default 12
+            help
+                Used to estimate the ring's current: 12 LEDs x 3 channels x
+                12 mA = 432 mA at full white.
+        config CHAT_NODE_LED_MAX_MA
+            int "LED current cap (mA)"
+            range 10 450
+            default 120
+            help
+                Every frame is scaled down so its estimated current stays
+                under this.
+        config CHAT_NODE_LED_MAX_MA_PLAYING
+            int "LED current cap while the amplifier is on (mA)"
+            range 10 450
+            default 60
+            help
+                The amp, the radio and the LEDs share a 500 mA USB port; loud
+                low notes can pull a few hundred mA peak at 5 V.
+    endmenu
 
     menu "Network"
         config CHAT_NODE_BACKOFF_MIN_MS

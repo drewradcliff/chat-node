@@ -56,6 +56,7 @@ static atomic_bool s_amp_on;
 // the next audio_start. Read and written under s_wlock.
 static bool s_discard;
 static _Atomic uint32_t s_stream_played;    // samples played of the current stream
+static _Atomic uint32_t s_out_peak;         // peak of the last frame sent to the amp
 static int s_ceiling_db = CONFIG_CHAT_NODE_OUTPUT_CEILING_DB;
 static audio_out_done_cb_t s_done_cb;
 
@@ -70,6 +71,7 @@ static void amp_enable(bool on)
 }
 
 bool audio_out_amp_on(void) { return atomic_load(&s_amp_on); }
+uint32_t audio_out_peak(void) { return atomic_load(&s_out_peak); }
 void audio_out_set_done_cb(audio_out_done_cb_t cb) { s_done_cb = cb; }
 uint8_t audio_out_volume(void) { return (uint8_t)atomic_load(&s_volume); }
 bool audio_out_speaker_muted(void) { return atomic_load(&s_spk_muted); }
@@ -399,6 +401,16 @@ static void audio_out_task(void *arg)
         if (st == ST_IDLE && atomic_load(&s_amp_on) &&
             now_ms() - st_since > CONFIG_CHAT_NODE_AMP_IDLE_OFF_MS) {
             amp_enable(false);
+        }
+
+        {
+            uint32_t pk = 0;
+            for (uint32_t i = 0; i < fs; i++) {
+                int32_t v = s_frame[i];
+                uint32_t m = (uint32_t)(v < 0 ? -v : v);
+                if (m > pk) pk = m;
+            }
+            atomic_store(&s_out_peak, pk);      // for the LED ring's speaking animation
         }
 
         size_t written = 0;

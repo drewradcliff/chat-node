@@ -64,6 +64,7 @@ void protocol_send_hello(void)
     cJSON_AddNumberToObject(m, "protocol", PROTOCOL_VERSION);
     cJSON_AddStringToObject(m, "device_id", storage_device_id());
     cJSON_AddStringToObject(m, "fw", esp_app_get_description()->version);
+    cJSON_AddNumberToObject(m, "mics", AUDIO_MIC_COUNT);
     cJSON_AddNumberToObject(m, "sample_rate", app_state_sample_rate());     // playback (downlink)
     cJSON_AddNumberToObject(m, "uplink_rate", AUDIO_UPLINK_RATE);
     cJSON *audio = cJSON_AddObjectToObject(m, "audio");
@@ -75,12 +76,13 @@ void protocol_send_hello(void)
         cJSON_AddItemToObject(audio, "rates", cJSON_CreateIntArray(rates, 3));
     }
     // "aec" and "wake_word" only when the audio front end actually started.
-    const char *caps[8];
+    const char *caps[10];
     int nc = 0;
     caps[nc++] = "mic";
     caps[nc++] = "speaker";
     caps[nc++] = "touch";
-    caps[nc++] = "led";
+    caps[nc++] = "volume_touch";    // the device changes its own volume and reports it
+    caps[nc++] = "led_ring";
     caps[nc++] = "mic_mute";
     caps[nc++] = "volume";
     if (front_end_ready()) caps[nc++] = "aec";
@@ -144,6 +146,16 @@ void protocol_send_mic_mute(bool muted, const char *source)
     cJSON *m = msg_new("mic_mute");
     if (!m) return;
     cJSON_AddBoolToObject(m, "muted", muted);
+    cJSON_AddStringToObject(m, "source", source);
+    msg_send(m);
+}
+
+void protocol_send_volume(uint8_t level, const char *source)
+{
+    cJSON *m = msg_new("volume");
+    if (!m) return;
+    cJSON_AddNumberToObject(m, "level", level);
+    cJSON_AddBoolToObject(m, "muted", audio_out_speaker_muted());
     cJSON_AddStringToObject(m, "source", source);
     msg_send(m);
 }

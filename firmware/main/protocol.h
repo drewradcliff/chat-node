@@ -20,6 +20,8 @@ void protocol_send_cancel(const char *source, uint32_t turn);
 // reason: "no_speech" | "silence" | "max_length" | "muted"
 void protocol_send_listen_end(const char *reason, uint32_t turn);
 void protocol_send_mic_mute(bool muted, const char *source);
+// The speaker volume was changed on the device. source: "touch" | "console".
+void protocol_send_volume(uint8_t level, const char *source);
 void protocol_send_playback_done(bool follow_up, uint32_t turn);
 void protocol_send_ping(void);
 void protocol_send_error(const char *code, const char *message);

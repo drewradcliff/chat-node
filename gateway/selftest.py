@@ -65,8 +65,9 @@ async def run():
     async with connect(uri, additional_headers=headers) as ws:
         await ws.send(json.dumps({"type": "hello", "protocol": 2, "device_id": "cn-selftest", "fw": "test",
                                   "sample_rate": 24000, "uplink_rate": UPLINK, "muted": False, "volume": 70,
-                                  "full_duplex": True, "follow_up_ms": 8000, "turn": 0,
-                                  "caps": ["mic", "speaker", "touch", "aec", "wake_word"]}))
+                                  "full_duplex": True, "follow_up_ms": 8000, "turn": 0, "mics": 2,
+                                  "caps": ["mic", "speaker", "touch", "volume_touch", "led_ring",
+                                           "aec", "wake_word"]}))
         await expect(ws, "welcome")
         await expect(ws, "state", state="idle")
         print("ok  hello (protocol 2) -> welcome, idle")
@@ -74,6 +75,12 @@ async def run():
         await ws.send(json.dumps({"type": "ping", "id": 7}))
         await expect(ws, "pong", id=7)
         print("ok  ping -> pong")
+
+        # volume changed on the device (touch pad) is accepted and remembered
+        await ws.send(json.dumps({"type": "volume", "level": 55, "muted": False, "source": "touch"}))
+        await ws.send(json.dumps({"type": "ping", "id": 9}))
+        await expect(ws, "pong", id=9)
+        print("ok  device volume event accepted")
 
         # 2. wake by touch, a turn ended by the stub's VAD, echo at the playback rate
         await ws.send(json.dumps({"type": "wake", "source": "touch", "turn": 1}))

@@ -14,8 +14,9 @@ The wire protocol (version 2) is in [PROTOCOL.md](PROTOCOL.md). A bring-up
 gateway stub (echo / tone, no AI) is in [`../gateway`](../gateway).
 
 > Status: written against ESP-IDF v5.3 and esp-sr 2.6.2 APIs but **never
-> compiled or run on hardware**. Expect fixes at the first build. The touch
-> pad, the echo canceller with its software reference, the wake word and the
+> compiled or run on hardware**. Expect fixes at the first build. The two
+> microphones, the three touch pads, the LED ring and its current cap, the
+> echo canceller with its software reference, the wake word and the
 > conversation flow are all untested; the numbers below (thresholds, delays,
 > CPU load) are starting points or Espressif's figures, not measurements on
 > this board. What could not be checked is listed under
@@ -27,17 +28,25 @@ All pins are defined in one place, [`main/board_pins.h`](main/board_pins.h).
 
 | function | part | port / pins |
 |---|---|---|
-| Microphone | TDK T3902 (PDM), SELECT = GND | I2S0 PDM RX: clock GPIO11, data GPIO14 |
-| Amplifier | MAX98357A → 4 Ω 3 W speaker, 5 V | I2S1 TX: DIN GPIO5, BCLK GPIO6, LRCLK GPIO7; SD_MODE GPIO4 |
-| Touch pad | 11 mm round copper pad on the back of the PCB, under the 2.0 mm plastic lid; ground plane behind it | GPIO8 = touch channel 8 |
-| Status LED | SK6812MINI-E via 74AHCT1G125 | GPIO16 (RMT) |
+| Microphones | 2 × TDK T3902 (PDM) on one clock and one data line: MK1 SELECT low, MK2 SELECT high | I2S0 PDM RX stereo: data GPIO4, clock GPIO5 |
+| Amplifier | MAX98357A → 4 Ω 3 W speaker, 5 V | I2S1 TX: LRCLK GPIO38, BCLK GPIO39, DIN GPIO40; SD_MODE GPIO41 |
+| Touch pads | bare copper under 2.4 mm of black nylon: centre, volume down (left), volume up (right) | GPIO12 / GPIO8 / GPIO1 = touch channels 12 / 8 / 1 |
+| LED ring | 12 × SK6812MINI-E in one chain via 74AHCT1G125, 56 mm circle | GPIO16 (RMT) |
 | USB | native USB-Serial-JTAG | GPIO19 D-, GPIO20 D+ (only console and programming port) |
 | BOOT / RESET | development buttons | GPIO0 / EN |
-| Spare, unconnected | | GPIO9, 10, 12, 13, 15, 17, 18 |
 
-GPIO35/36/37 belong to the octal PSRAM. UART0 (GPIO43/44) is not brought out:
-the native USB port is the only console. GPIO15 carried the mechanical key
-switch, which was removed from the board on 2026-12-06; it is now spare.
+Round board, module ESP32-S3-WROOM-1U-N16R8 (external antenna; same chip and
+memory as before, nothing changes for firmware). Every other GPIO is
+unconnected. GPIO35/36/37 belong to the octal PSRAM. UART0 (GPIO43/44) is not
+brought out: the native USB port is the only console.
+
+Geometry (seen from above, USB socket at the back = 12 o'clock):
+
+- **MK1 is on the right, MK2 on the left**, 49 mm apart.
+- **LED ring**, chain index → angle clockwise from the socket: 0 → 18°, then
+  45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 342°. The table lives only in
+  `board_pins.h` (`LED_RING_ANGLES_DEG`); animations use the real angles
+  (the gap across the socket is 36°, elsewhere 30°).
 
 Notes that affect firmware and bring-up:
 
@@ -53,7 +62,7 @@ Notes that affect firmware and bring-up:
 - **Amplifier gain** is set in hardware: 9 dB as built. Fitting R6 gives
   15 dB. If you fit R6, lower the ceiling by 6 dB to keep the same maximum
   speaker power. Volume is digital (0–100, 40 dB range).
-- **SD_MODE (GPIO4)** has the amp's internal 100 kΩ pull-down, so the amp stays
+- **SD_MODE (GPIO41)** has the amp's internal 100 kΩ pull-down, so the amp stays
   off through reset and boot. Firmware drives it high only while audio is
   playing (and during the jitter-buffer prebuffer), and low again after 500 ms
   of silence.
@@ -61,19 +70,41 @@ Notes that affect firmware and bring-up:
   Espressif's ESP32-S3-DevKitC-1). Firmware never touches GPIO0.
 - **RESET and BOOT buttons** are on the component side of the board and can be
   reached once the enclosure base is removed.
-- **Microphone:** the T3902 is a PDM microphone: one clock line, one data
-  line. The ESP32-S3 can receive PDM only on I2S0 and converts it to 16-bit
-  PCM itself. The firmware clocks the mic at 3.072 MHz (48 kHz × 64, inside
-  its 1.0–3.3 MHz standard mode) and decimates to 16 kHz, the rate of the
-  audio front end. The first 100 ms after the clock starts are discarded. The
-  data line has no pull resistor, as the datasheet asks.
-- **One microphone, no hardware echo loopback.** The echo canceller's
-  reference is rebuilt in software from the samples sent to the amp (see
+- **Microphones:** two PDM mics share one clock and one data line, each
+  driving the line on its own half of the clock. ESP-IDF names the halves by
+  the SELECT pin: `I2S_PDM_SLOT_LEFT` = SELECT low = MK1,
+  `I2S_PDM_SLOT_RIGHT` = SELECT high = MK2. (The previous single-mic code
+  used `I2S_PDM_SLOT_RIGHT` for a SELECT-low mic, which by this naming was the
+  wrong half.) In stereo mode the S3 delivers the right slot first, so the
+  buffer reads MK2, MK1, MK2, ... (`MIC_STEREO_IDX_*` in `board_pins.h`). The
+  firmware clocks the mics at 3.072 MHz (48 kHz × 64, inside the T3902's
+  1.0–3.3 MHz standard mode) and decimates each to 16 kHz, the rate of the
+  audio front end. Both are always captured; the one-microphone build
+  (`CONFIG_CHAT_NODE_MICS_1`) simply feeds MK1 only. The first 100 ms after
+  the clock starts are discarded.
+- **No hardware echo loopback.** The echo canceller's reference is rebuilt in
+  software from the samples sent to the amp (see
   [Echo cancellation](#echo-cancellation-software-reference)).
-- **Touch pad:** read with the ESP32-S3 touch sensor. The Class-D amp and the
-  speaker leads sit under the board, so the firmware filters (hardware denoise
-  channel and smoothing, a 5-sample median, hysteresis, 40 ms debounce) and
-  re-baselines a "touch" that lasts 30 s (wet lid, object resting on it).
+- **Touch pads:** read with the ESP32-S3 touch sensor, each with its own
+  baseline and threshold. Noise sources are close: the Class-D amp and speaker
+  leads, **the left mic's data line and a 3.3 V trace run under the volume
+  pads on the other copper layer, and I2S lines pass 1 mm from the pad
+  edges.** The firmware filters (hardware denoise channel and smoothing, a
+  5-sample median, hysteresis, 40 ms debounce), lets only the strongest pad
+  count when two read touched, and re-baselines a pad "touched" for 30 s (wet
+  lid, object resting on it). Measure touch noise with the mic clock running
+  (it always is) **and during playback**: see [Touch tuning](#touch-tuning).
+- **LED ring power:** 12 LEDs at full white draw about 430 mA, nearly all of a
+  500 mA USB port. The firmware estimates each frame's current (12 mA per
+  colour channel at full) and scales the frame down to stay under
+  **120 mA** (`CONFIG_CHAT_NODE_LED_MAX_MA`), and under **60 mA** while the
+  amp is on (`CONFIG_CHAT_NODE_LED_MAX_MA_PLAYING`): the radio's transmit
+  bursts (~350 mA peak at 3.3 V) and loud low notes from the amp (a few
+  hundred mA peak at 5 V at the −6 dBFS ceiling) already come close to the
+  port's limit on their own. The global brightness (48/255) keeps normal
+  animations well under the cap; the cap is the guarantee. The LEDs' own idle
+  current (not controllable) is not in the estimate. `status` shows the
+  estimate and the cap in force.
 
 ## Build
 
@@ -91,8 +122,10 @@ idf.py build
 Settings are under `idf.py menuconfig` → **chat-node**: audio (playback rate,
 mic gain, jitter buffer, volume and ceiling, open-mic barge-in), **Audio front
 end** (wake word, AEC type, NS, echo reference delay), **Conversation**
-(follow-up window, local timeouts), **Touch pad** (threshold, debounce,
-gesture times), LED brightness, network. Models are chosen with the wake word
+(follow-up window, local timeouts), **Touch pads** (thresholds, debounce,
+gesture times, volume step and repeat), **LED ring** (brightness, idle glow,
+current caps), network. **Audio front end** also selects two microphones
+(default) or one. Models are chosen with the wake word
 setting; esp-sr's own menu (**ESP Speech Recognition**) holds the VAD and NS
 model choice, set in `sdkconfig.defaults` (vadnet1_medium, WebRTC NS, no
 MultiNet).
@@ -185,13 +218,14 @@ chat-node> status
 | `gateway cert` / `gateway cert clear` | pin the gateway's certificate (or its CA) by pasting the PEM / remove it |
 | `gateway insecure on\|off` | allow `ws://` (development only; off by default) |
 | `status` | firmware, link and conversation state, audio, front end, echo reference, touch, Wi-Fi, gateway, heap |
-| `volume [0-100]` | show or set speaker volume (saved) |
+| `volume [0-100]` | show or set speaker volume (saved, reported to the gateway) |
 | `mute [on\|off]` | show or set local mic mute (saved) |
 | `duplex [on\|off]` | open-mic barge-in streaming (not saved; the gateway can set it too) |
-| `tap` | simulate a tap on the touch pad |
-| `touch [seconds]` | touch readings 10 times a second, for tuning |
-| `touch thresh <per-mille>\|default [save]` | touch threshold above the baseline (2–500 ‰) |
-| `touch rebaseline` | take the current reading as the untouched baseline |
+| `tap` | simulate a tap on the centre pad |
+| `touch [seconds]` | all three pads, 10 times a second: change from baseline and noise (‰) |
+| `touch <centre\|vol-\|vol+> [seconds]` | one pad in detail: raw, smoothed, filtered, baseline, thresholds |
+| `touch thresh <pad> <per-mille>\|default [save]` | that pad's threshold above its baseline (2–500 ‰) |
+| `touch rebaseline` | take the current readings as the untouched baselines |
 | `wake` / `wake threshold <0.4-0.9999>\|default` | wake word status / detection threshold (not saved) |
 | `aec` | echo reference status (locked, offset, trim, re-locks, gaps) |
 | `aec delay <us>\|default [save]` | echo reference delay trim |
@@ -199,7 +233,7 @@ chat-node> status
 | `factory-reset yes` | erase all stored credentials and settings, reboot |
 | `reboot` | restart |
 | `tone <hz> <ms>` | speaker test |
-| `miclevel [seconds]` | raw mic RMS/peak and AFE output level, 10 lines per second |
+| `miclevel [seconds]` | MK1 and MK2 raw RMS/peak and the AFE output level, 10 lines per second |
 | `loopback <seconds>` | record then play back locally, no network |
 
 - The token is sent only in the `Authorization: Bearer` header of the
@@ -220,19 +254,30 @@ method.
 | you do | idle | listening | thinking | speaking |
 |---|---|---|---|---|
 | say the wake word | start a turn (`wake`) | — | interrupt, listen (`interrupt`) | stop the reply at once, listen (`interrupt`) |
-| tap | start a turn (`wake`) | cancel → idle (`cancel`) | cancel → idle (`cancel`) | stop the reply at once → idle (`interrupt`) |
+| tap the centre | start a turn (`wake`) | cancel → idle (`cancel`) | cancel → idle (`cancel`) | stop the reply at once → idle (`interrupt`) |
 | talk over the reply | — | — | — | the gateway may stop it (open-mic barge-in, `full_duplex`) |
-| hold 1.5 s, release | toggle mic mute (LED turns white at 1.5 s: release now) | same | same | same |
-| hold 10 s, release within 5 s | factory reset of stored credentials | same | same | same |
+| hold the centre 1.5 s, release | toggle mic mute (ring turns white at 1.5 s: release now) | same | same | same |
+| hold the centre 10 s, release within 5 s | factory reset of stored credentials | same | same | same |
+| tap left / right pad | volume −5 / +5 (`volume` to the gateway), arc on the ring | same | same | same |
+| hold left / right pad | after 0.5 s, a step every 150 ms | same | same | same |
 
 - A tap is a touch shorter than 0.6 s, reported on release. Touches between
   0.6 and 1.5 s do nothing.
-- **Mute** (LED solid red): the wake word is off and no audio leaves the
+- The volume pads are ignored while the centre pad is touched. If a finger
+  covers two pads, only the one reading the stronger touch counts.
+- While a volume pad is used, and 1.5 s after, the ring shows the volume as a
+  white arc starting at the front (opposite the USB socket) and running
+  clockwise; a full ring is 100. The new level is saved when you let go.
+- **Ring colours:** idle off; listening blue; follow-up window breathing blue;
+  thinking two purple comets; speaking cyan, following the voice; muted red;
+  error red blinking; connecting to Wi-Fi a blue comet, to the gateway a
+  yellow comet; no credentials orange blinking.
+- **Mute** (ring solid red): the wake word is off and no audio leaves the
   device. Taps are ignored too, until you unmute (hold 1.5 s again).
-- After a reply, the LED breathes blue for 8 s: just speak to follow up,
+- After a reply, the ring breathes blue for 8 s: just speak to follow up,
   without the wake word.
-- **Factory reset:** keep touching; at 5 s the LED strobes white, at 10 s it
-  strobes red. Release within the next 5 s to erase Wi-Fi, gateway, token,
+- **Factory reset:** keep touching the centre; at 5 s the ring strobes white,
+  at 10 s it strobes red. Release within the next 5 s to erase Wi-Fi, gateway, token,
   certificate and settings; the device reboots into provisioning (orange
   blink). Releasing before 10 s cancels. Unlike the old button (which reset
   while still held at 10 s), the reset happens **on release**, so a cup or a
@@ -244,34 +289,45 @@ method.
 Each step uses only what the steps before it proved. Steps 1–8 need no network.
 
 1. **USB and boot.** `idf.py monitor`, press RESET. Expect the boot log, then
-   `chat-node 0.2.0, reset reason: ...`, the device id, the esp-sr model list
+   `chat-node 0.3.0, reset reason: ...`, the device id, the esp-sr model list
    (`model in flash: wn9_jarvis_tts`, `vadnet1_medium`), the AFE configuration
-   and pipeline (see step 7), `AFE ready: feed ... fetch ...`, and the
+   and pipeline (see step 7), `AFE ready (MMR): feed ... x 3 ch ...`, and the
    `chat-node>` prompt. `status` should show PSRAM free ≈ 8 MB minus about
-   1.5 MB (playback buffer and the AFE).
-2. **LED.** At boot the LED is white, then blinks orange (no Wi-Fi stored).
-   `mute on` → solid red; `mute off` → orange blink again. Check the colours
-   read correctly through the cap (red is not green: GRB order) and the
-   brightness is comfortable (`CONFIG_CHAT_NODE_LED_BRIGHTNESS`, default
-   48/255). The full table is in `main/led.c`.
-3. **Touch pad.** See [Touch tuning](#touch-tuning) first. Then each gesture
-   logs a line: a tap logs `touch down` and `touch tap 150 ms`; holding logs
-   `hold_armed` at 1.5 s (LED white) and `hold` on release (mute toggles,
-   LED red / back); holding 5 s logs `reset_warning` (LED strobes white) and
-   10 s `reset_armed` (LED strobes red): **lift your finger before 10 s**
-   unless you want a factory reset. Check that one tap never logs two taps,
-   and that playing `tone 150 3000` at volume 100 logs no touches.
+   2 MB (playback buffer and the two-mic AFE).
+2. **LED ring.** At boot the ring is white, then blinks orange (no Wi-Fi
+   stored). `mute on` → solid red ring; `mute off` → orange blink again.
+   Check: all 12 LEDs light (a dead one breaks the chain after it), colours
+   read right through the nylon (red is not green: GRB order), and the
+   comets (step 9) travel **clockwise** seen from above, starting near the
+   socket: if not, the index → angle table in `board_pins.h` is wrong. Check
+   brightness (`CONFIG_CHAT_NODE_LED_BRIGHTNESS`, default 48/255) and that
+   `status` shows the LED current estimate under the cap. The colour table is
+   in `main/led.c`.
+3. **Touch pads.** See [Touch tuning](#touch-tuning) first. Then each gesture
+   logs a line: a centre tap logs `touch centre down` and `touch centre tap
+   150 ms`; holding logs `hold_armed` at 1.5 s (ring white) and `hold` on
+   release (mute toggles, ring red / back); holding 5 s logs `reset_warning`
+   (ring strobes white) and 10 s `reset_armed` (ring strobes red): **lift your
+   finger before 10 s** unless you want a factory reset. Left / right pad
+   taps log `vol- vol_step` / `vol+ vol_step` and show the arc; holding
+   repeats. Check that one tap never logs two, that touching the centre and
+   then sliding onto a volume pad does nothing until you lift and touch
+   again, and that `tone 150 3000` at volume 100 logs no touches on any pad.
 4. **Speaker.** `volume 30`, then `tone 440 1000`, `tone 1000 500`,
    `tone 200 2000`. Expect a clean tone with no click when the amp switches on
    or off (it switches off 0.5 s after the tone). Then `volume 100` and
    `tone 150 3000` on the weakest USB supply you have: the device must not
    reset. If `status` later shows `last reset: brownout`, the supply is too weak.
-5. **Microphone.** `miclevel 10`. A quiet room should read around −70 to −55 dBFS
-   RMS; talking at 30 cm, around −35 to −20 dBFS; a clap near the mic peaks
-   near 0 dBFS. Silence reading −96 dBFS means no data (check the clock and data
-   lines and that the T3902 is powered). Silence, noise or a steady reading
-   near full scale with the wiring good means the wrong clock half: change
-   `MIC_PDM_SLOT` in `main/board_pins.h` to `I2S_PDM_SLOT_LEFT` and rebuild.
+5. **Microphones.** `miclevel 10`. Both MK1 and MK2 should read: a quiet room
+   around −70 to −55 dBFS RMS; talking at 30 cm, around −35 to −20 dBFS; a
+   clap peaks near 0 dBFS. Then **check which is which**: scratch lightly next
+   to the right-hand mic port (USB socket at the back) and MK1 should jump
+   by 10 dB or more over MK2; then the left one for MK2. If they are swapped,
+   swap `MIC_STEREO_IDX_MK1` / `_MK2` in `main/board_pins.h`. One mic at
+   −96 dBFS means no data in its half of the clock (its SELECT strap or its
+   power); both at −96 dBFS means no data at all (clock or data line). The
+   two should read within a few dB of each other in a diffuse sound; a big
+   difference means a blocked port or a bad part.
    The level out of the chip's PDM filter is not known yet, so expect to tune
    the gain (`CONFIG_CHAT_NODE_MIC_GAIN_SHIFT`, 6 dB per step; the gateway can
    also set `mic_gain_shift`). Speech should peak around −10 dBFS at 1 m for
@@ -283,65 +339,80 @@ Each step uses only what the steps before it proved. Steps 1–8 need no network
 7. **Echo canceller.** `aec` should say `locked` a second after boot, with
    no growing `gaps` or `re-locks` (one re-lock after a playback rate change is
    normal). Then follow [AEC delay calibration](#aec-delay-calibration). Check
-   at boot that the printed pipeline includes `AEC(FD_LOW_COST)`, `VAD` and
-   `WakeNet(wn9_jarvis_tts)`, and note whether `NS` is there.
+   at boot that the printed pipeline includes `AEC(FD_LOW_COST)`, `SE(BSS)`,
+   `VAD` and `WakeNet(wn9_jarvis_tts)` (one-mic build: no `SE`; note whether
+   `NS` is there).
 8. **Wake word, local.** `wake` shows the word. Say it from 1 m and 3 m, a few
    times each: every detection logs `wake word "Jarvis"` (and `wake ...
    ignored: not connected` until there is a gateway). Then play `tone 300 5000`
    at volume 70 and say the word over it: it should still be detected
    (that is the echo-cancelled path). Count false wakes over an hour of
-   normal talk or TV; raise `wake threshold` if there are any.
-9. **Wi-Fi.** `wifi set ...`. The LED blinks blue while connecting and turns
-   yellow-blinking (connecting to the gateway) or orange (no gateway stored)
-   once it has an IP. `status` shows the IP and RSSI.
+   normal talk or TV; raise `wake threshold` if there are any. `status`
+   shows which separated AFE channel heard the last wake word. Compare hit
+   rates against a one-mic build (`CONFIG_CHAT_NODE_MICS_1`) in the same
+   spots to see what the second mic is worth.
+9. **Wi-Fi.** `wifi set ...`. A blue comet circles while connecting; then a
+   yellow comet (connecting to the gateway) or orange blinking (no gateway
+   stored) once it has an IP. `status` shows the IP and RSSI.
 10. **Gateway stub, echo.** Start `../gateway/gateway.py` (see its README),
-    then `gateway set ...`. The LED turns dim green (idle). Say the wake word
+    then `gateway set ...`. The ring goes dark (idle). Say the wake word
     (or tap) and speak: blue (listening). Stop talking: after the stub's
-    0.8 s of silence, purple (thinking), then cyan (speaking) while your words
-    play back, then breathing blue for 8 s (follow-up), then green. With
+    0.8 s of silence, purple comets (thinking), then cyan pulsing with the
+    voice (speaking) while your words play back, then breathing blue for 8 s
+    (follow-up), then dark. Tap the volume pads: the stub logs
+    `device volume now ...`. With
     `--record-dir` the stub saves each turn (16 kHz, echo-cancelled) as a WAV.
 11. **Interruptions.** During the echo playback: (a) tap: playback stops at
-    once, LED green, the stub logs `interrupt` `then: idle`; (b) say the wake
-    word: playback stops, LED blue, `interrupt` `then: listening`; (c) just
+    once, ring dark, the stub logs `interrupt` `then: idle`; (b) say the wake
+    word: playback stops, ring blue, `interrupt` `then: listening`; (c) just
     talk over it: the stub (barge-in on by default) logs `barge-in`, sends
-    `audio_clear`, LED blue. If (c) fires on its own, without anyone talking,
+    `audio_clear`, ring blue. If (c) fires on its own, without anyone talking,
     the residual echo is too loud: re-run the AEC calibration, lower the
     volume or run the stub with `--full-duplex off`; (a) and (b) must work
     either way.
 12. **Resilience.** Stop the stub during playback: the audio stops, the amp
-    switches off, the LED blinks yellow, and the device reconnects when the
+    switches off, a yellow comet circles, and the device reconnects when the
     stub is back (retries 1 s, 2 s, 4 s ... up to 60 s, with jitter). Turn the
-    access point off and on: same, with blue blinking. Hold the pad 1.5 s and
-    release while listening: the LED turns red, the stub logs `mic_mute` and
+    access point off and on: same, with a blue comet. Hold the centre pad
+    1.5 s and release while listening: the ring turns red, the stub logs `mic_mute` and
     `listen_end` `muted`; no more audio arrives until you unmute.
 13. **TLS.** Switch the stub to `--cert/--key`, pin the cert with
     `gateway cert`, `gateway insecure off`, `gateway set wss://...`.
 
 ### Touch tuning
 
-Through 2 mm of plastic the change from a finger is small, and nobody has
-measured it on this board yet. Do this with the device in its enclosure, lid
-on, on the USB supply it will use:
+Through 2.4 mm of nylon the change from a finger is small, and nobody has
+measured it on this board yet. The volume pads have the left mic's data line
+and a 3.3 V trace under them on the other layer, and I2S lines run 1 mm from
+the pad edges, so their noise has to be measured with the mic clock running
+(it always is, from boot) **and during playback**. Do this with the device in
+its enclosure, lid on, on the USB supply it will use:
 
-1. `touch 20` and don't touch anything for 5 s. Note `base` and the `noise`
-   column (peak-to-peak over 1 s, in per mille of the baseline).
-2. Keep printing and rest a fingertip lightly on the lid over the pad, then
-   press normally, then hover 5 mm above it. Note `d` (change from baseline,
-   per mille) for each.
+1. `touch 20` and don't touch anything for 5 s. Each pad prints
+   `d/noise`: change from baseline and peak-to-peak noise over 1 s, both in
+   per mille of the baseline.
+2. Keep printing and rest a fingertip lightly on each pad in turn, then press
+   normally, then hover 5 mm above it. Note `d` for the touched pad **and for
+   its neighbours** (a finger on the centre raises the volume pads a little).
 3. `volume 100`, `tone 150 8000`, then at once `touch 6` (`tone` returns
-   while the tone plays) and watch `noise` and `d`: this is the amp's
-   interference.
-4. Pick a threshold about halfway between the worst noise (with the amp
-   playing) and a light touch, at least 3× the noise. `touch thresh <n>` to
-   try it, `touch thresh <n> save` to keep it on this unit;
-   `CONFIG_CHAT_NODE_TOUCH_THRESHOLD_PERMILLE` (default 20 = 2 %) for all
-   units. Release happens at 60 % of the threshold (hysteresis).
-5. If a light touch is below 3× the noise, the pad needs hardware attention
-   (pad size, lid thickness, ground plane, distance to the amp leads) more
-   than firmware.
+   while the tone plays) and watch `noise` and `d` on all three: this is the
+   amp's and the I2S lines' interference. Repeat with `loopback 5` while
+   talking (both mics and the amp busy).
+4. For each pad, pick a threshold about halfway between its worst noise (with
+   the amp playing) and a light touch, at least 3× the noise, and above what
+   a touch on a neighbouring pad causes. `touch thresh <pad> <n>` to try it
+   (`centre`, `vol-`, `vol+`), add `save` to keep it on this unit;
+   `CONFIG_CHAT_NODE_TOUCH_THRESHOLD_PERMILLE` (centre) and
+   `CONFIG_CHAT_NODE_TOUCH_VOL_THRESHOLD_PERMILLE` (both volume pads), default
+   20 = 2 %, for all units. Release happens at 60 % of the threshold.
+5. `touch vol- 10` shows one pad in full detail (raw, hardware-smoothed,
+   filtered, baseline, on/off thresholds).
+6. If a light touch is below 3× the noise on a pad, that pad needs hardware
+   attention (the trace under it, distance to the I2S lines, nylon thickness)
+   more than firmware.
 
-The baseline follows slow changes (20 s time constant upward, fast downward)
-only while untouched. `touch rebaseline` takes a new one by hand.
+The baselines follow slow changes (20 s time constant upward, fast downward)
+only while a pad is untouched. `touch rebaseline` takes new ones by hand.
 
 ### AEC delay calibration
 
@@ -379,7 +450,7 @@ All sources are in `main/`. Each module owns its tasks and buffers:
 
 | module | owns | role |
 |---|---|---|
-| `audio_in` | I2S0, task `audio_in` (core 1, prio 18, 8 KB), uplink message buffer (PSRAM) | 48 kHz capture → DC-blocking high-pass → FIR decimation to 16 kHz → gain; fetches the echo reference; feeds the AFE (the AEC runs here); level meter; local captures |
+| `audio_in` | I2S0, task `audio_in` (core 1, prio 18, 8 KB), uplink message buffer (PSRAM) | 48 kHz stereo capture (MK1 + MK2) → DC-blocking high-pass → FIR decimation to 16 kHz → gain, per mic; fetches the echo reference; feeds the AFE (the AEC runs here); level meter; local captures |
 | `aec_ref` | reference ring (16 k samples, PSRAM) | rebuilds the speaker signal at 16 kHz from what `audio_out` writes, and lines it up with the mic |
 | `front_end` | esp-sr AFE instance, task `afe` (core 1, prio 17) | VAD and WakeNet on the AEC output; wake word events; re-blocks the output into 20 ms uplink frames |
 | `audio_out` | I2S1, amp SD pin, task `audio_out` (core 1, prio 19), playback ring buffer (PSRAM, 512 KiB) | jitter buffer, underrun fades, volume and ceiling, start/end/clear markers, local interrupt (drop the rest of a stream), amp power, echo-reference tap |
@@ -388,12 +459,12 @@ All sources are in `main/`. Each module owns its tasks and buffers:
 | `net` | Wi-Fi station, retry timer | connect and reconnect forever with backoff and jitter |
 | `protocol` | — | JSON parse/build per PROTOCOL.md |
 | `app_state` | atomics | link state, conversation state, mute, full duplex, playback rate, turn; decides when mic audio may leave and which LED state shows |
-| `touch` | touch sensor (legacy driver), task `touch` (10 ms poll) | filtering, baseline, debounce, tap / hold / factory-reset gestures |
-| `led` | RMT LED strip, task `led` (50 Hz) | one table of colours and animations |
-| `storage` | NVS namespace `chatnode` | credentials, gateway, cert, volume, mute, touch threshold, AEC trim |
+| `touch` | touch sensor (legacy driver), task `touch` (10 ms poll) | three pads: filtering, per-pad baseline, arbitration, debounce, tap / hold / factory-reset and volume-step gestures |
+| `led` | RMT LED strip (12 LEDs), task `led` (50 Hz) | one table of colours and ring animations (by LED angle), volume arc, current cap |
+| `storage` | NVS namespace `chatnode` | credentials, gateway, cert, volume, mute, touch thresholds (per pad), AEC trim |
 | `console_cmds` | esp_console REPL on USB-Serial-JTAG | provisioning, bring-up and tuning commands |
 | `pcm_capture` | — | one-shot local recordings for `loopback` and `aec cal` |
-| `main.c` | — | start-up order, touch gestures, mute and factory reset |
+| `main.c` | — | start-up order, touch gestures, volume steps (reported to the gateway), mute and factory reset |
 
 Audio paths never wait on the network. Uplink frames are posted to a message
 buffer without blocking (a frame is dropped and counted if it is full). The
@@ -411,17 +482,26 @@ wake word off.
 
 ### Audio front end
 
-esp-sr's AFE (`afe_config_init("MR", ...)`: one mic channel, one reference
-channel) runs, by default, as `AFE_TYPE_FD` (full-duplex AEC: linear filter
-plus non-linear echo suppression) in `AFE_MODE_LOW_COST`, with vadnet1_medium
-VAD and the chosen WakeNet. Noise suppression is requested
-(`CONFIG_CHAT_NODE_AFE_NS`), but Espressif's documented one-mic pipelines with
-WakeNet (types SR and FD) contain no NS stage; only the voice-communication
-type has NS, and it has no WakeNet. The AFE may therefore drop NS: the pipeline
-line printed at boot shows what runs. AGC is off (the gateway's speech model
-gets unprocessed levels).
+esp-sr's AFE takes both mics and the reference: `afe_config_init("MMR", ...)`
+(MK1, MK2, playback reference; `"MR"` in the one-mic build). Espressif's
+documented pipeline for that input is **AEC (on each mic) → SE (BSS, blind
+source separation) → VAD → WakeNet**, with WakeNet watching both separated
+channels (`DET_MODE_2CH_95`). The AFE then outputs the channel the wake word
+(or the VAD) picked; `status` shows which channel heard the last wake word.
+By default it runs as `AFE_TYPE_FD` (full-duplex AEC: linear filter plus
+non-linear echo suppression) in `AFE_MODE_LOW_COST`, with vadnet1_medium.
+BSS runs in a task esp-sr creates itself; the firmware puts it on core 0
+(`CONFIG_CHAT_NODE_AFE_SE_CORE`).
 
-Feed and fetch: `audio_in` collects 20 ms blocks of interleaved mic +
+BSS does not need the geometry (it is blind), so the 49 mm spacing and the
+left/right placement matter only for interpreting which channel won. Noise
+suppression: with two mics, esp-sr's `afe_config_check()` gives BSS priority
+over NS (its header says so), so NS is only requested in the one-mic build,
+and even there Espressif's one-mic SR/FD pipelines show no NS stage; the
+pipeline line printed at boot shows what runs. AGC is off (the gateway's
+speech model gets unprocessed levels).
+
+Feed and fetch: `audio_in` collects 20 ms blocks of interleaved mics +
 reference and calls `feed()` whenever an AFE chunk is full (the AEC runs in
 that call). The `afe` task calls `fetch()`, which runs VAD and WakeNet, and
 splits the output into 320-sample (20 ms) uplink frames.
@@ -460,25 +540,31 @@ There is no hardware loopback, so `aec_ref` rebuilds the reference:
 
 ### CPU and memory budget
 
-From Espressif's esp-sr benchmark for the ESP32-S3 (one mic + one reference,
-vadnet1_medium, wn9_hilexin; 240 MHz; not measured on this board):
+From Espressif's esp-sr benchmark for the ESP32-S3 (vadnet1_medium,
+wn9_hilexin; 240 MHz; not measured on this board). "MMNR" in their table is
+two mics + one reference with an unused channel, the same pipeline as "MMR":
 
 | AFE config | internal RAM | PSRAM | feed CPU (1 core) | fetch CPU (1 core) |
 |---|---|---|---|---|
-| MR, FD, LOW_COST (default) | 60 KB | 778 KB | 12.1 % | 9.8 % |
-| MR, FD, HIGH_PERF | 49 KB | 814 KB | 12.5 % | 9.8 % |
+| **MMNR, FD, LOW_COST (default, 2 mics)** | 79 KB | 1192 KB | 29.4 % | 22.9 % |
+| MMNR, FD, HIGH_PERF | 68 KB | 1239 KB | 30.4 % | 22.9 % |
+| MMNR, SR, LOW_COST | 79 KB | 1154 KB | 23.7 % | 22.9 % |
+| MR, FD, LOW_COST (1-mic build) | 60 KB | 778 KB | 12.1 % | 9.8 % |
 | MR, SR, LOW_COST | 60 KB | 740 KB | 8.8 % | 9.8 % |
 
-The default wake word is a WakeNet9**l** model, which Espressif puts at about
-1.3× WakeNet9's CPU and memory, so expect the fetch side nearer 13 %. Both
-AFE halves run on core 1 (feed inside `audio_in`, fetch in `afe`) with
-`audio_out`: roughly 25–30 % of core 1 in total, plus the firmware's own
-decimator and reference resampler (two 47-tap FIRs on 320 outputs per 20 ms,
-under 1 %). Core 0 keeps Wi-Fi, TLS, the WebSocket, touch and the console.
-PSRAM: about 0.8 MB AFE, 512 KiB playback ring, 32 KiB reference ring, ~13 KiB
-uplink queue: under 1.5 MB of 8 MB. Internal RAM is the tighter one (AFE
-≈60 KB plus Wi-Fi and TLS); `status` prints what's left. Measure on the
-device with FreeRTOS run-time stats before adding anything heavy.
+**Two mics cost about +19 KB internal RAM, +0.4 MB PSRAM and +30 % of one
+core** (≈52 % against ≈22 %). The default wake word is a WakeNet9**l** model,
+which Espressif puts at about 1.3× WakeNet9's cost, so add a few percent to
+the fetch side. Placement: feed (the AEC on both mics) runs inside `audio_in`
+on core 1, fetch (VAD, WakeNet) in `afe` on core 1, BSS in esp-sr's own task
+on core 0. Espressif does not say how the feed/fetch percentages split
+between BSS and the rest, so whether core 1 stays comfortably under ~60 %
+(with `audio_out` and the firmware's own two-mic decimator, about 1 %) and
+core 0 copes with BSS next to Wi-Fi, TLS and the WebSocket must be measured.
+If it doesn't fit, `CONFIG_CHAT_NODE_MICS_1` returns to the one-mic load.
+PSRAM: about 1.2 MB AFE, 512 KiB playback ring, 32 KiB reference ring, ~13 KiB
+uplink queue: under 2 MB of 8 MB. Internal RAM is the tighter one (AFE
+≈80 KB plus Wi-Fi and TLS); `status` prints what's left.
 
 ## Unverified
 
@@ -495,8 +581,11 @@ nothing has been compiled. What was checked, and how:
   `esp_driver_touch_sens` in v5.3 only builds for touch version 3 (ESP32-P4);
   `i2s_channel_write()` in v5.3 `i2s_common.c`. The changed C files pass a host
   `clang -fsyntax-only -Wall` against the real esp-sr and touch headers with
-  stubbed ESP-IDF/FreeRTOS headers; that proves the syntax and the esp-sr
-  names, not the build.
+  stubbed ESP-IDF/FreeRTOS headers, in both the two-mic and one-mic builds;
+  that proves the syntax and the esp-sr names, not the build. Also checked:
+  the v5.3 S3 stereo PDM RX slot order and SELECT naming (I2S guide and
+  `i2s_types.h`), and that `touch_pad_config()` adds channels to the scan
+  mask rather than replacing it (`touch_ll_set_channel_mask` ORs).
 - **Not verified:**
   - that esp-sr 2.6.2 and its esp-dl 3.3.13 build with ESP-IDF v5.3 (the
     component accepts IDF ≥ 5.0; Espressif's esp-skainet example's defaults
@@ -512,22 +601,43 @@ nothing has been compiled. What was checked, and how:
     reference delay; the default trim is a guess;
   - every touch number (threshold, noise, the hardware filter settings, which
     are the driver example's defaults);
-  - CPU/RAM figures, which are Espressif's for a different wake word model.
+  - CPU/RAM figures, which are Espressif's for a different wake word model,
+    and where esp-sr's BSS task load actually lands;
+  - that `"MMR"` is accepted as an input format (the docs and benchmark use
+    `"MMNR"`; the parser documents M/R/N per character in any order), that
+    `DET_MODE_2CH_95` is right for a WakeNet9l model behind BSS, and that
+    esp-sr honours `afe_perferred_core` for the BSS task;
+  - the stereo PDM slot order (taken from the ESP-IDF v5.3 I2S guide's S3
+    table: right slot first) and which physical mic each slot is;
+  - the touch arbitration constants (1.5× hold bonus, 60 % release) and
+    whether neighbouring pads couple enough to confuse it;
+  - the LED current model (12 mA per channel at 255, linear; idle current not
+    counted) and the 60 mA cap during playback, chosen from rough budgets,
+    not measurements;
+  - that led_strip 2.x drives 12 LEDs over RMT without DMA cleanly next to the
+    I2S and touch interrupts.
 
 ## What to measure first on hardware
 
 1. Boot log: the model list, the AFE pipeline line (is NS in it?), `AFE ready`
    and the free internal RAM in `status` with Wi-Fi and TLS up.
-2. Touch: `touch` noise with the amp off and at full volume, and the change
-   for a light touch through the lid (Touch tuning).
-3. Mic level and gain for the wake word at 1–3 m (`miclevel`).
-4. `aec` lock stability over an hour (re-locks, gaps), then `aec cal` lag and
+2. Touch, all three pads: noise with the amp off and at full volume, the
+   change for a light touch through 2.4 mm of nylon, and the cross-talk from
+   one pad to its neighbours (Touch tuning). The volume pads are the
+   suspects (mic data and 3.3 V under them, I2S 1 mm away).
+3. Mics: which slot is which (`miclevel` + scratching), both levels, and the
+   gain for the wake word at 1–3 m.
+4. CPU per task with two mics (FreeRTOS run-time stats), internal RAM left,
+   and watchdog margin; fall back to one mic if it's tight.
+5. LED ring: actual current at the cap (USB meter, white ring at brightness
+   255, then during loud playback) against the firmware's estimate, and
+   whether the ring flickers or browns out with the amp at full.
+6. `aec` lock stability over an hour (re-locks, gaps), then `aec cal` lag and
    echo reduction at 24 kHz and 16 kHz playback.
-5. Wake word: hit rate at 1 m / 3 m, during playback, and false wakes per
-   hour; try Hi,ESP against Jarvis.
-6. Whether open-mic barge-in self-triggers on the assistant's own voice with
+7. Wake word: hit rate at 1 m / 3 m, during playback, and false wakes per
+   hour, two mics against one; try Hi,ESP against Jarvis.
+8. Whether open-mic barge-in self-triggers on the assistant's own voice with
    a real gateway VAD at normal volume.
-7. CPU load per task (FreeRTOS run-time stats) and watchdog margin.
 
 ## Securing a deployed unit (not enabled by default)
 

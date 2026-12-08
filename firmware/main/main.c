@@ -37,11 +37,49 @@ void app_factory_reset(void)
     esp_restart();
 }
 
-static void on_touch(touch_event_t ev, uint32_t duration_ms)
+void app_set_volume(int level, const char *source, bool save)
 {
-    ESP_LOGI(TAG, "touch %s %u ms", touch_event_name(ev), (unsigned)duration_ms);
+    if (level < 0) level = 0;
+    if (level > 100) level = 100;
+    // Keeps the gateway's speaker mute (volume message "muted") as it is.
+    audio_out_set_volume((uint8_t)level, audio_out_speaker_muted());
+    protocol_send_volume((uint8_t)level, source);
+    if (save) {
+        storage_set_volume((uint8_t)level);
+    }
+}
+
+static void on_volume_pad(touch_pad_id_t pad, touch_event_t ev)
+{
+    if (ev == TOUCH_EV_VOL_STEP) {
+        int step = (pad == TOUCH_PAD_VOL_UP) ? CONFIG_CHAT_NODE_VOLUME_STEP : -CONFIG_CHAT_NODE_VOLUME_STEP;
+        int now = audio_out_volume();
+        int next = now + step;
+        if (next < 0) next = 0;
+        if (next > 100) next = 100;
+        app_state_show_volume();        // the arc shows even at the end stops
+        if (next != now) {
+            app_set_volume(next, "touch", false);   // NVS is written on release, not per step
+        }
+    } else if (ev == TOUCH_EV_VOL_RELEASE) {
+        app_state_show_volume();
+        if (storage_get_volume(CONFIG_CHAT_NODE_DEFAULT_VOLUME) != audio_out_volume()) {
+            storage_set_volume(audio_out_volume());
+        }
+    }
+}
+
+static void on_touch(touch_pad_id_t pad, touch_event_t ev, uint32_t duration_ms)
+{
+    ESP_LOGI(TAG, "touch %s %s %u ms", touch_pad_name(pad), touch_event_name(ev), (unsigned)duration_ms);
+    if (pad != TOUCH_PAD_CENTRE) {
+        on_volume_pad(pad, ev);
+        return;
+    }
     switch (ev) {
     case TOUCH_EV_DOWN:
+    case TOUCH_EV_VOL_STEP:
+    case TOUCH_EV_VOL_RELEASE:
         break;
     case TOUCH_EV_TAP:
         conversation_tap();

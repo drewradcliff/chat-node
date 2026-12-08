@@ -20,6 +20,7 @@
 #include "conversation.h"
 #include "front_end.h"
 #include "touch.h"
+#include "led.h"
 #include "net.h"
 #include "protocol.h"
 #include "storage.h"
@@ -186,6 +187,8 @@ static int cmd_status(int argc, char **argv)
         aec_ref_stats_t rs;
         front_end_stats(&fs);
         aec_ref_stats(&rs);
+        printf("front end     %d mic(s) + reference, last wake on AFE channel %d\n", AUDIO_MIC_COUNT,
+               fs.last_wake_channel);
         printf("front end     wake word %s (%s) %s, detections %u, fetch errors %u, ringbuf free %.0f%%\n",
                front_end_wake_word() ? front_end_wake_word() : "none",
                front_end_wake_model() ? front_end_wake_model() : "-",
@@ -197,12 +200,19 @@ static int cmd_status(int argc, char **argv)
     } else {
         printf("front end     NOT running: no wake word, no AEC (is the model partition flashed?)\n");
     }
-    touch_reading_t tr;
-    touch_get_reading(&tr);
-    printf("touch         %s, reading %u, baseline %u, threshold %u (+%u.%u%%), noise %u.%u%%\n",
-           tr.touched ? "TOUCHED" : "released", (unsigned)tr.filtered, (unsigned)tr.baseline,
-           (unsigned)tr.threshold, (unsigned)(touch_threshold_permille() / 10),
-           (unsigned)(touch_threshold_permille() % 10), (unsigned)(tr.noise_pm / 10), (unsigned)(tr.noise_pm % 10));
+    for (int p = 0; p < TOUCH_PAD_COUNT; p++) {
+        touch_reading_t tr;
+        touch_get_reading((touch_pad_id_t)p, &tr);
+        uint32_t pm = touch_threshold_permille((touch_pad_id_t)p);
+        printf("touch %-7s %s, reading %u, baseline %u, threshold %u (+%u.%u%%), noise %u.%u%%\n",
+               touch_pad_name((touch_pad_id_t)p), tr.touched ? "TOUCHED" : "released", (unsigned)tr.filtered,
+               (unsigned)tr.baseline, (unsigned)tr.threshold, (unsigned)(pm / 10), (unsigned)(pm % 10),
+               (unsigned)(tr.noise_pm / 10), (unsigned)(tr.noise_pm % 10));
+    }
+    uint32_t led_ma, led_cap;
+    led_current(&led_ma, &led_cap);
+    printf("led ring      brightness %u, about %u mA (cap %u mA now)\n", led_brightness(),
+           (unsigned)led_ma, (unsigned)led_cap);
     printf("wifi          %s, ip %s, rssi %d\n", have_wifi ? wifi.ssid : "(not set)", ip, net_wifi_rssi());
     printf("gateway       %s, token %s, cert %s, ws:// %s, socket %s\n",
            have_gw ? gw.url : "(not set)", have_gw && gw.token[0] ? "set" : "not set",
@@ -232,8 +242,7 @@ static int cmd_volume(int argc, char **argv)
             printf("volume is 0-100\n");
             return 1;
         }
-        audio_out_set_volume((uint8_t)v, audio_out_speaker_muted());
-        storage_set_volume((uint8_t)v);
+        app_set_volume(v, "console", true);
     }
     printf("volume %u\n", audio_out_volume());
     return 0;
@@ -269,44 +278,85 @@ static int cmd_tap(int argc, char **argv)
 
 // ---- touch pad bring-up ----------------------------------------------------
 
+static bool parse_pad(const char *s, touch_pad_id_t *out)
+{
+    if (strcmp(s, "centre") == 0 || strcmp(s, "c") == 0) { *out = TOUCH_PAD_CENTRE; return true; }
+    if (strcmp(s, "vol-") == 0 || strcmp(s, "down") == 0) { *out = TOUCH_PAD_VOL_DOWN; return true; }
+    if (strcmp(s, "vol+") == 0 || strcmp(s, "up") == 0) { *out = TOUCH_PAD_VOL_UP; return true; }
+    return false;
+}
+
+static const char *const TOUCH_KEYS[TOUCH_PAD_COUNT] = {
+    STORAGE_KEY_TOUCH_THRESH_CENTRE, STORAGE_KEY_TOUCH_THRESH_VOL_DOWN, STORAGE_KEY_TOUCH_THRESH_VOL_UP,
+};
+
 static int cmd_touch(int argc, char **argv)
 {
-    if (argc >= 3 && strcmp(argv[1], "thresh") == 0) {
-        if (strcmp(argv[2], "default") == 0) {
-            storage_erase_tuning(STORAGE_KEY_TOUCH_THRESH);
-            touch_set_threshold_permille(CONFIG_CHAT_NODE_TOUCH_THRESHOLD_PERMILLE);
+    touch_pad_id_t pad;
+    if (argc >= 4 && strcmp(argv[1], "thresh") == 0) {
+        if (!parse_pad(argv[2], &pad)) {
+            printf("pad: centre | vol- | vol+\n");
+            return 1;
+        }
+        if (strcmp(argv[3], "default") == 0) {
+            storage_erase_tuning(TOUCH_KEYS[pad]);
+            touch_set_threshold_permille(pad, pad == TOUCH_PAD_CENTRE ? CONFIG_CHAT_NODE_TOUCH_THRESHOLD_PERMILLE
+                                                                      : CONFIG_CHAT_NODE_TOUCH_VOL_THRESHOLD_PERMILLE);
         } else {
-            int pm = atoi(argv[2]);
+            int pm = atoi(argv[3]);
             if (pm < 2 || pm > 500) {
                 printf("threshold is in per mille of the baseline, 2-500\n");
                 return 1;
             }
-            touch_set_threshold_permille((uint32_t)pm);
-            if (argc == 4 && strcmp(argv[3], "save") == 0) {
-                storage_set_tuning(STORAGE_KEY_TOUCH_THRESH, pm);
+            touch_set_threshold_permille(pad, (uint32_t)pm);
+            if (argc == 5 && strcmp(argv[4], "save") == 0) {
+                storage_set_tuning(TOUCH_KEYS[pad], pm);
                 printf("saved\n");
             }
         }
-        printf("touch threshold +%u per mille of baseline\n", (unsigned)touch_threshold_permille());
+        printf("%s threshold +%u per mille of baseline\n", touch_pad_name(pad), (unsigned)touch_threshold_permille(pad));
         return 0;
     }
     if (argc == 2 && strcmp(argv[1], "rebaseline") == 0) {
         touch_rebaseline();
-        printf("baseline will be taken from the next reading: don't touch the lid\n");
+        printf("baselines will be taken from the next readings: don't touch the lid\n");
         return 0;
     }
-    int secs = argc == 2 ? atoi(argv[1]) : 10;
+    int secs = 10;
+    bool one = false;
+    if (argc >= 2 && parse_pad(argv[1], &pad)) {
+        one = true;
+        if (argc == 3) secs = atoi(argv[2]);
+    } else if (argc == 2) {
+        secs = atoi(argv[1]);
+    }
     if (secs < 1 || secs > 120) secs = 10;
-    printf("touch readings for %d s, 10 per second. Columns: raw, hw-smoothed, filtered, baseline,\n"
-           "on/off thresholds, change from baseline in per mille, 1 s noise (p-p) in per mille\n", secs);
+    if (one) {
+        printf("%s readings for %d s, 10 per second: raw, hw-smoothed, filtered, baseline, on/off\n"
+               "thresholds, change from baseline (per mille), 1 s noise p-p (per mille)\n", touch_pad_name(pad), secs);
+    } else {
+        printf("all pads for %d s, 10 per second: change from baseline / 1 s noise p-p, per mille;\n"
+               "* = touched. `touch <centre|vol-|vol+> [s]` for one pad in detail.\n", secs);
+    }
     for (int i = 0; i < secs * 10; i++) {
-        touch_reading_t r;
-        touch_get_reading(&r);
-        int32_t d_pm = r.baseline ? (int32_t)(((int64_t)r.filtered - (int64_t)r.baseline) * 1000 / (int64_t)r.baseline) : 0;
-        printf("raw %7u smooth %7u filt %7u base %7u on %7u off %7u  d %+5ld  noise %3u  %s\n",
-               (unsigned)r.raw, (unsigned)r.smooth, (unsigned)r.filtered, (unsigned)r.baseline,
-               (unsigned)r.threshold, (unsigned)r.release, (long)d_pm, (unsigned)r.noise_pm,
-               r.touched ? "TOUCHED" : "");
+        if (one) {
+            touch_reading_t r;
+            touch_get_reading(pad, &r);
+            int32_t d_pm = r.baseline ? (int32_t)(((int64_t)r.filtered - (int64_t)r.baseline) * 1000 / (int64_t)r.baseline) : 0;
+            printf("raw %7u smooth %7u filt %7u base %7u on %7u off %7u  d %+5ld  noise %3u  %s\n",
+                   (unsigned)r.raw, (unsigned)r.smooth, (unsigned)r.filtered, (unsigned)r.baseline,
+                   (unsigned)r.threshold, (unsigned)r.release, (long)d_pm, (unsigned)r.noise_pm,
+                   r.touched ? "TOUCHED" : "");
+        } else {
+            for (int p = 0; p < TOUCH_PAD_COUNT; p++) {
+                touch_reading_t r;
+                touch_get_reading((touch_pad_id_t)p, &r);
+                int32_t d_pm = r.baseline ? (int32_t)(((int64_t)r.filtered - (int64_t)r.baseline) * 1000 / (int64_t)r.baseline) : 0;
+                printf("%-6s %+5ld/%3u %c   ", touch_pad_name((touch_pad_id_t)p), (long)d_pm,
+                       (unsigned)r.noise_pm, r.touched ? '*' : ' ');
+            }
+            printf("\n");
+        }
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     return 0;
@@ -539,24 +589,26 @@ static int cmd_tone(int argc, char **argv)
     return 0;
 }
 
+static float to_db(uint32_t v) { return v ? 20.0f * log10f((float)v / 32768.0f) : -96.0f; }
+
 static int cmd_miclevel(int argc, char **argv)
 {
     int secs = argc == 2 ? atoi(argv[1]) : 5;
     if (secs < 1 || secs > 60) secs = 5;
-    printf("mic level for %d s (%s; local only). rms/peak: raw mic at 16 kHz; afe: after AEC/NS\n", secs,
+    printf("mic level for %d s (%s; local only). MK1 = right mic, MK2 = left mic (USB socket at the back),\n"
+           "raw at 16 kHz, RMS/peak dBFS; afe: front-end output after AEC/BSS\n", secs,
            app_state_muted() ? "muted for the network" : "live");
     for (int i = 0; i < secs * 10; i++) {
-        uint32_t rms, peak, arms = 0, apeak = 0;
-        audio_in_level(&rms, &peak);
+        uint32_t r1, p1, r2, p2, arms = 0, apeak = 0;
+        audio_in_level(0, &r1, &p1);
+        audio_in_level(1, &r2, &p2);
         front_end_level(&arms, &apeak);
-        float rms_db = rms ? 20.0f * log10f((float)rms / 32768.0f) : -96.0f;
-        float peak_db = peak ? 20.0f * log10f((float)peak / 32768.0f) : -96.0f;
-        float afe_db = arms ? 20.0f * log10f((float)arms / 32768.0f) : -96.0f;
-        int bars = (int)((rms_db + 80.0f) / 2.0f);
+        int bars = (int)((to_db(r1 > r2 ? r1 : r2) + 80.0f) / 2.0f);
         if (bars < 0) bars = 0;
-        if (bars > 40) bars = 40;
-        printf("rms %6.1f dBFS  peak %6.1f dBFS  |%.*s%*s|  afe %6.1f %s\n", (double)rms_db, (double)peak_db,
-               bars, "########################################", 40 - bars, "", (double)afe_db,
+        if (bars > 30) bars = 30;
+        printf("MK1 %6.1f/%6.1f  MK2 %6.1f/%6.1f  |%.*s%*s|  afe %6.1f %s\n",
+               (double)to_db(r1), (double)to_db(p1), (double)to_db(r2), (double)to_db(p2),
+               bars, "##############################", 30 - bars, "", (double)to_db(arms),
                front_end_speech() ? "speech" : "");
         vTaskDelay(pdMS_TO_TICKS(100));
     }
@@ -640,14 +692,14 @@ esp_err_t console_start(void)
     reg("mute", "Show or set local mic mute", "[on|off]", cmd_mute);
     reg("duplex", "Show or set open-mic barge-in (echo-cancelled mic streams while speaking)", "[on|off]", cmd_duplex);
     reg("tap", "Simulate a tap on the touch pad", NULL, cmd_tap);
-    reg("touch", "Touch pad readings for tuning; threshold; new baseline",
-        "[seconds] | thresh <per-mille>|default [save] | rebaseline", cmd_touch);
+    reg("touch", "Touch pad readings for tuning; per-pad threshold; new baselines",
+        "[centre|vol-|vol+] [seconds] | thresh <pad> <per-mille>|default [save] | rebaseline", cmd_touch);
     reg("wake", "Wake word status; detection threshold", "[threshold <0.4-0.9999>|default]", cmd_wake);
     reg("aec", "Echo reference status; delay trim; calibration (plays noise)",
         "[delay <us>|default [save] | cal]", cmd_aec);
     reg("reboot", "Restart the device", NULL, cmd_reboot);
     reg("tone", "Speaker test: play a sine tone", "<hz> <ms>", cmd_tone);
-    reg("miclevel", "Print mic RMS/peak every 100 ms", "[seconds]", cmd_miclevel);
+    reg("miclevel", "Print both mics' RMS/peak and the AFE output every 100 ms", "[seconds]", cmd_miclevel);
     reg("loopback", "Record, then play back locally (no network)", "<seconds>", cmd_loopback);
 
     return esp_console_start_repl(repl);

@@ -49,7 +49,7 @@ GET /<path> HTTP/1.1
 Upgrade: websocket
 Authorization: Bearer <per-device token>
 X-Chat-Node-Id: cn-a1b2c3d4e5f6
-User-Agent: chat-node/0.2.0
+User-Agent: chat-node/0.3.0
 ```
 
 - `wss://` is the default. The device verifies the gateway's certificate
@@ -80,19 +80,22 @@ within 10 s).
 
 | type | fields | when |
 |---|---|---|
-| `hello` | `protocol` (2), `device_id`, `fw`, `sample_rate` (playback), `uplink_rate` (16000), `audio{format,channels,frame_ms,rates}` (`rates` = playback rates), `caps[]`, `wake_word` (if any), `muted`, `volume`, `full_duplex`, `follow_up_ms`, `turn`, `reset_reason` | first message after connect |
+| `hello` | `protocol` (2), `device_id`, `fw`, `mics` (1 or 2), `sample_rate` (playback), `uplink_rate` (16000), `audio{format,channels,frame_ms,rates}` (`rates` = playback rates), `caps[]`, `wake_word` (if any), `muted`, `volume`, `full_duplex`, `follow_up_ms`, `turn`, `reset_reason` | first message after connect |
 | `wake` | `source`: `wake_word` \| `touch`; `word` (wake word only); `turn` | the device left idle and is **already listening and streaming** |
 | `interrupt` | `source`: `touch` \| `wake_word`; `then`: `listening` \| `idle`; `played_ms`; `turn` | the device **already stopped playback** and dropped its buffer while thinking/speaking |
 | `cancel` | `source`: `touch`; `turn` | tap while listening or thinking; the device is idle |
 | `listen_end` | `reason`: `no_speech` \| `silence` \| `max_length` \| `muted`; `turn` | the device stopped listening on its own (local fallback) and is idle |
 | `mic_mute` | `muted` (bool), `source`: `touch` \| `console` | when local mute changes |
+| `volume` | `level` 0–100, `muted` (the gateway's speaker mute, unchanged), `source`: `touch` \| `console` | the user changed the speaker volume on the device (one per step; while a volume pad is held, one every 150 ms) |
 | `playback_done` | `underruns` (count since boot), `follow_up` (bool), `turn` | the stream closed by `audio_end` has finished playing out of the speaker |
 | `config_ack` | effective `sample_rate`, `uplink_rate`, `jitter_ms`, `full_duplex`, `led_brightness`, `mic_gain_shift`, `follow_up_ms` | after every `config` (and a `welcome` with config) |
 | `ping` | `id` | every 15 s |
 | `pong` | `id` (echoed) | reply to a gateway `ping` |
 | `error` | `code`, `message` | the device rejected something (`bad_message`, `bad_state`, `unsupported_rate`) |
 
-`caps` lists `mic`, `speaker`, `touch`, `led`, `mic_mute`, `volume`, and also
+`caps` lists `mic`, `speaker`, `touch` (centre pad: wake / stop / mute),
+`volume_touch` (volume pads: the device changes its own volume and reports
+it with `volume`), `led_ring`, `mic_mute`, `volume`, and also
 `aec` and `wake_word` when the device's audio front end is running. Without
 `aec` (front end failed to start, e.g. model partition not flashed) the uplink
 is the plain mic signal, there is no wake word, and the gateway should turn
@@ -129,13 +132,19 @@ Details:
   factory reset of stored credentials (the socket simply closes). Holds are
   not otherwise reported.
 
+- **`volume`** (device → gateway) — informational: the device has already
+  applied and saved the level. The gateway should treat it as the user's
+  choice (e.g. not override it with its own default on the next connect) and
+  may announce it. A gateway `volume` message still sets the level, and is
+  not echoed back.
+
 Example `hello`:
 
 ```json
-{"type":"hello","protocol":2,"device_id":"cn-a1b2c3d4e5f6","fw":"0.2.0",
+{"type":"hello","protocol":2,"device_id":"cn-a1b2c3d4e5f6","fw":"0.3.0","mics":2,
  "sample_rate":24000,"uplink_rate":16000,
  "audio":{"format":"pcm_s16le","channels":1,"frame_ms":20,"rates":[16000,24000,48000]},
- "caps":["mic","speaker","touch","led","mic_mute","volume","aec","wake_word"],
+ "caps":["mic","speaker","touch","volume_touch","led_ring","mic_mute","volume","aec","wake_word"],
  "wake_word":"Jarvis","muted":false,"volume":70,"full_duplex":true,
  "follow_up_ms":8000,"turn":0,"reset_reason":"poweron"}
 ```
@@ -179,12 +188,12 @@ Example turn (wake word, one follow-up window that times out):
 
 ## Conversation states and mic audio
 
-| state | LED | mic audio sent | `full_duplex` on (default) |
+| state | LED ring | mic audio sent | `full_duplex` on (default) |
 |---|---|---|---|
-| `idle` | dim green | **no** | no |
+| `idle` | off (or a faint green glow, build option) | **no** | no |
 | `listening` | blue (breathing slowly in a follow-up window) | yes | yes |
-| `thinking` | purple, breathing | no | yes |
-| `speaking` | cyan, breathing | no | yes |
+| `thinking` | two purple comets circling | no | yes |
+| `speaking` | cyan, brightness following the voice | no | yes |
 | `error` | red, fast blink | no | no |
 
 In every state: if the mic is muted locally (LED solid red), nothing is sent
@@ -263,3 +272,7 @@ playback `sample_rate`; `hello` gained `uplink_rate`, `wake_word`,
 `follow_up_ms`, `turn`; `config` gained `follow_up_ms`; `full_duplex` now
 defaults to on; device → gateway text limit raised from 384 to 512 bytes;
 `mic_mute.source` is `touch` instead of `button`.
+
+Additive changes since (still version 2, round board): device → gateway
+`volume` message; `hello.mics`; capabilities `volume_touch` and `led_ring`
+(`led` is gone: the single status LED became a 12-LED ring).

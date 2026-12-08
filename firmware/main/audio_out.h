@@ -49,3 +49,4 @@ uint32_t audio_out_buffered_ms(void);
 uint32_t audio_out_underruns(void);
 uint32_t audio_out_overflow_bytes(void);
 bool audio_out_amp_on(void);
+uint32_t audio_out_peak(void);  // peak sample of the last 20 ms sent to the amp (0-32767)

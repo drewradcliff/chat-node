@@ -113,6 +113,7 @@ class DeviceSession:
         self.playback_done = asyncio.Event()
         self.follow_up = False
         self.mic_muted = False
+        self.volume = 70
 
     async def send(self, msg_type: str, **fields):
         msg = {"type": msg_type, **fields}
@@ -224,6 +225,12 @@ class DeviceSession:
                 self.state = "idle"         # the device is idle already
         elif t == "mic_mute":
             self.mic_muted = bool(msg.get("muted"))
+        elif t == "volume":
+            # The user changed the volume on the device (touch pads or console).
+            # A real gateway might keep it per device or say it back; the stub
+            # just remembers it.
+            self.volume = msg.get("level", self.volume)
+            log.info("[%s] device volume now %s (%s)", self.device_id, self.volume, msg.get("source"))
         elif t == "playback_done":
             self.follow_up = bool(msg.get("follow_up"))
             if self.follow_up and self.state == "speaking":
@@ -253,7 +260,9 @@ class DeviceSession:
         self.rate = msg.get("sample_rate", 24000)
         self.uplink_rate = msg.get("uplink_rate", UPLINK_RATE)
         self.mic_muted = bool(msg.get("muted"))
+        self.volume = msg.get("volume", self.volume)
         self.full_duplex = bool(msg.get("full_duplex"))
+        log.info("[%s] %s mic(s), caps %s", self.device_id, msg.get("mics", 1), msg.get("caps"))
         self.turn = msg.get("turn", 0)
         config = {}
         if self.args.sample_rate:

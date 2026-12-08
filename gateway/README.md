@@ -28,6 +28,8 @@ What it does (protocol 2):
   device's `full_duplex` on, speech on the uplink while `speaking`
   (`--barge-in-ms`, default 300 ms) stops the reply with `audio_clear` and
   goes `listening`, as a real gateway would.
+- accepts the device's `volume` messages (volume changed on the touch pads or
+  the console) and logs the new level
 - `state` and `audio_start` carry the `turn`, so the device drops replies for
   turns it has already left
 - optional TLS (`wss://`) with a self-signed certificate

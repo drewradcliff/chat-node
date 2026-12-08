@@ -45,6 +45,7 @@ static _Atomic int32_t s_thresh_e4;     // threshold x 10000; <= 0: model defaul
 static atomic_bool s_speech;
 static _Atomic uint32_t s_last_speech_ms;
 static _Atomic uint32_t s_rms, s_peak, s_wakes, s_fetch_err;
+static atomic_int s_wake_ch;
 static _Atomic uint32_t s_rb_free_e2;    // ringbuff_free_pct x 100
 static pcm_capture_t s_cap;
 
@@ -76,22 +77,30 @@ void front_end_stats(front_end_stats_t *out)
     out->fetch_errors = atomic_load(&s_fetch_err);
     out->ringbuf_free_pct = (float)atomic_load(&s_rb_free_e2) / 100.0f;
     out->feed_chunk = s_feed_chunk;
+    out->last_wake_channel = atomic_load(&s_wake_ch);
     out->fetch_chunk = s_fetch_chunk;
 }
 
 bool front_end_capture_start(int16_t *buf, size_t n) { return pcm_capture_start(&s_cap, buf, NULL, n); }
 bool front_end_capture_wait(TickType_t timeout) { return pcm_capture_wait(&s_cap, timeout); }
 
-void front_end_feed(const int16_t *mic, const int16_t *ref, size_t n)
+void front_end_feed(const int16_t *mic0, const int16_t *mic1, const int16_t *ref, size_t n)
 {
     if (!atomic_load(&s_ready)) {
         return;
     }
     // Re-block the 20 ms (320-sample) blocks into the AFE's chunk size and
-    // interleave: channel 0 = mic, channel 1 = reference ("MR").
+    // interleave in the input-format order: "MMR" (MK1, MK2, reference) or
+    // "MR" (MK1, reference).
     for (size_t i = 0; i < n; i++) {
-        s_feed_buf[s_feed_fill * s_feed_ch + 0] = mic[i];
-        s_feed_buf[s_feed_fill * s_feed_ch + 1] = ref[i];
+        int16_t *f = &s_feed_buf[s_feed_fill * s_feed_ch];
+        f[0] = mic0[i];
+        if (s_feed_ch == 3) {
+            f[1] = mic1 ? mic1[i] : mic0[i];
+            f[2] = ref[i];
+        } else {
+            f[1] = ref[i];
+        }
         if (++s_feed_fill == s_feed_chunk) {
             s_afe->feed(s_data, s_feed_buf);    // runs the AEC in this (audio_in) task
             s_feed_fill = 0;
@@ -145,8 +154,9 @@ static void fetch_task(void *arg)
         }
         if (res->wakeup_state == WAKENET_DETECTED && wake_on) {
             atomic_fetch_add(&s_wakes, 1);
-            ESP_LOGI(TAG, "wake word \"%s\" (model %d, word %d)", s_wake_word ? s_wake_word : "?",
-                     res->wakenet_model_index, res->wake_word_index);
+            atomic_store(&s_wake_ch, res->trigger_channel_id);
+            ESP_LOGI(TAG, "wake word \"%s\" (model %d, word %d, channel %d)", s_wake_word ? s_wake_word : "?",
+                     res->wakenet_model_index, res->wake_word_index, res->trigger_channel_id);
             if (s_wake_cb) s_wake_cb();
         }
 
@@ -218,7 +228,15 @@ esp_err_t front_end_init(front_end_wake_cb_t cb)
 #else
     const afe_mode_t mode = AFE_MODE_LOW_COST;
 #endif
-    afe_config_t *cfg = afe_config_init("MR", s_models, type, mode);
+#if AUDIO_MIC_COUNT == 2
+    // MK1, MK2, playback reference. esp-sr's documented 2-mic pipeline:
+    // AEC (per mic) -> SE (BSS, blind source separation) -> VAD -> WakeNet on
+    // both separated channels.
+    static const char *const FORMAT = "MMR";
+#else
+    static const char *const FORMAT = "MR";
+#endif
+    afe_config_t *cfg = afe_config_init(FORMAT, s_models, type, mode);
     if (!cfg) {
         return ESP_FAIL;
     }
@@ -232,14 +250,18 @@ esp_err_t front_end_init(front_end_wake_cb_t cb)
     cfg->wakenet_init = wn != NULL;
     cfg->wakenet_model_name = wn ? strdup(wn) : NULL;
     cfg->wakenet_model_name_2 = NULL;
-    cfg->wakenet_mode = DET_MODE_95;
+    // WakeNet runs on every channel the front end outputs to it: two after
+    // BSS, one otherwise.
+    cfg->wakenet_mode = (AUDIO_MIC_COUNT == 2) ? DET_MODE_2CH_95 : DET_MODE_95;
 
     cfg->aec_init = true;
-    cfg->se_init = false;           // one mic: nothing to beamform or separate
+    cfg->se_init = AUDIO_MIC_COUNT == 2;    // BSS needs two mics
     cfg->vad_init = true;
     cfg->vad_min_speech_ms = 128;
     cfg->vad_min_noise_ms = 600;
-#if CONFIG_CHAT_NODE_AFE_NS
+#if CONFIG_CHAT_NODE_AFE_NS && AUDIO_MIC_COUNT == 1
+    // With two mics esp-sr's afe_config_check() gives BSS priority over NS
+    // (esp_afe_config.h), so NS is only asked for in the one-mic build.
     // Espressif's published single-mic SR/FD pipelines have no NS stage, only
     // the VC type does; afe_config_check() may drop this again. The pipeline
     // printed below shows what actually runs.
@@ -253,7 +275,10 @@ esp_err_t front_end_init(front_end_wake_cb_t cb)
     cfg->ns_init = false;
 #endif
     cfg->agc_init = false;          // the gateway's speech model prefers unprocessed levels
-    cfg->afe_perferred_core = 1;
+    // The SE (BSS) task esp-sr creates itself (2 mics only): on core 0, so the
+    // two-mic load is split between the cores (feed on core 1 in audio_in,
+    // fetch on core 1 in "afe", BSS on core 0).
+    cfg->afe_perferred_core = CONFIG_CHAT_NODE_AFE_SE_CORE;
     cfg->afe_perferred_priority = 16;
     cfg->memory_alloc_mode = AFE_MEMORY_ALLOC_MORE_PSRAM;
     cfg->afe_linear_gain = 1.0f;
@@ -272,7 +297,7 @@ esp_err_t front_end_init(front_end_wake_cb_t cb)
     s_feed_chunk = s_afe->get_feed_chunksize(s_data);
     s_fetch_chunk = s_afe->get_fetch_chunksize(s_data);
     s_feed_ch = s_afe->get_feed_channel_num(s_data);
-    if (s_feed_ch != 2 || s_afe->get_samp_rate(s_data) != AUDIO_UPLINK_RATE) {
+    if (s_feed_ch != AUDIO_MIC_COUNT + 1 || s_afe->get_samp_rate(s_data) != AUDIO_UPLINK_RATE) {
         ESP_LOGE(TAG, "unexpected AFE format: %d channels, %d Hz", s_feed_ch, s_afe->get_samp_rate(s_data));
         return ESP_ERR_INVALID_STATE;
     }
@@ -281,7 +306,7 @@ esp_err_t front_end_init(front_end_wake_cb_t cb)
     if (!s_feed_buf) {
         return ESP_ERR_NO_MEM;
     }
-    ESP_LOGI(TAG, "AFE ready: feed %d x %d ch, fetch %d samples, wake word %s (%s)", s_feed_chunk, s_feed_ch,
+    ESP_LOGI(TAG, "AFE ready (%s): feed %d x %d ch, fetch %d samples, wake word %s (%s)", FORMAT, s_feed_chunk, s_feed_ch,
              s_fetch_chunk, s_wake_word ? s_wake_word : "none", s_wake_model ? s_wake_model : "-");
 
     atomic_store(&s_ready, true);

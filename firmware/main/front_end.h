@@ -1,5 +1,6 @@
-// Audio front end: Espressif esp-sr AFE with one mic channel and one playback
-// reference channel ("MR"): AEC -> (NS) -> VAD -> WakeNet. Owns the AFE
+// Audio front end: Espressif esp-sr AFE with two mic channels and one playback
+// reference channel ("MMR": AEC -> BSS -> VAD -> WakeNet), or one mic ("MR":
+// AEC -> (NS) -> VAD -> WakeNet) with CONFIG_CHAT_NODE_MICS_1. Owns the AFE
 // instance and the "afe" fetch task.
 //
 // audio_in feeds 16 kHz mic + reference blocks (front_end_feed, in the audio_in
@@ -24,8 +25,9 @@ typedef void (*front_end_wake_cb_t)(void);
 esp_err_t front_end_init(front_end_wake_cb_t cb);
 bool front_end_ready(void);
 
-// audio_in task only: n samples of mic and aligned reference at 16 kHz.
-void front_end_feed(const int16_t *mic, const int16_t *ref, size_t n);
+// audio_in task only: n samples of MK1, MK2 (NULL in the one-mic build) and
+// the aligned reference, all at 16 kHz.
+void front_end_feed(const int16_t *mic0, const int16_t *mic1, const int16_t *ref, size_t n);
 
 // Wake word detection on/off (off while muted). Applied in the fetch task.
 void front_end_set_wake_enabled(bool on);
@@ -46,6 +48,7 @@ typedef struct {
     uint32_t fetch_errors;
     float ringbuf_free_pct;     // last reported by esp-sr
     int feed_chunk;             // samples per channel per feed
+    int last_wake_channel;      // AFE output channel that heard the last wake word
     int fetch_chunk;
 } front_end_stats_t;
 void front_end_stats(front_end_stats_t *out);

@@ -1,5 +1,6 @@
 #include <stdatomic.h>
 #include <string.h>
+#include "esp_timer.h"
 #include "sdkconfig.h"
 #include "app_state.h"
 
@@ -9,6 +10,7 @@ static atomic_bool s_fault;
 static atomic_bool s_muted;
 static atomic_bool s_full_duplex;
 static atomic_int s_touch_hint;
+static _Atomic uint32_t s_volume_until_ms;
 static atomic_bool s_follow_up;
 static _Atomic uint32_t s_turn;
 static _Atomic uint32_t s_follow_up_ms = CONFIG_CHAT_NODE_FOLLOW_UP_MS;
@@ -101,6 +103,20 @@ uint32_t app_state_sample_rate(void) { return atomic_load(&s_rate); }
 
 void app_state_set_touch_hint(touch_hint_t h) { atomic_store(&s_touch_hint, (int)h); }
 
+static inline uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
+
+void app_state_show_volume(void)
+{
+    // +1 so 0 never means "shown"
+    atomic_store(&s_volume_until_ms, (now_ms() + CONFIG_CHAT_NODE_LED_VOLUME_SHOW_MS) | 1u);
+}
+
+static bool volume_shown(void)
+{
+    uint32_t until = atomic_load(&s_volume_until_ms);
+    return until != 0 && (int32_t)(until - now_ms()) > 0;
+}
+
 bool app_state_mic_should_stream(void)
 {
     // Privacy: never while muted, never without a ready gateway, never idle.
@@ -126,6 +142,8 @@ led_state_t app_state_led_state(void)
     }
     link_state_t link = app_state_link();
     if (link == LINK_BOOTING) return LED_BOOTING;
+    // While a volume pad is used (and shortly after): the level as an arc.
+    if (volume_shown()) return LED_VOLUME;
     if (atomic_load(&s_muted)) return LED_MUTED;
     if (link == LINK_NEEDS_PROVISIONING) return LED_PROVISIONING;
     if (link == LINK_WIFI_CONNECTING) return LED_WIFI_CONNECTING;

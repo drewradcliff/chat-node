@@ -74,6 +74,8 @@ void app_state_set_follow_up_ms(uint32_t ms);
 uint32_t app_state_follow_up_ms(void);
 
 void app_state_set_touch_hint(touch_hint_t h);
+// A volume pad was used: show the volume arc on the ring for a moment.
+void app_state_show_volume(void);
 
 // True when captured mic audio may be sent to the gateway right now.
 bool app_state_mic_should_stream(void);

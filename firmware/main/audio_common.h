@@ -1,6 +1,15 @@
 #pragma once
 
 #include <stdint.h>
+#include "sdkconfig.h"
+
+// Microphones fed to the audio front end: 2 (MK1 + MK2, default) or 1 (MK1
+// only, CONFIG_CHAT_NODE_MICS_1). Both are always captured; index 0 = MK1.
+#if CONFIG_CHAT_NODE_MICS_1
+#define AUDIO_MIC_COUNT         1
+#else
+#define AUDIO_MIC_COUNT         2
+#endif
 
 #define AUDIO_FRAME_MS          20
 // The mic always runs at 48 kHz (PDM clock 3.072 MHz, inside the T3902's
