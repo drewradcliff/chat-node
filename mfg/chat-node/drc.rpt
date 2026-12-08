@@ -1,8 +1,8 @@
 ** Drc report for chat-node.kicad_pcb **
-** Created on 2026-12-06T22:39:36 **
+** Created on 2026-12-08T08:24:48 **
 ** Report includes: Errors, Warnings **
 
-** Found 25 DRC violations **
+** Found 7 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; warning
     @(132.0000 mm, 68.5675 mm): Segment on Edge.Cuts
@@ -11,75 +11,22 @@
     Rule: board setup constraints silk; warning
     @(132.0000 mm, 68.5675 mm): Segment on Edge.Cuts
     @(130.7000 mm, 69.2200 mm): Segment of J1 on F.Silkscreen
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
-    Local override; warning
-    @(140.8000 mm, 89.5000 mm): Footprint U2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_JST'
-    Local override; warning
-    @(111.5000 mm, 90.5000 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
-    Local override; warning
-    @(118.3000 mm, 88.4000 mm): Footprint FB1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_DFN_QFN'
-    Local override; warning
-    @(123.6000 mm, 90.5000 mm): Footprint U3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
-    Local override; warning
-    @(115.6000 mm, 80.0000 mm): Footprint U5
-[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
-    Local override; warning
-    @(135.8000 mm, 87.3500 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Button_Switch_SMD'
-    Local override; warning
-    @(139.6500 mm, 123.6420 mm): Footprint SW2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Button_Switch_SMD'
-    Local override; warning
-    @(110.0000 mm, 100.0000 mm): Footprint SW3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
-    Local override; warning
-    @(120.3000 mm, 91.6000 mm): Footprint FB2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(133.8000 mm, 89.4000 mm): Footprint TP1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(131.0000 mm, 122.2000 mm): Footprint TP4
 [lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
     Local override; warning
     @(123.1000 mm, 86.0000 mm): Footprint C9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
     Local override; warning
-    @(129.5000 mm, 93.3000 mm): Footprint TP3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(141.4000 mm, 97.6000 mm): Footprint TP2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
-    Local override; warning
-    @(126.0000 mm, 81.0700 mm): Footprint U4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
-    Local override; warning
-    @(140.4000 mm, 117.5000 mm): Footprint FB3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_USB'
-    Local override; warning
-    @(126.0000 mm, 71.2200 mm): Footprint J1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(146.2000 mm, 104.6000 mm): Footprint TP6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(113.4000 mm, 108.9000 mm): Footprint TP8
+    @(135.8000 mm, 87.3500 mm): Footprint C1
 [lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
     Local override; warning
     @(138.3000 mm, 117.7500 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'
-    Local override; warning
-    @(134.2000 mm, 80.6000 mm): Footprint F1
 [lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'
     Local override; warning
     @(143.8000 mm, 95.2500 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
-    Local override; warning
-    @(146.4000 mm, 106.6000 mm): Footprint TP7
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.0500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(110.0000 mm, 96.3000 mm): PCB text 'BOOT' on F.Silkscreen
+    @(110.0000 mm, 96.2500 mm): Reference field of SW3
 
 ** Found 0 unconnected pads **
 
