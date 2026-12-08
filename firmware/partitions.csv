@@ -8,4 +8,9 @@ nvs_keys,   data, nvs_keys, 0x12000,   0x1000,   encrypted
 ota_0,      app,  ota_0,    0x20000,   0x600000,
 ota_1,      app,  ota_1,    0x620000,  0x600000,
 coredump,   data, coredump, 0xc20000,  0x10000,
-# 0xc30000 - 0x1000000 (3.8 MB) left unallocated for later use.
+# esp-sr models (WakeNet, VADNet, optional NSNet), packed into srmodels.bin by
+# esp-sr's CMake and written by `idf.py flash` to the partition named "model".
+# The default set (one wn9 wake word + vadnet1_medium) is under 1 MB; 3.8 MB
+# leaves room for a wn10 model or a second wake word. Not touched by OTA app
+# updates: a model change needs `idf.py flash` (or a separate model update).
+model,      data, spiffs,   0xc30000,  0x3d0000,

@@ -8,7 +8,7 @@
 #include <stdbool.h>
 #include "esp_err.h"
 
-#define WS_CTRL_MAX 384
+#define WS_CTRL_MAX 512
 
 esp_err_t ws_client_start(void);
 // Gateway URL, token or certificate changed: drop the socket and reconnect now.

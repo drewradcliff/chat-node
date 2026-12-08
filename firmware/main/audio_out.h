@@ -22,7 +22,17 @@ esp_err_t audio_out_init(bool reduce_ceiling);
 size_t audio_out_write(const void *data, size_t len, TickType_t wait);
 void audio_out_start(void);     // a stream begins: wake the amp, prebuffer
 void audio_out_end(void);       // no more data for this stream: drain it
-void audio_out_clear(void);     // flush now (barge-in, disconnect)
+void audio_out_clear(void);     // flush now (gateway barge-in, disconnect)
+
+// Local interrupt (tap or wake word while speaking): flush now AND drop any
+// playback audio and audio_end still arriving for the interrupted stream, until
+// the next audio_start. Returns how much of the stream had played (ms).
+uint32_t audio_out_interrupt(void);
+// Drop the stream that is starting (a stale audio_start), until the next one.
+void audio_out_discard_stream(void);
+bool audio_out_discarding(void);
+// Played so far of the current stream (since its audio_start), ms.
+uint32_t audio_out_stream_played_ms(void);
 
 // Called from the audio task once a stream ended with audio_out_end() has
 // fully played. Must not block.
@@ -39,3 +49,4 @@ uint32_t audio_out_buffered_ms(void);
 uint32_t audio_out_underruns(void);
 uint32_t audio_out_overflow_bytes(void);
 bool audio_out_amp_on(void);
+uint32_t audio_out_peak(void);  // peak sample of the last 20 ms sent to the amp (0-32767)

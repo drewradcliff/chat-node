@@ -198,6 +198,34 @@ esp_err_t storage_set_muted(bool m)
     return write_end(h, nvs_set_u8(h, "mic_muted", m ? 1 : 0));
 }
 
+int32_t storage_get_tuning(const char *key, int32_t def)
+{
+    nvs_handle_t h;
+    int32_t v = def;
+    if (nvs_open(NS, NVS_READONLY, &h) == ESP_OK) {
+        if (nvs_get_i32(h, key, &v) != ESP_OK) v = def;
+        nvs_close(h);
+    }
+    return v;
+}
+
+esp_err_t storage_set_tuning(const char *key, int32_t v)
+{
+    nvs_handle_t h;
+    esp_err_t err = write_begin(&h);
+    if (err != ESP_OK) return err;
+    return write_end(h, nvs_set_i32(h, key, v));
+}
+
+esp_err_t storage_erase_tuning(const char *key)
+{
+    nvs_handle_t h;
+    esp_err_t err = write_begin(&h);
+    if (err != ESP_OK) return err;
+    err = nvs_erase_key(h, key);
+    return write_end(h, err == ESP_ERR_NVS_NOT_FOUND ? ESP_OK : err);
+}
+
 esp_err_t storage_factory_reset(void)
 {
     nvs_handle_t h;

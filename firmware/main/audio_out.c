@@ -15,6 +15,7 @@
 #include "board_pins.h"
 #include "audio_common.h"
 #include "app_state.h"
+#include "aec_ref.h"
 #include "audio_out.h"
 
 static const char *TAG = "audio_out";
@@ -23,8 +24,16 @@ static const char *TAG = "audio_out";
 #define RB_MASK         (RB_SIZE - 1u)
 #define FADE_SAMPLES    64          // ~2.7 ms at 24 kHz: removes clicks at edges
 #define PREBUF_GIVE_UP_MS 3000      // audio_start with no data: go idle again
+// TX DMA: 160 frames per descriptor divides a 20 ms frame at every playback
+// rate (16 kHz: 2, 24 kHz: 3, 48 kHz: 6 descriptors), so each blocking write
+// ends exactly on a descriptor boundary; aec_ref relies on that.
+#define TX_DMA_FRAMES   160
+#define TX_DMA_DESC     8
 
 _Static_assert((RB_SIZE & (RB_SIZE - 1u)) == 0, "CHAT_NODE_PLAYBACK_BUFFER_KB must be a power of two");
+_Static_assert((16000 * AUDIO_FRAME_MS / 1000) % TX_DMA_FRAMES == 0 &&
+               (24000 * AUDIO_FRAME_MS / 1000) % TX_DMA_FRAMES == 0 &&
+               (48000 * AUDIO_FRAME_MS / 1000) % TX_DMA_FRAMES == 0, "20 ms must be whole TX descriptors");
 
 static i2s_chan_handle_t s_tx;
 static uint8_t *s_rb;
@@ -43,6 +52,11 @@ static atomic_bool s_spk_muted;
 static _Atomic uint32_t s_jitter_ms = CONFIG_CHAT_NODE_JITTER_MS;
 static _Atomic uint32_t s_underruns, s_overflow;
 static atomic_bool s_amp_on;
+// After a local interrupt: drop received playback (and its audio_end) until
+// the next audio_start. Read and written under s_wlock.
+static bool s_discard;
+static _Atomic uint32_t s_stream_played;    // samples played of the current stream
+static _Atomic uint32_t s_out_peak;         // peak of the last frame sent to the amp
 static int s_ceiling_db = CONFIG_CHAT_NODE_OUTPUT_CEILING_DB;
 static audio_out_done_cb_t s_done_cb;
 
@@ -57,6 +71,7 @@ static void amp_enable(bool on)
 }
 
 bool audio_out_amp_on(void) { return atomic_load(&s_amp_on); }
+uint32_t audio_out_peak(void) { return atomic_load(&s_out_peak); }
 void audio_out_set_done_cb(audio_out_done_cb_t cb) { s_done_cb = cb; }
 uint8_t audio_out_volume(void) { return (uint8_t)atomic_load(&s_volume); }
 bool audio_out_speaker_muted(void) { return atomic_load(&s_spk_muted); }
@@ -102,6 +117,12 @@ size_t audio_out_write(const void *data, size_t len, TickType_t wait)
     size_t done = 0;
     TickType_t start = xTaskGetTickCount();
     xSemaphoreTake(s_wlock, portMAX_DELAY);
+    if (s_discard) {
+        // Checked under the lock, so nothing can slip in after an interrupt's
+        // clear mark.
+        xSemaphoreGive(s_wlock);
+        return len;
+    }
     while (done < len) {
         uint32_t w = atomic_load_explicit(&s_w, memory_order_relaxed);
         uint32_t r = atomic_load_explicit(&s_r, memory_order_acquire);
@@ -146,9 +167,55 @@ static void mark(_Atomic uint32_t *pos, _Atomic uint32_t *seq)
     xSemaphoreGive(s_wlock);
 }
 
-void audio_out_start(void) { mark(NULL, &s_start_seq); }
-void audio_out_end(void)   { mark(&s_end_pos, &s_end_seq); }
+void audio_out_start(void)
+{
+    xSemaphoreTake(s_wlock, portMAX_DELAY);
+    s_discard = false;
+    xSemaphoreGive(s_wlock);
+    mark(NULL, &s_start_seq);
+}
+
+void audio_out_end(void)
+{
+    xSemaphoreTake(s_wlock, portMAX_DELAY);
+    bool discard = s_discard;
+    xSemaphoreGive(s_wlock);
+    if (!discard) {     // the end of an interrupted stream: no playback_done
+        mark(&s_end_pos, &s_end_seq);
+    }
+}
+
 void audio_out_clear(void) { mark(&s_clear_pos, &s_clear_seq); }
+
+uint32_t audio_out_interrupt(void)
+{
+    uint32_t played_ms = atomic_load(&s_stream_played) * 1000u / app_state_sample_rate();
+    xSemaphoreTake(s_wlock, portMAX_DELAY);
+    s_discard = true;           // first, so no write lands after the clear mark
+    xSemaphoreGive(s_wlock);
+    mark(&s_clear_pos, &s_clear_seq);
+    return played_ms;
+}
+
+void audio_out_discard_stream(void)
+{
+    xSemaphoreTake(s_wlock, portMAX_DELAY);
+    s_discard = true;
+    xSemaphoreGive(s_wlock);
+}
+
+bool audio_out_discarding(void)
+{
+    xSemaphoreTake(s_wlock, portMAX_DELAY);
+    bool d = s_discard;
+    xSemaphoreGive(s_wlock);
+    return d;
+}
+
+uint32_t audio_out_stream_played_ms(void)
+{
+    return atomic_load(&s_stream_played) * 1000u / app_state_sample_rate();
+}
 
 static void rb_read(uint8_t *dst, uint32_t n)
 {
@@ -164,8 +231,8 @@ static void rb_read(uint8_t *dst, uint32_t n)
 static esp_err_t tx_init(uint32_t rate)
 {
     i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(AMP_I2S_PORT, I2S_ROLE_MASTER);
-    chan_cfg.dma_desc_num = 4;
-    chan_cfg.dma_frame_num = 240;
+    chan_cfg.dma_desc_num = TX_DMA_DESC;
+    chan_cfg.dma_frame_num = TX_DMA_FRAMES;
     chan_cfg.auto_clear = true;     // DMA sends zeros if the task ever stalls
     ESP_RETURN_ON_ERROR(i2s_new_channel(&chan_cfg, &s_tx, NULL), TAG, "new channel");
 
@@ -226,6 +293,7 @@ static void audio_out_task(void *arg)
         if (want != rate) {
             amp_enable(false);
             tx_set_rate(want);
+            aec_ref_discontinuity();
             rate = want;
             draining = false;
             last = 0;
@@ -258,6 +326,7 @@ static void audio_out_task(void *arg)
         seq = atomic_load_explicit(&s_start_seq, memory_order_acquire);
         if (seq != seen_start) {
             seen_start = seq;
+            atomic_store(&s_stream_played, 0);
             if (st == ST_IDLE) SET_ST(ST_PREBUF);
         }
 
@@ -312,6 +381,7 @@ static void audio_out_task(void *arg)
             }
             if (produced) {
                 last = s_frame[produced - 1];
+                atomic_fetch_add(&s_stream_played, produced);
             }
             if (produced < fs && !(draining && r + n == drain_pos)) {
                 atomic_fetch_add(&s_underruns, 1);
@@ -333,9 +403,27 @@ static void audio_out_task(void *arg)
             amp_enable(false);
         }
 
+        {
+            uint32_t pk = 0;
+            for (uint32_t i = 0; i < fs; i++) {
+                int32_t v = s_frame[i];
+                uint32_t m = (uint32_t)(v < 0 ? -v : v);
+                if (m > pk) pk = m;
+            }
+            atomic_store(&s_out_peak, pk);      // for the LED ring's speaking animation
+        }
+
         size_t written = 0;
         // Blocks until DMA has room: this is what paces the loop at 20 ms.
-        i2s_channel_write(s_tx, s_frame, fb, &written, pdMS_TO_TICKS(200));
+        esp_err_t werr = i2s_channel_write(s_tx, s_frame, fb, &written, pdMS_TO_TICKS(200));
+        if (werr == ESP_OK && written == fb) {
+            // Echo reference: exactly what the amp gets (volume, ceiling and
+            // fades applied), silence included, so the stream is continuous.
+            aec_ref_push(s_frame, fs, rate, esp_timer_get_time(),
+                         (uint32_t)((uint64_t)TX_DMA_DESC * TX_DMA_FRAMES * 1000000u / rate));
+        } else {
+            aec_ref_discontinuity();
+        }
     }
 #undef SET_ST
 }

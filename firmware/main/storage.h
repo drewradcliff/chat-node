@@ -43,6 +43,16 @@ esp_err_t storage_set_volume(uint8_t v);
 bool storage_get_muted(void);
 esp_err_t storage_set_muted(bool m);
 
+// Bring-up tuning values measured on the unit (touch threshold, AEC reference
+// delay). Keys are the STORAGE_KEY_* names below; def is returned if unset.
+#define STORAGE_KEY_TOUCH_THRESH_CENTRE   "touch_thr_c"   // per mille of baseline
+#define STORAGE_KEY_TOUCH_THRESH_VOL_DOWN "touch_thr_l"
+#define STORAGE_KEY_TOUCH_THRESH_VOL_UP   "touch_thr_r"
+#define STORAGE_KEY_AEC_DELAY       "aec_dly_us"    // reference delay trim, microseconds
+int32_t storage_get_tuning(const char *key, int32_t def);
+esp_err_t storage_set_tuning(const char *key, int32_t v);
+esp_err_t storage_erase_tuning(const char *key);    // back to the Kconfig default
+
 // Erases everything chat-node stored (credentials, gateway, cert, settings).
 esp_err_t storage_factory_reset(void);
 

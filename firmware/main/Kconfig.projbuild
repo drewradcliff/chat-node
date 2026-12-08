@@ -2,11 +2,13 @@ menu "chat-node"
 
     menu "Audio"
         choice CHAT_NODE_RATE
-            prompt "Default wire sample rate"
+            prompt "Default playback (downlink) sample rate"
             default CHAT_NODE_RATE_24K
             help
-                Sample rate of the mono 16-bit PCM exchanged with the gateway.
-                The gateway may override it at runtime with a config message.
+                Sample rate of the mono 16-bit PCM the gateway sends for the
+                speaker. The gateway may override it at runtime with a config
+                message. The microphone uplink is always 16 kHz (the rate of
+                esp-sr's audio front end), whatever this is set to.
             config CHAT_NODE_RATE_16K
                 bool "16000 Hz"
             config CHAT_NODE_RATE_24K
@@ -26,7 +28,8 @@ menu "chat-node"
             range 0 8
             default 3
             help
-                Applied when converting the mic's 24-bit samples to 16-bit.
+                Applied to the mic samples on their way to 16-bit, before the
+                audio front end (AEC, wake word) sees them.
 
         config CHAT_NODE_MIC_HPF_HZ
             int "Mic DC-blocking high-pass corner (Hz)"
@@ -71,32 +74,240 @@ menu "chat-node"
             default 500
 
         config CHAT_NODE_FULL_DUPLEX
-            bool "Full duplex: keep mic streaming while speaking (experimental)"
-            default n
+            bool "Open-mic barge-in: keep streaming the echo-cancelled mic while speaking"
+            default y
+            help
+                With this on, the AEC output keeps streaming while the gateway
+                is thinking or speaking, and the gateway may interrupt its own
+                reply when it hears the user (it sends audio_clear). The gateway
+                can turn it off at runtime (config full_duplex=false) if the
+                echo cancellation is not good enough on a unit. Tap and wake
+                word interrupts work either way.
     endmenu
 
-    menu "Button"
-        config CHAT_NODE_DEBOUNCE_MS
-            int "Debounce time (ms)"
-            default 15
-        config CHAT_NODE_LONG_PRESS_MS
-            int "Long press (mic mute toggle) (ms)"
+    menu "Audio front end (esp-sr)"
+        choice CHAT_NODE_MICS
+            prompt "Microphones fed to the front end"
+            default CHAT_NODE_MICS_2
+            help
+                Both T3902s are always captured (stereo PDM on one clock and
+                data line). 2: esp-sr "MMR" pipeline, AEC on both mics then
+                blind source separation (BSS) and 2-channel WakeNet; about
+                2.4x the CPU and 1.5x the PSRAM of one mic. 1: "MR" with MK1
+                only (the right-hand mic), as on the previous board.
+            config CHAT_NODE_MICS_2
+                bool "Two (MK1 + MK2)"
+            config CHAT_NODE_MICS_1
+                bool "One (MK1 only)"
+        endchoice
+
+        config CHAT_NODE_AFE_SE_CORE
+            int "Core for esp-sr's own SE (BSS) task"
+            range 0 1
+            default 0
+            help
+                With two mics esp-sr runs BSS in a task it creates itself
+                (afe_perferred_core). Core 0 splits the load: the AEC (in
+                audio_in) and VAD/WakeNet (in afe) run on core 1.
+
+        choice CHAT_NODE_WAKE_WORD
+            prompt "Wake word"
+            default CHAT_NODE_WW_JARVIS
+            help
+                Pre-trained WakeNet models shipped with esp-sr 2.6.x. Picking
+                one selects the matching model in "ESP Speech Recognition" so it
+                is packed into the "model" partition. Models trained only on
+                synthetic speech ("_tts" names) are, in Espressif's own words,
+                not guaranteed to generalise: evaluate them in the room.
+            config CHAT_NODE_WW_JARVIS
+                bool "Jarvis (wn9_jarvis_tts)"
+                select SR_WN_WN9_JARVIS_TTS
+            config CHAT_NODE_WW_COMPUTER
+                bool "Computer (wn9_computer_tts)"
+                select SR_WN_WN9_COMPUTER_TTS
+            config CHAT_NODE_WW_HIESP
+                bool "Hi,ESP (wn9_hiesp)"
+                select SR_WN_WN9_HIESP
+            config CHAT_NODE_WW_HIESP_WN10
+                bool "Hi,ESP (wn10_hiesp, larger and newer model)"
+                select SR_WN_WN10_HIESP
+            config CHAT_NODE_WW_HEYWILLOW
+                bool "Hey,Willow (wn9_heywillow_tts)"
+                select SR_WN_WN9_HEYWILLOW_TTS
+            config CHAT_NODE_WW_OTHER
+                bool "Other (enable it under ESP Speech Recognition yourself)"
+        endchoice
+
+        config CHAT_NODE_WAKENET_MODEL
+            string "WakeNet model name" if CHAT_NODE_WW_OTHER
+            default "wn9_jarvis_tts" if CHAT_NODE_WW_JARVIS
+            default "wn9_computer_tts" if CHAT_NODE_WW_COMPUTER
+            default "wn9_hiesp" if CHAT_NODE_WW_HIESP
+            default "wn10_hiesp" if CHAT_NODE_WW_HIESP_WN10
+            default "wn9_heywillow_tts" if CHAT_NODE_WW_HEYWILLOW
+            default "wn9_hiesp"
+            help
+                Folder name of the model under esp-sr/model/wakenet_model.
+
+        config CHAT_NODE_AFE_TYPE_FD
+            bool "Full-duplex AEC (linear + non-linear echo suppression)"
+            default y
+            help
+                y: AFE_TYPE_FD, esp-sr's full-duplex type (AEC_MODE_FD_*):
+                better echo suppression while the speaker plays, about 3 %
+                more CPU. n: AFE_TYPE_SR, linear AEC only. Both run WakeNet.
+
+        config CHAT_NODE_AFE_HIGH_PERF
+            bool "AFE high-performance mode"
+            default n
+            help
+                AFE_MODE_HIGH_PERF instead of AFE_MODE_LOW_COST: a longer AEC
+                filter, a little more CPU and PSRAM.
+
+        config CHAT_NODE_AFE_NS
+            bool "Ask for noise suppression in the AFE"
+            default y
+            help
+                Espressif's published one-mic SR/FD pipelines have no NS stage;
+                the AFE may drop this request. Check the "pipeline" line at boot.
+
+        config CHAT_NODE_AEC_REF_DELAY_US
+            int "Echo reference delay trim (microseconds)"
+            range -20000 50000
+            default 1000
+            help
+                Delay added to the software echo reference on top of what
+                the firmware measures from the I2S DMA queues: the chip's PDM
+                filter, the amp's filter, the sound's path. Measure with the
+                `aec cal` console command; `aec delay <us> save` stores a
+                per-unit value that overrides this one.
+    endmenu
+
+    menu "Conversation"
+        config CHAT_NODE_FOLLOW_UP_MS
+            int "Follow-up listening window after a reply (ms, 0 = off)"
+            range 0 30000
+            default 8000
+            help
+                After the reply has played, the device keeps listening this
+                long for a follow-up without the wake word. The gateway can
+                change it (config follow_up_ms).
+
+        config CHAT_NODE_NO_SPEECH_MS
+            int "Give up listening if no speech starts within (ms)"
+            range 1000 30000
+            default 6000
+
+        config CHAT_NODE_END_SILENCE_FALLBACK_MS
+            int "Local end-of-turn fallback: silence after speech (ms)"
+            range 500 30000
+            default 4000
+            help
+                The gateway ends the user's turn with its speech model's
+                voice activity detection. This is only a fallback when it does
+                not: after this much silence the device stops streaming.
+
+        config CHAT_NODE_MAX_LISTEN_MS
+            int "Longest user turn (ms)"
+            range 5000 120000
+            default 30000
+    endmenu
+
+    menu "Touch pads"
+        config CHAT_NODE_TOUCH_THRESHOLD_PERMILLE
+            int "Centre pad threshold, per mille above the baseline"
+            range 2 500
+            default 20
+            help
+                A touch is a reading this far above the untouched baseline
+                (20 = 2.0 %). Through 2 mm of plastic the change is small;
+                measure it with the `touch` command and set it about halfway
+                between the noise and a light touch. `touch thresh <n> save`
+                stores a per-unit value that overrides this one.
+        config CHAT_NODE_TOUCH_VOL_THRESHOLD_PERMILLE
+            int "Volume pads threshold, per mille above the baseline"
+            range 2 500
+            default 20
+            help
+                Same idea as the centre pad; each pad has its own baseline
+                and can get its own saved value (`touch thresh vol- <n> save`).
+        config CHAT_NODE_VOLUME_STEP
+            int "Volume change per step (0-100 scale)"
+            range 1 25
+            default 5
+        config CHAT_NODE_VOLUME_REPEAT_DELAY_MS
+            int "Hold a volume pad this long before steps repeat (ms)"
+            default 500
+        config CHAT_NODE_VOLUME_REPEAT_MS
+            int "Repeat interval while a volume pad is held (ms)"
+            default 150
+        config CHAT_NODE_TOUCH_DEBOUNCE_MS
+            int "Debounce: a change must last this long (ms)"
+            range 10 200
+            default 40
+        config CHAT_NODE_TOUCH_BASELINE_TAU_S
+            int "Baseline upward tracking time constant (s)"
+            range 1 120
+            default 20
+        config CHAT_NODE_TOUCH_TAP_MAX_MS
+            int "Longest touch that counts as a tap (ms)"
+            range 100 1500
+            default 600
+        config CHAT_NODE_TOUCH_HOLD_MS
+            int "Hold for mic mute toggle (ms; toggles on release)"
             default 1500
-        config CHAT_NODE_DOUBLE_PRESS_MS
-            int "Double press window (ms)"
-            default 350
         config CHAT_NODE_RESET_WARNING_MS
             int "Hold time before the LED warns of a factory reset (ms)"
             default 5000
         config CHAT_NODE_FACTORY_RESET_MS
             int "Hold time for factory reset of stored credentials (ms)"
             default 10000
+        config CHAT_NODE_FACTORY_RESET_WINDOW_MS
+            int "Release within this long after the reset hold to confirm (ms)"
+            default 5000
+            help
+                The reset happens on release, not at 10 s: something resting
+                on the lid (never released) can't erase the device.
+        config CHAT_NODE_TOUCH_STUCK_MS
+            int "Touched longer than this = not a finger: re-baseline (ms)"
+            default 30000
     endmenu
 
-    config CHAT_NODE_LED_BRIGHTNESS
-        int "LED brightness (0-255)"
-        range 0 255
-        default 48
+    menu "LED ring"
+        config CHAT_NODE_LED_BRIGHTNESS
+            int "LED brightness (0-255)"
+            range 0 255
+            default 48
+            help
+                Scales every colour. The gateway can change it at runtime
+                (config led_brightness).
+        config CHAT_NODE_LED_IDLE_GLOW
+            bool "Faint green glow when idle (otherwise dark)"
+            default n
+        config CHAT_NODE_LED_VOLUME_SHOW_MS
+            int "Show the volume arc this long after the last volume touch (ms)"
+            default 1500
+        config CHAT_NODE_LED_MA_PER_CHANNEL
+            int "Current of one colour channel at full (mA)"
+            default 12
+            help
+                Used to estimate the ring's current: 12 LEDs x 3 channels x
+                12 mA = 432 mA at full white.
+        config CHAT_NODE_LED_MAX_MA
+            int "LED current cap (mA)"
+            range 10 450
+            default 120
+            help
+                Every frame is scaled down so its estimated current stays
+                under this.
+        config CHAT_NODE_LED_MAX_MA_PLAYING
+            int "LED current cap while the amplifier is on (mA)"
+            range 10 450
+            default 60
+            help
+                The amp, the radio and the LEDs share a 500 mA USB port; loud
+                low notes can pull a few hundred mA peak at 5 V.
+    endmenu
 
     menu "Network"
         config CHAT_NODE_BACKOFF_MIN_MS
