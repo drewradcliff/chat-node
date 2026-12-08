@@ -1,0 +1,18 @@
+{
+  "kind": "3dp",
+  "name": "LED ring",
+  "source": "ring.step",
+  "qty": 1,
+  "options": {
+    "process": "sla",
+    "material": "clear_resin",
+    "color": "translucent"
+  },
+  "features": {
+    "volume_cm3": 0.915,
+    "area_cm2": 18.17,
+    "size_x_mm": 59.2,
+    "size_y_mm": 59.2,
+    "size_z_mm": 2.95
+  }
+}

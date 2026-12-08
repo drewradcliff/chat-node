@@ -1,147 +1,121 @@
-board body in the device frame: X -20.00..28.00  Y -15.00..31.50  Z 25.29..26.80
-module shield can: X 10.20..26.00  Y -14.15..3.45  Z 22.11..24.41
+board body: X -32.00..32.00 Y -31.91..31.43 Z 25.29..26.80; module can Z 22.01..24.41; 8 LED bodies in their slots
 INTERFERENCE (every pair)
-  shell vs base                                                common volume 0.0000 mm3  ok
-  shell vs lens                                                common volume 0.0000 mm3  ok
-  shell vs board (STEP)                                        common volume 0.0000 mm3  ok
-  shell vs board stand-ins (USB, legs, JST plug, tacts)        common volume 0.0000 mm3  ok
-  shell vs speaker                                             common volume 0.0000 mm3  ok
-  shell vs speaker gasket                                      common volume 0.0000 mm3  ok
-  shell vs clamp washers                                       common volume 0.0000 mm3  ok
-  base vs lens                                                 common volume 0.0000 mm3  ok
-  base vs board (STEP)                                         common volume 0.0000 mm3  ok
-  base vs board stand-ins (USB, legs, JST plug, tacts)         common volume 0.0000 mm3  ok
-  base vs speaker                                              common volume 0.0000 mm3  ok
-  base vs speaker gasket                                       common volume 0.0000 mm3  ok
-  base vs clamp washers                                        common volume 0.0000 mm3  ok
-  base vs clamp screws                                         common volume 0.0000 mm3  ok
-  lens vs board (STEP)                                         common volume 0.0000 mm3  ok
-  lens vs board stand-ins (USB, legs, JST plug, tacts)         common volume 0.0000 mm3  ok
-  lens vs speaker                                              common volume 0.0000 mm3  ok
-  lens vs speaker gasket                                       common volume 0.0000 mm3  ok
-  lens vs clamp washers                                        common volume 0.0000 mm3  ok
-  lens vs clamp screws                                         common volume 0.0000 mm3  ok
-  board (STEP) vs speaker                                      common volume 0.0000 mm3  ok
-  board (STEP) vs speaker gasket                               common volume 0.0000 mm3  ok
-  board (STEP) vs clamp washers                                common volume 0.0000 mm3  ok
-  board (STEP) vs clamp screws                                 common volume 0.0000 mm3  ok
-  board stand-ins (USB, legs, JST plug, tacts) vs speaker      common volume 0.0000 mm3  ok
-  board stand-ins (USB, legs, JST plug, tacts) vs speaker gasket common volume 0.0000 mm3  ok
-  board stand-ins (USB, legs, JST plug, tacts) vs clamp washers common volume 0.0000 mm3  ok
-  board stand-ins (USB, legs, JST plug, tacts) vs clamp screws common volume 0.0000 mm3  ok
-  speaker vs speaker gasket                                    common volume 0.0000 mm3  ok
-  speaker vs clamp washers                                     common volume 0.0000 mm3  ok
-  speaker vs clamp screws                                      common volume 0.0000 mm3  ok
-  speaker gasket vs clamp washers                              common volume 0.0000 mm3  ok
-  speaker gasket vs clamp screws                               common volume 0.0000 mm3  ok
-  clamp screws vs shell, outside the thread they form          common volume 0.0000 mm3  ok
-BOARD CLAMPS (M2 x 4 thread-forming pan head + 6 x 0.5 washer, from below)
-  thread engagement in the boss (tip 28.70 - boss face 25.30)  3.40 mm (need 3.00)  ok
-  screw tip below the pilot bottom                             0.20 mm (need 0.10)  ok
-  pilot 1.7 mm, 3.60 deep; lid over the pilot 0.6 mm (not load-bearing: the thread is all below it)
-  clamp A: screw at device (-21.90, 11.00) = KiCad (151.90, 89.00); washer 6.0 lands on the component side 1.10 mm in from the edge through device (-20.00, 11.00) = KiCad (150.00, 89.00)
-  clamp A washer overlap on the board                          1.10 mm (need 1.00)  ok
-  clamp A washer + head to the board parts (STEP)              1.08 mm (need 0.50)  ok
-  clamp A washer + head to the stand-ins and unmodelled courtyards 4.32 mm (need 0.30)  ok
-  clamp A washer to the nearest component-side pad (U2)        1.33 mm (need 0.50)  ok
-  clamp A washer to the nearest mounting hole edge             5.50 mm  
-  clamp A washer to its boss face (it bears on the board)      0.10 mm (need 0.09)  ok
-  clamp A washer to the board                                  0.09 mm  (the STEP substrate is 1.51 thick; the real 1.6 board with copper and mask sits on the washer, clamped up against the land under the lid)
-  clamp A: washer and driver path straight up from below (vs shell) common volume 0.0000 mm3  ok
-  clamp B: screw at device (-10.00, -16.90) = KiCad (140.00, 116.90); washer 6.0 lands on the component side 1.10 mm in from the edge through device (-10.00, -15.00) = KiCad (140.00, 115.00)
-  clamp B washer overlap on the board                          1.10 mm (need 1.00)  ok
-  clamp B washer + head to the board parts (STEP)              2.87 mm (need 0.50)  ok
-  clamp B washer + head to the stand-ins and unmodelled courtyards 6.04 mm (need 0.30)  ok
-  clamp B washer to the nearest component-side pad (H3)        0.72 mm (need 0.50)  ok
-  clamp B washer to the nearest mounting hole edge             1.14 mm  
-  clamp B washer to its boss face (it bears on the board)      0.10 mm (need 0.09)  ok
-  clamp B washer to the board                                  0.09 mm  (the STEP substrate is 1.51 thick; the real 1.6 board with copper and mask sits on the washer, clamped up against the land under the lid)
-  clamp B: washer and driver path straight up from below (vs shell) common volume 0.0000 mm3  ok
-  clamp C: screw at device (21.50, 23.90) = KiCad (108.50, 76.10); washer 6.0 lands on the component side 1.10 mm in from the edge through device (21.50, 22.00) = KiCad (108.50, 78.00)
-  clamp C washer overlap on the board                          1.10 mm (need 1.00)  ok
-  clamp C washer + head to the board parts (STEP)              7.28 mm (need 0.50)  ok
-  clamp C washer + head to the stand-ins and unmodelled courtyards 4.40 mm (need 0.30)  ok
-  clamp C washer to the nearest component-side pad (H1)        1.39 mm (need 0.50)  ok
-  clamp C washer to the nearest mounting hole edge             1.81 mm  
-  clamp C washer to its boss face (it bears on the board)      0.10 mm (need 0.09)  ok
-  clamp C washer to the board                                  0.09 mm  (the STEP substrate is 1.51 thick; the real 1.6 board with copper and mask sits on the washer, clamped up against the land under the lid)
-  clamp C: washer and driver path straight up from below (vs shell) common volume 0.0000 mm3  ok
-  30 N anywhere on the lens: largest clamp load 29.0 N (pull on one screw); largest uplift 14.0 N, taken by the lid lands in compression
-  30 N press: worst screw pull vs ~200 N estimated pull-out (3.25 mm in PA12, factor 4) 115.95 mm (need 0.00..200.00)  ok
-  locating pins in H1/H3 (radial clearance)                    0.15 mm (need 0.10..0.20)  ok
-BOARD
-  PCB outline to the walls, ribs and clamp bosses (board drops in from below) 0.25 mm (need 0.20)  ok
-  board back to the lid underside (lands excluded)             0.29 mm (need 0.29..0.31)  ok
-  board back to the PCB lands                                  0.00 mm  (seated)
-  USB-C shield legs to their pockets in the lid                0.40 mm (need 0.20)  ok
-  lowest board part (JST plug) to the base                     10.21 mm (need 1.00)  ok
-  RESET/BOOT straight below, base off (vs shell)               common volume 0.0000 mm3  ok
-LENS
-  lens bottom over the 11 mm touch pad, coverage within 0.15 (percent) 100.00 mm (need 99.99)  ok
-  lens bottom to the board back                                0.00 mm  (resting on the board: gravity and the finger push it down)
-  lens thickness over the touch pad (max)                      2.70 mm (need 0.00..2.70)  ok
-  lens thickness over the touch pad (min, in the finger dish)  2.35 mm  
-  LED slot under the lens (percent covered)                    100.00 mm (need 99.99)  ok
-  LED slot farthest corner from the axis                       8.20 mm  (lens radius 11.8)
-  touch pad farthest point from the axis                       10.98 mm  (lens radius 11.8)
-  LED dimple edge to the touch pad edge (not over the pad)     0.40 mm (need 0.00)  ok
-  lens to shell (radial fit and flange play)                   0.20 mm (need 0.20)  ok
-  shell over the lens flange                                   1.10 mm (need 1.00)  ok
-  shell between the lens counterbore and the mic foam recess   1.01 mm (need 1.00)  ok
-  shell between the lens hole and the mic countersink          2.06 mm (need 1.00)  ok
-  lens flange to the nearest land                              5.62 mm (need 1.00)  ok
-  lens retention: flange 1.40 thick, counterbore 1.30 deep, flange overlap under the lid 1.70 radial; D-flat at 12.5 towards the mic keys its rotation
-MICROPHONE
-  mic port outside the lens hole (centre distance minus radii) 3.16 mm (need 1.00)  ok
-  port 1.5 mm, tube 1.20 mm + 0.8 countersink; foam ring 2.0/4.0 x 1.0 compressed to 0.70
-SPEAKER
-  JST plug to the speaker                                      1.10 mm (need 1.00)  ok
-  module shield can to the speaker magnet                      1.84 mm (need 1.00)  ok
-  all board parts (STEP) to the speaker                        1.84 mm (need 1.00)  ok
-  board stand-ins to the speaker                               1.10 mm (need 1.00)  ok
-  speaker rim to the locating ring (radial, nominal)           0.30 mm (need 0.15)  ok
-  speaker to shell (anywhere)                                  2.50 mm (need 1.00)  ok
-  speaker to the clamp screws and washers                      9.42 mm (need 1.00)  ok
-  base ring and snap arms to the shell (arms flex out 0.65)    0.90 mm (need 0.85)  ok
-  snap-arm lips to the flange top                              0.00 mm  (lips hold the flange; gasket 1.0 -> 0.8)
-  free air in front of the cone: 1.40 mm (gasket 0.8 + base recess 0.6)
-  grille open area, mm2 (old lid grille 381.8)                 381.77 mm (need 381.77)  ok
-  speaker tabs to the JST header: about 14 mm direct; an 80 mm lead leaves about 66 mm for laying the base beside the upturned shell
-USB-C
-  receptacle mouth to the inner wall flat                      0.20 mm (need 0.00..0.30)  ok
-  receptacle to shell                                          1.78 mm (need 0.20)  ok
-  plug overmould (12.35 x 6.5, r 1.5) to the opening           0.22 mm (need 0.20)  ok
-  front stop rib to the board front edge                       0.25 mm (need 0.20..0.30)  ok
-  opening 13.1 x 7.0 r 2.0 centred X 3.50 Z 23.62; flat at Y 32.7, outer wall at Y 35.89 on the opening axis
-ANTENNA KEEP-OUT
-  antenna to shell (plastic)                                   1.60 mm (need 1.50)  ok
-  antenna to base (plastic)                                    16.60 mm (need 1.50)  ok
-  antenna to lens (plastic)                                    3.13 mm (need 1.50)  ok
-  antenna to base screw 1 at (34.2, 3.3) (metal)               22.16 mm (need 15.00)  ok
-  antenna to base screw 2 at (-25.6, -1.9) (metal)             37.21 mm (need 15.00)  ok
-  antenna to base screw 3 at (-10.7, -25.3) (metal)            22.54 mm (need 15.00)  ok
-  antenna to clamp screw + washer A (metal)                    37.38 mm (need 15.00)  ok
-  antenna to clamp screw + washer B (metal)                    16.00 mm (need 15.00)  ok
-  antenna to clamp screw + washer C (metal)                    35.90 mm (need 15.00)  ok
-  antenna to the speaker magnet (metal, goal 12)               15.48 mm (need 12.00)  ok
-  antenna to the speaker basket                                11.52 mm (stand-in envelope: a solid 37 mm cylinder up to the shoulder)
-  antenna to the speaker flange                                18.81 mm
-  speaker centre device (1.29, 10.76), shifted 10.5 mm along (-0.287, 0.958) from the axis; its locating ring ends 0.90 mm from the wall
+  shell vs base                                                        common volume 0.0000 mm3  ok
+  shell vs LED ring                                                    common volume 0.0000 mm3  ok
+  shell vs board (STEP)                                                common volume 0.0000 mm3  ok
+  shell vs stand-ins (JST plug, U.FL plug, USB legs)                   common volume 0.0000 mm3  ok
+  shell vs speaker                                                     common volume 0.0000 mm3  ok
+  shell vs speaker gasket                                              common volume 0.0000 mm3  ok
+  shell vs clamp washers                                               common volume 0.0000 mm3  ok
+  shell vs antenna FPC                                                 common volume 0.0000 mm3  ok
+  base vs LED ring                                                     common volume 0.0000 mm3  ok
+  base vs board (STEP)                                                 common volume 0.0000 mm3  ok
+  base vs stand-ins (JST plug, U.FL plug, USB legs)                    common volume 0.0000 mm3  ok
+  base vs speaker                                                      common volume 0.0000 mm3  ok
+  base vs speaker gasket                                               common volume 0.0000 mm3  ok
+  base vs clamp washers                                                common volume 0.0000 mm3  ok
+  base vs clamp screws                                                 common volume 0.0000 mm3  ok
+  base vs antenna FPC                                                  common volume 0.0000 mm3  ok
+  LED ring vs board (STEP)                                             common volume 0.0000 mm3  ok
+  LED ring vs stand-ins (JST plug, U.FL plug, USB legs)                common volume 0.0000 mm3  ok
+  LED ring vs speaker                                                  common volume 0.0000 mm3  ok
+  LED ring vs speaker gasket                                           common volume 0.0000 mm3  ok
+  LED ring vs clamp washers                                            common volume 0.0000 mm3  ok
+  LED ring vs clamp screws                                             common volume 0.0000 mm3  ok
+  LED ring vs antenna FPC                                              common volume 0.0000 mm3  ok
+  board (STEP) vs speaker                                              common volume 0.0000 mm3  ok
+  board (STEP) vs speaker gasket                                       common volume 0.0000 mm3  ok
+  board (STEP) vs clamp washers                                        common volume 0.0000 mm3  ok
+  board (STEP) vs clamp screws                                         common volume 0.0000 mm3  ok
+  board (STEP) vs antenna FPC                                          common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs speaker                 common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs speaker gasket          common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs clamp washers           common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs clamp screws            common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs antenna FPC             common volume 0.0000 mm3  ok
+  speaker vs speaker gasket                                            common volume 0.0000 mm3  ok
+  speaker vs clamp washers                                             common volume 0.0000 mm3  ok
+  speaker vs clamp screws                                              common volume 0.0000 mm3  ok
+  speaker vs antenna FPC                                               common volume 0.0000 mm3  ok
+  speaker gasket vs clamp washers                                      common volume 0.0000 mm3  ok
+  speaker gasket vs clamp screws                                       common volume 0.0000 mm3  ok
+  speaker gasket vs antenna FPC                                        common volume 0.0000 mm3  ok
+  clamp washers vs antenna FPC                                         common volume 0.0000 mm3  ok
+  clamp screws vs antenna FPC                                          common volume 0.0000 mm3  ok
+  clamp screws vs shell, outside the thread they form                  common volume 0.0000 mm3  ok
+  LED ring at its drop-in angle vs shell (before the twist)            common volume 0.0000 mm3  ok
+BOARD AND LID
+  board edge to the shell below the lid (the board drops in from below) 0.66 mm (need 0.20)  ok
+  board back to the lid underside                                      0.00 mm  (touching: the whole lid is the board's land)
+  lid within 0.15 of the board over all three touch pads               100.00 % (need 99.90)  ok
+  lid thickness over the touch pads (max)                              2.50 mm (need 0.00..2.70)  ok
+  lid thickness under the centre dish and the - / + marks              2.10 mm  
+  USB-C shield legs to their pockets                                   0.40 mm (need 0.20)  ok
+  lowest board part (JST plug) to the base                             11.21 mm (need 1.00)  ok
+  RESET (SW2) and BOOT (SW3) straight below, base off (vs shell)       common volume 0.0000 mm3  ok
+  BOOT (SW3) at device (16.00, 0.00) = KiCad (110.00, 100.00), 16.0 mm from the axis
+  RESET (SW2) at device (-13.65, -23.64) = KiCad (139.65, 123.64), 27.3 mm from the axis
+BOARD CLAMPS (M2 x 4 thread-forming pan head + 6 x 0.5 washer, from below, at the notches)
+  thread engagement in the boss and lid (tip 28.70 - boss face 25.30)  3.40 mm (need 3.00)  ok
+  screw tip below the pilot bottom                                     0.10 mm (need 0.10)  ok
+  wall left behind the washer grooves                                  1.00 mm (need 1.00)  ok
+  pilot hole to the LED ring groove (radial wall)                      0.85 mm (need 0.80)  ok
+  clamp at  30 deg: screw at device (27.28, 15.75) = KiCad (98.72, 84.25); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+      washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
+      washer to the nearest component-side pad (C17)                   3.65 mm (need 0.50)  ok
+      washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok
+      washer and driver path straight up from below (vs shell)         common volume 0.0000 mm3  ok
+  clamp at 150 deg: screw at device (-27.28, 15.75) = KiCad (153.28, 84.25); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+      washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
+      washer to the nearest component-side pad (C25)                   3.65 mm (need 0.50)  ok
+      washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok
+      washer and driver path straight up from below (vs shell)         common volume 0.0000 mm3  ok
+  clamp at 270 deg: screw at device (-0.00, -31.50) = KiCad (126.00, 131.50); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+      washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
+      washer to the nearest component-side pad (C21)                   3.65 mm (need 0.50)  ok
+      washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok
+      washer and driver path straight up from below (vs shell)         common volume 0.0000 mm3  ok
+  the notch bosses also locate the board in rotation and take the USB-C plug force
+LED RING
+  ring top flush with the lid top                                      0.00 mm (need 0.00..0.01)  ok
+  ring radial clearance in its groove (each side)                      0.20 mm (need 0.20)  ok
+  ring to shell                                                        0.00 mm  (the ring rests on the groove floor)
+  ring pegs to the board (inside its LED slots)                        0.30 mm (need 0.20)  ok
+  ring pegs to the LED bodies below them                               0.30 mm (need 0.20)  ok
+  ring 3.2 wide (r 26.4..29.6) over slots r 26.26..29.74; a 2.6 x 1.6 light peg ends 0.30 above each LED
+  held: each bayonet foot laps 0.65 mm under the floor after a 2.05 deg twist; the pegs in the board slots (0.34 mm play each way) stop it turning back; keyed by the irregular LED spacing
+MICROPHONES
+  mic port (24.5, 0.0): lid wall between port and ring groove          0.90 mm (need 0.50)  ok
+    port edge to the ring's inner edge                                 1.30 mm  
+    port to the nearest LED                                            7.68 mm  
+  mic port (-24.5, 0.0): lid wall between port and ring groove         0.90 mm (need 0.50)  ok
+    port edge to the ring's inner edge                                 1.30 mm  
+    port to the nearest LED                                            7.68 mm  
+  port 1.2 with a 0.2 top chamfer; foam ring 1.6/3.6 x 0.5 in a 3.8 x 0.4 recess (squeezed to 0.4): seals the port path from the speaker's back volume and from stray LED light
+SPEAKER (centre at device (-0.78, -0.62): 1.0 mm off the axis, away from the JST plug)
+  JST plug to the speaker                                              1.10 mm (need 1.00)  ok
+  module shield can to the speaker                                     1.71 mm (need 1.00)  ok
+  U.FL plug to the speaker                                             4.27 mm (need 1.00)  ok
+  all board parts (STEP) to the speaker                                1.66 mm (need 1.00)  ok
+  speaker to shell                                                     6.50 mm (need 1.00)  ok
+  speaker rim to the locating ring (radial, nominal)                   0.30 mm (need 0.15)  ok
+  snap-arm lips to the flange top                                      0.00 mm  (gasket 1.0 -> 0.8)
+  grille open area (old lid grille 381.8)                              381.77 mm2 (need 381.70)  ok
+ANTENNA (MyAntenna AIWF022: 40 x 8 x 0.2 FPC, IPEX 1, 110 mm cable)
+  on the wall from 295.4 to 364.6 deg, Z 10.0..18.0, in a 0.3 deep seat (follows the wall, r 33.3)
+  antenna to the speaker metal                                         14.01 mm (need 10.00)  ok
+  antenna to the clamp screws and washers                              13.12 mm (need 5.00)  ok
+  antenna to the USB-C receptacle                                      36.52 mm (need 15.00)  ok
+  antenna to the board                                                 7.37 mm  
+  cable: U.FL at (6.0, -16.6) out to the wall at 295 deg and down to the feed: about 25 of its 110 mm
 BASE / SHELL
-  base to shell                                                0.00 mm  (seated on the rim step and the three bosses)
-  base screw 1 to the board                                    17.98 mm (need 1.00)  ok
-  base screw 1 to the speaker                                  12.48 mm (need 1.00)  ok
-  base screw 2 to the board                                    17.83 mm (need 1.00)  ok
-  base screw 2 to the speaker                                  8.46 mm (need 1.00)  ok
-  base screw 3 to the board                                    19.51 mm (need 1.00)  ok
-  base screw 3 to the speaker                                  16.73 mm (need 1.00)  ok
-  base screw tip below the pilot bottom                        1.00 mm (need 0.50)  ok
-  gap under the base (printed feet, no pads)                   4.50 mm (need 4.00)  ok
-  gap under the base with 2.2 mm bumpers: 6.2 mm; feet on radius 28.5 (support triangle reaches 14.3 from the axis, lens radius 11.8)
-ENVELOPE: diameter 70.4, body height 29.5, standing height 34.0 (with bumpers 35.7); axis device (4.3, 0.7) = KiCad (125.7, 99.3)
+  base to shell                                                        0.00 mm  (seated on the wall's bottom face; detent lips rest on the beads)
+  detent arm bending strain when clicking in                           1.30 % (need 0.00..3.00)  ok
+  gap under the base (printed feet, no pads)                           4.50 mm (need 4.00)  ok
+ENVELOPE: diameter 71.6, body height 29.3, standing 33.8 (with bumpers 35.5); axis = board centre = KiCad (126, 100)
 RESULT: all checks pass
 exported /Users/drewradcliff/repos/chat-node/mech/build/assembly_section.step (coloured, GUI)
-exported /Users/drewradcliff/repos/chat-node/mech/build/assembly_clamp_section.step (coloured, GUI)
-board imported: 403 objects, 1 root(s)
+exported /Users/drewradcliff/repos/chat-node/mech/build/assembly_detail.step (coloured, GUI)
+board imported: 919 objects, 1 root(s)
 exported /Users/drewradcliff/repos/chat-node/mech/assembly.step (coloured, GUI)
 OK

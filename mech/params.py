@@ -1,12 +1,12 @@
 # chat-node enclosure: shared parameters and helpers for every part script.
 #
-# Round "puck": a one-piece shell (round wall + flat lid), a base plate that carries the
-# speaker firing DOWN through a grille, and a fixed translucent lens in the centre of the lid
-# (status LED shines through it, capacitive touch pad senses through it).
+# Round puck for the round board (r 32): a one-piece shell (round wall + flat lid), a base plate that
+# carries the speaker firing DOWN through a grille and snaps into the shell, and a translucent LED ring
+# flush in the lid over the 12 LEDs. The three touch pads sense through the black lid itself.
 #
 # Device frame (all parts): millimetres, X right, Y back (USB side), front faces -Y, Z up.
-# XY origin at KiCad point (130, 100) on the board: X = 130 - x_kicad, Y = 100 - y_kicad.
-# Z = 0 at the underside of the base plate (the printed feet go below that).
+# XY origin at the board centre = KiCad (126, 100): X = 126 - x_kicad, Y = 100 - y_kicad. The puck axis
+# is the board centre. Z = 0 at the underside of the base plate (the printed feet go below that).
 import os, sys, json, math, traceback
 
 sys.dont_write_bytecode = True
@@ -18,200 +18,152 @@ MECH = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(MECH, "build")
 
 # ───────────────────────── puck envelope ─────────────────────────
-AXIS = (4.3, 0.7)                   # puck axis in the device frame = KiCad (125.7, 99.3); minimises the radius
-                                    # needed by the board outline (+1.0) and the antenna keep-out (+1.5)
-R_OUT = 35.2                        # outer radius: diameter 70.4
-WALL = 2.2                          # side wall
-R_IN = R_OUT - WALL                 # 33.0
-LID_T = 2.4                         # lid; lens thickness = LID_T + LID_GAP = 2.7
-LID_GAP = 0.3                       # board back below the lid underside (the PCB lands are this tall)
+AXIS = (0.0, 0.0)
+R_OUT = 35.8                        # outer radius, diameter 71.6: the clamp washer grooves leave 1.0 of wall
+R_IN = 33.0                         # inner radius of the wall (board r 32: 1.0 all round)
 TOP_FILLET = 2.0                    # soft fillet on the top outer edge
-BOTTOM_CHAMFER = 0.3                # light chamfer on the outer bottom edges
+BOTTOM_CHAMFER = 0.3
+PASSAGE = 32.25                     # the board drops in from below: below board level nothing of the shell may
+                                    # come inside this radius except through the notch passages
 
 # ───────────────────────── vertical stack ─────────────────────────
-BASE_T = 2.0                        # base plate
-SPK_GASKET_T = 1.0                  # foam ring under the speaker flange, free thickness
-SPK_GASKET_C = 0.8                  # its designed (compressed) thickness
-SPK_FRONT_Z = BASE_T + SPK_GASKET_C # 2.8: speaker front face (flange underside), cone faces down
-SPK_DEPTH = 17.5
-SPK_SHOULDER = 11.3                 # basket envelope height above the front face
+BASE_T = 2.0
+SPK_GASKET_T, SPK_GASKET_C = 1.0, 0.8   # speaker flange gasket, free and compressed
+SPK_FRONT_Z = BASE_T + SPK_GASKET_C # 2.8 speaker front face (cone down)
+SPK_DEPTH, SPK_SHOULDER = 17.5, 11.3
 JST_PLUG_H = 10.0                   # JST PH plug + wire bend below the component side
-STACK_CLEAR = 1.1                   # JST plug bottom above the speaker basket top (need 1.0)
+STACK_CLEAR = 1.1                   # JST plug above the speaker basket
 PCB_T = 1.6
 BOARD_BACK_Z = SPK_FRONT_Z + SPK_SHOULDER + STACK_CLEAR + JST_PLUG_H + PCB_T   # 26.8
 BOARD_COMP_Z = BOARD_BACK_Z - PCB_T                                             # 25.2
-CEIL_Z = BOARD_BACK_Z + LID_GAP     # 27.1 lid underside
-LID_TOP_Z = CEIL_Z + LID_T          # 29.5 outer top
+CEIL_Z = BOARD_BACK_Z               # the lid underside touches the board back (touch pads)
+LID_T = 2.5                         # lid; under the markings 2.1
+LID_TOP_Z = CEIL_Z + LID_T          # 29.3
 
-# ───────────────────────── board (given) ─────────────────────────
-BOARD_STEP = os.path.join(MECH, "board.step")   # kicad-cli --user-origin 130x100mm: back face at Z = 0, parts at +Z
-BOARD_X0, BOARD_X1 = -20.0, 28.0
-BOARD_Y0, BOARD_Y1 = -15.0, 22.0
-BOARD_R = 1.0
-TAB_X0, TAB_X1, TAB_Y1 = -2.5, 9.5, 31.5        # USB-C tab at the back
-PCB_HOLES = [(24.8, 19.0), (-16.6, 19.0), (-13.0, -12.6)]   # H1, H2, H3
-PCB_LAND_D = 5.0                    # lands under the lid at the holes, LID_GAP tall
-PIN_HOLES = (0, 2)                  # printed locating pins in H1 and H3; H2 only gets a land
-PIN_D = 1.9                         # in the 2.2 mm holes: 0.15 radial
-PIN_LEN = 1.2                       # below the board back (board 1.6)
-PIN_TIP_CHAMFER = 0.3
+# ───────────────────────── board (given, verified against chat-node.kicad_pcb) ─────────────────────────
+BOARD_STEP = os.path.join(MECH, "board.step")   # kicad-cli --user-origin 126x100mm: back face Z = 0, parts at +Z
+BOARD_R = 32.0
+BOARD_FLAT_Y, BOARD_FLAT_X = 31.433, 6.0        # flat at the back for J1
+NOTCH_R, NOTCH_RAD = 31.5, 2.5                  # three rim notches
+NOTCH_ANGLES = (30.0, 150.0, 270.0)
+LED_R = 28.0
+LED_ANGLES = (15.0, 45.0, 72.0, 108.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0)
+LED_SLOT_RAD, LED_SLOT_TAN = 3.48, 3.09         # slot through the board over each reverse-mount LED
+LED_TOP_BELOW_BACK = 0.75                       # LED body top, below the board back, inside the slot
+TOUCH_PADS = [((0.0, 0.0), 11.0, "wake / stop"), ((-16.0, 0.0), 10.0, "volume down"), ((16.0, 0.0), 10.0, "volume up")]
+MIC_XY = [(24.5, 0.0), (-24.5, 0.0)]            # port holes through the board (0.5)
+USB_LEGS = [(-4.32, 25.65), (-4.32, 29.83), (4.32, 25.65), (4.32, 29.83)]
+USB_LEG_PROUD = 1.01
+JST_PLUG_BOX = (9.75, 14.25, 6.5, 12.5)         # PHR-2 plug (4.5 x 6.0) on J2's contacts at (12.0, 9.5),
+                                                # with its wires: JST_PLUG_H below the component side
+UFL_XY = (6.0, -16.64)                          # module's U.FL receptacle (STEP)
+UFL_PLUG_H = 2.5                                # mated U.FL plug above the module PCB
+MODULE_PCB_BELOW = 0.79                         # module PCB underside below the component side
+TACT = {"BOOT (SW3)": (16.0, 0.0), "RESET (SW2)": (-13.65, -23.64)}
 
-# board clamps: thread-forming screws from below into stub bosses hanging from the lid just outside the
-# board outline; a large washer under the pan head overlaps the board's component side and clamps it up
-# against a land under the lid
-CLAMP_OFF = 1.9                     # screw axis outside the board edge (0.25 gap + 0.85 pilot + 0.8 wall)
-CLAMPS = [(BOARD_X0 - CLAMP_OFF, 11.0, (-1, 0)),          # A: left edge, back part (J2 blocks the middle)
-          (-10.0, BOARD_Y0 - CLAMP_OFF, (0, -1)),         # B: front edge, as far right as the antenna allows
-          (21.5, BOARD_Y1 + CLAMP_OFF, (0, 1))]           # C: back edge, right of the USB tab
-                                    # (x, y, outward normal of the board edge); the right edge is blocked by
-                                    # the module (X <= 27), RESET/BOOT (X <= 27.75) and the wall
-CLAMP_WASHER_D, CLAMP_WASHER_T = 6.0, 0.5       # DIN 9021 M2 (2.2 x 6 x 0.5)
+# ───────────────────────── lid top: markings over the touch pads ─────────────────────────
+DISH_D, DISH = 12.0, 0.4            # spherical dish over the centre pad
+MARK_L, MARK_W, MARK_D = 5.0, 1.0, 0.4   # recessed "-" and "+" over the volume pads
+
+# ───────────────────────── LED ring (SLA clear resin, translucent) ─────────────────────────
+RING_R0, RING_R1 = 26.4, 29.6       # ring 3.2 wide, centred on the LED radius
+RING_T = 1.5                        # flush with the lid top
+RING_CLEAR = 0.2                    # radial gap ring to groove (each side)
+FLOOR_TOP_Z = LID_TOP_Z - RING_T    # 27.8: lid floor 1.0 under the ring
+PEG_RAD, PEG_TAN = 2.6, 1.6         # light peg under the ring over each LED, down into the board slot
+PEG_BOTTOM_Z = BOARD_BACK_Z - 0.45  # 26.35: 0.3 above the LED top
+FOOT_TAN, FOOT_Z0 = 0.8, PEG_BOTTOM_Z   # bayonet foot beside each peg, under the floor (in the board slot)
+FOOT_PLAY = 0.1                     # axial play of the feet under the floor
+TWIST = 1.0                         # the ring goes in 1.0 mm (at r 28) clockwise of its place, then turns
+KEY_CLEAR = 0.15                    # floor hole round peg + foot
+
+# ───────────────────────── microphone ports ─────────────────────────
+MIC_HOLE_D = 1.2
+MIC_CHAMFER = 0.2
+MIC_RECESS_D, MIC_RECESS = 3.8, 0.4     # under the lid, for the foam ring
+MIC_FOAM = (1.6, 3.6, 0.5)              # foam ring ID, OD, thickness -> 0.4
+
+# ───────────────────────── USB-C ─────────────────────────
+USB_X = 0.0
+USB_Z = BOARD_COMP_Z - 1.63         # receptacle centre (model 0..3.26 below the component side)
+USB_MOUTH_Y = 32.43
+USB_SHELL_W, USB_SHELL_H, USB_SHELL_L = 8.94, 3.26, 7.30
+USB_FLAT_Y, USB_FLAT_Z0 = 32.63, 18.5   # local flat on the inside of the wall, 0.2 from the mouth
+USB_OPEN_W, USB_OPEN_H, USB_OPEN_R = 13.1, 7.0, 2.0
+USB_OPEN_CHAMFER = 0.4
+USB_PLUG_W, USB_PLUG_H, USB_PLUG_R = 12.35, 6.5, 1.5
+
+# ───────────────────────── board clamps at the notches ─────────────────────────
+CLAMP_BOSS_D = 3.6                  # boss through each notch (fits a notch of r 2.0 too)
+CLAMP_PILOT_D = 1.7                 # M2 thread-forming
+CLAMP_FACE_GAP = 0.1                # boss face above the component side: the washer bears on the board
+CLAMP_SKIN = 0.5                    # lid over the pilot
+CLAMP_WASHER_D, CLAMP_WASHER_T = 6.0, 0.5   # DIN 9021 M2
 CLAMP_SCREW_L = 4.0                 # M2 x 4 pan head thread-forming
 CLAMP_HEAD_D, CLAMP_HEAD_H = 3.8, 1.6
-CLAMP_PILOT_D = 1.7
-CLAMP_BOSS_D = 5.4                  # stub boss round the screw
-CLAMP_FACE_GAP = 0.1                # boss face above the board's component side: the washer bears on the board
-CLAMP_LAND_D = 6.0                  # land under the lid over the clamp, LID_GAP tall
-CLAMP_SKIN = 0.6                    # lid left over the pilot hole
+CLAMP_GROOVE_CLEAR = 0.3            # groove in the wall for the washer to pass from below
 
-TOUCH_XY, TOUCH_D = (0.0, -2.7), 11.0           # copper pad on the board back (TS1)
-LED_XY = (0.0, 4.7)                             # reverse-mount LED D1, shines up through a slot
-LED_SLOT_X, LED_SLOT_Y = 3.48, 3.08             # slot in the board (Edge.Cuts of D1)
-USB_LEGS = [(-0.82, 25.72), (-0.82, 29.90), (7.82, 25.72), (7.82, 29.90)]
-USB_LEG_PROUD = 1.0                 # shield legs + solder above the board back
-USB_LEG_POCKET_W = 2.4              # slot around each pair of legs, in the lid underside
-USB_LEG_POCKET_Y0, USB_LEG_POCKET_Y1 = 24.2, 31.4
-USB_LEG_POCKET_TOP = BOARD_BACK_Z + 1.4         # 0.4 over the legs; leaves 1.3 of lid
+# ───────────────────────── antenna: MyAntenna AIWF022 (40 x 8 x 0.2 FPC, 110 mm cable, IPEX 1) ─────────────────────────
+ANT_L, ANT_W, ANT_T = 40.0, 8.0, 0.2
+ANT_CENTRE_ANGLE = 330.0            # on the wall between the clamps at 270 and 30, near the module's U.FL
+ANT_Z0 = 10.0                       # lower edge
+ANT_POCKET = 0.3                    # shallow seat in the wall: the FPC lies flush and the board passes it
+ANT_MARGIN = 0.5
+ANT_SPK_MIN = 10.0
 
-# ───────────────────────── lens (SLA clear resin, translucent) ─────────────────────────
-LENS_HOLE_D = 24.0                  # hole in the lid
-LENS_CLEAR = 0.2                    # radial, lens to hole and flange to counterbore
-LENS_D = LENS_HOLE_D - 2 * LENS_CLEAR           # 23.6
-LENS_FLANGE_D = 27.4
-LENS_CB_D = LENS_FLANGE_D + 2 * LENS_CLEAR      # 27.8 counterbore under the lid
-LENS_CB_TOP_Z = LID_TOP_Z - 1.1     # 28.4: 1.1 of lid left over the flange
-LENS_FLANGE_TOP_Z = LENS_CB_TOP_Z - 0.2         # 0.2 axial play: the lens rests on the board
-LENS_FLAT = 12.5                    # D-flat of the flange towards the mic (clears the mic gasket, keys rotation)
-LENS_CB_FLAT = LENS_FLAT + LENS_CLEAR
-LENS_DISH_D, LENS_DISH = 20.0, 0.35 # shallow spherical finger dish
-LENS_TOP_CHAMFER = 0.2
-LID_HOLE_TOP_CHAMFER = 0.3
-LED_DIMPLE_D, LED_DIMPLE = 3.0, 0.8 # light-spreading dimple in the lens underside, over the LED slot
-
-# ───────────────────────── microphone port ─────────────────────────
-MIC_XY = (17.0, 10.29)
-MIC_HOLE_D = 1.5
-MIC_CSK = 0.8                       # 45 degree countersink from the lid top
-MIC_RECESS_D = 4.4                  # recess in the lid underside for the foam ring
-MIC_RECESS = 0.4                    # recess depth: foam ring 1.0 -> 0.7 (LID_GAP + MIC_RECESS)
-MIC_FOAM = (2.0, 4.0, 1.0)          # foam ring ID, OD, thickness
-
-# ───────────────────────── USB-C opening ─────────────────────────
-USB_X = 3.5
-USB_Z = BOARD_COMP_Z - 1.58         # 23.62: receptacle centre
-USB_MOUTH_Y = 32.5
-USB_SHELL_W, USB_SHELL_H, USB_SHELL_L = 8.94, 3.16, 7.30
-USB_FLAT_Y = 32.7                   # local flat on the inside of the round wall, 0.2 from the mouth
-USB_FLAT_Z0 = 18.5                  # the flat starts here (leaves the bottom of the back free for the speaker)
-USB_OPEN_W, USB_OPEN_H = 13.1, 7.0  # rounded-rectangle opening through the wall
-USB_OPEN_R = 2.0
-USB_OPEN_CHAMFER = 0.4
-USB_PLUG_W, USB_PLUG_H = 12.35, 6.5 # largest overmould the USB-C spec allows
-USB_PLUG_R = 1.5                    # assumed corner radius of that overmould
-
-# ───────────────────────── board locating / support ribs (hang from the lid) ─────────────────────────
-RIB_CLEAR = 0.25                    # rib to board edge
-RIB_T = 2.0
-RIB_BOTTOM_Z = BOARD_COMP_Z - 0.6   # 24.6
-FRONT_RIB_X = (-6.0, 6.0)           # stop at the board's front edge (with clamp boss B): takes the plug force
-TAB_RIB_Y0 = 23.3                   # ribs either side of the USB tab, from here to the wall
-
-# ───────────────────────── ESP32 module / antenna keep-out ─────────────────────────
-ANT_X0, ANT_X1 = 9.0, 27.0
-ANT_Y0, ANT_Y1 = -21.0, -15.0
-MODULE_H = 3.2
-ANT_PLASTIC_MIN = 1.5
-ANT_METAL_MIN = 15.0
-
-# ───────────────────────── speaker connector (JST PH, vertical) ─────────────────────────
-JST_XY = (-15.0, -0.7)
-JST_X, JST_Y, JST_H = 5.0, 8.0, 6.6
-
-# ───────────────────────── RESET / BOOT tact switches (component side) ─────────────────────────
-TACT_XY = [(24.0, 13.7), (24.0, 8.0)]
-
-# ───────────────────────── speaker: Same Sky CMS-4017-34SP (bought), on the base, firing down ─────────────────────────
-SPK_SHIFT = 10.5                    # speaker moved away from the antenna, along the line from the antenna's
-SPK_SHIFT_DIR = (-4.7 / 16.39, 15.7 / 16.39)    # nearest corner (9, -15) through the axis; limit: the locating
-SPK_XY = (AXIS[0] + SPK_SHIFT * SPK_SHIFT_DIR[0], AXIS[1] + SPK_SHIFT * SPK_SHIFT_DIR[1])   # ring 0.9 from the wall
-SPK_D = 40.0
-SPK_D_TOL = 0.3
-SPK_FLANGE_T = 1.7
-SPK_BASKET_D = 37.0                 # stand-in envelope between flange and shoulder
-SPK_MAGNET_D = 23.0
+# ───────────────────────── speaker: Same Sky CMS-4017-34SP, centred, firing down ─────────────────────────
+SPK_SHIFT = 1.0                     # speaker moved 1 mm away from the JST plug, which reaches r 11.7: the
+SPK_SHIFT_DIR = (-12.0 / 15.3, -9.5 / 15.3)     # magnet (r 11.5) needs 1 mm (centred if J2 moves 1 mm out)
+SPK_XY = (SPK_SHIFT * SPK_SHIFT_DIR[0], SPK_SHIFT * SPK_SHIFT_DIR[1])
+SPK_D, SPK_D_TOL, SPK_FLANGE_T = 40.0, 0.3, 1.7
+SPK_BASKET_D, SPK_MAGNET_D = 37.0, 23.0
 SPK_GASKET_ID, SPK_GASKET_OD = 36.0, 38.8
-SPK_OPEN_D = 35.6                   # free area in front of the cone
-SPK_TAB_ANGLE = 215.0               # solder tabs point at the JST connector
+SPK_OPEN_D = 35.6
+SPK_TAB_ANGLE = 37.0                # solder tabs point at the JST connector
 SPK_FLANGE_TOP_Z = SPK_FRONT_Z + SPK_FLANGE_T   # 4.5
 SPK_BASKET_TOP_Z = SPK_FRONT_Z + SPK_SHOULDER   # 14.1
 SPK_BACK_Z = SPK_FRONT_Z + SPK_DEPTH            # 20.3
-
-SPK_RING_ID = SPK_D + SPK_D_TOL + 0.3           # 40.6 locating ring on the base
+SPK_RING_ID = SPK_D + SPK_D_TOL + 0.3           # 40.6
 SPK_RING_WALL = 1.3
-SPK_RING_TOP_Z = BASE_T + 2.0       # 4.0
-SPK_RECESS = 0.6                    # base thinned under the cone: free air = gasket + recess
-GRILLE_HOLE_D = 2.8
-GRILLE_PITCH = 4.0                  # ring and hole spacing: web 1.2
-GRILLE_RINGS = 4
+SPK_RING_TOP_Z = BASE_T + 2.0
+SPK_RECESS = 0.6
+GRILLE_HOLE_D, GRILLE_PITCH, GRILLE_RINGS = 2.8, 4.0, 4
+SNAP_ANGLES = (90.0, 210.0, 330.0)  # speaker snap arms (post angle, arm counter-clockwise), clear of the tabs
+SNAP_POST_A, SNAP_ARM_A, SNAP_LIP_A = 6.0, 28.0, 5.0
+SNAP_ARM_T = 1.2
+SNAP_TOP_Z = SPK_FLANGE_TOP_Z + 1.7
+SNAP_LIP_IN, SNAP_LIP_LAND = 0.5, 0.4
 
-# snap arms: tangential cantilevers on the base, the lip at the free end hooks over the flange
-SNAP_ANGLES = (40.0, 160.0, 280.0)  # post angle; the arm runs counter-clockwise from it (clear of the
-                                    # wall towards the shift and of the solder tabs)
-SNAP_POST_A = 6.0                   # post width, degrees
-SNAP_ARM_A = 28.0                   # arm length, degrees (about 10 mm)
-SNAP_LIP_A = 5.0
-SNAP_ARM_T = 1.2                    # radial thickness
-SNAP_TOP_Z = SPK_FLANGE_TOP_Z + 1.7 # 6.2
-SNAP_LIP_IN = 0.5                   # lip overlap on the flange (radial)
-SNAP_LIP_LAND = 0.4                 # vertical land of the lip before the 45 degree lead-in
-
-# ───────────────────────── base fixing: M2.5 x 8 thread-forming countersunk, into shell bosses ─────────────────────────
-BASE_SCREW_R = 30.0                 # from the axis
-BASE_SCREW_ANGLES = (5.0, 185.0, 240.0)         # > 15 mm from the antenna, outside the board, clear of the
-                                    # speaker (which now fills the back) and of the clamp screws' paths
-BASE_BOSS_D = 6.0
-BASE_PILOT_D = 2.1
-BASE_PILOT_DEPTH = 7.0              # from the base top
-BASE_SCREW_CLEAR_D = 2.9
-BASE_CSK_D = 5.2                    # 90 degree countersink
-BASE_SCREW_HEAD_D = 5.0
-BASE_SCREW_L = 8.0
-
-# ───────────────────────── base seat (rebate in the shell rim) ─────────────────────────
-LIP_T = 1.2                         # shell wall left outside the base plate
-BASE_CLEAR = 0.2                    # radial gap base edge to rebate
-R_REBATE = R_OUT - LIP_T            # 34.0
-R_BASE = R_REBATE - BASE_CLEAR      # 33.8
-HOOK_ANGLE, HOOK_SPAN = 90.0, 50.0  # bevel hook at the back rim (no screw fits there): the base hooks under a
-HOOK_SIZE = 1.0                     # 45 degree shelf in the rebate, then swings down onto the screws
-HOOK_CLEAR = 0.25
+# ───────────────────────── base: seat, snap-on detents, tongues in the clamp grooves ─────────────────────────
+LIP_T = 1.2
+BASE_CLEAR = 0.2
+R_REBATE = R_OUT - LIP_T            # 34.6
+R_BASE = R_REBATE - BASE_CLEAR      # 34.4
+DETENT_ANGLES = (65.0, 115.0, 205.0, 245.0)     # base arms that click over beads on the wall
+DETENT_W = 5.0                      # arm width (tangential)
+DETENT_R0, DETENT_R1 = 30.9, 32.3   # arm radial extent
+DETENT_LIP = 0.65                   # lip outward from the arm (45 degree both faces)
+DETENT_LIP_Z = 9.4                  # foot of the lip's lower face
+BEAD_R = 32.45                      # bead inner radius (>= PASSAGE), from the wall at R_IN
+BEAD_A = 8.0                        # bead arc, degrees
+TONGUE_TOP_Z = BASE_T + 4.0         # tongues rise into the clamp grooves (locate, close the grooves)
 
 # ───────────────────────── feet ─────────────────────────
-FOOT_ANGLES = (40.0, 160.0, 280.0)  # 120 degrees apart, clear of the grille (which moved with the speaker)
-FOOT_R = 28.5                       # from the axis
-FOOT_D, FOOT_H = 10.0, 4.5          # printed feet: gap under the base 4.5 bare, more with pads
-FOOT_PAD_D, FOOT_PAD_DEPTH = 8.3, 0.5   # recess for an 8 mm stick-on bumper
-FOOT_PAD_H = 2.2                    # 3M Bumpon SJ5302 (7.9 x 2.2)
+FOOT_ANGLES = (90.0, 210.0, 330.0)
+FOOT_R = 29.0
+FOOT_D, FOOT_H = 10.0, 4.5
+FOOT_PAD_D, FOOT_PAD_DEPTH, FOOT_PAD_H = 8.3, 0.5, 2.2
 FOOT_CHAMFER = 0.6
 
 # ───────────────────────── colours ─────────────────────────
-COL_SHELL = (0.16, 0.16, 0.18)      # black PA12
+COL_SHELL = (0.16, 0.16, 0.18)
 COL_BASE = (0.24, 0.24, 0.26)
-COL_LENS = (0.93, 0.94, 0.90)       # translucent white resin
+COL_RING = (0.93, 0.94, 0.90)
 COL_SPK = (0.62, 0.63, 0.66)
 COL_GASKET = (0.08, 0.08, 0.08)
 COL_METAL = (0.78, 0.78, 0.80)
 COL_CONN = (0.92, 0.90, 0.82)
+COL_ANT = (0.55, 0.35, 0.10)
 
 
 # ───────────────────────── geometry helpers ─────────────────────────
@@ -220,19 +172,28 @@ def polar(a_deg, r, c=AXIS):
     return (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
 
 
-def base_screws():
-    return [polar(a, BASE_SCREW_R) for a in BASE_SCREW_ANGLES]
+def notches():
+    return [polar(a, NOTCH_R) for a in NOTCH_ANGLES]
 
 
 def feet():
     return [polar(a, FOOT_R) for a in FOOT_ANGLES]
 
 
-def mic_dir():
-    """Unit vector from the axis to the microphone and the distance."""
-    dx, dy = MIC_XY[0] - AXIS[0], MIC_XY[1] - AXIS[1]
-    d = math.hypot(dx, dy)
-    return dx / d, dy / d, d
+def tan_box(a_deg, r_mid, rad, t0, t1, z0, z1):
+    """Box at angle a_deg: radial extent rad centred on r_mid, tangential from t0 to t1 (mm, counter-clockwise
+    positive) about the radial line."""
+    b = Part.makeBox(rad, t1 - t0, z1 - z0, V(r_mid - rad / 2, t0, z0))
+    b.rotate(V(0, 0, 0), V(0, 0, 1), a_deg)
+    return b
+
+
+def revolve_rz(pts, a0, a1):
+    """Revolve a polygon given in (r, z) about the Z axis from angle a0 to a1 (degrees)."""
+    w = Part.makePolygon([V(r, 0, z) for r, z in pts] + [V(pts[0][0], 0, pts[0][1])])
+    s = Part.Face(w).revolve(V(0, 0, 0), V(0, 0, 1), a1 - a0)
+    s.rotate(V(0, 0, 0), V(0, 0, 1), a0)
+    return s
 
 
 def rrect(x0, x1, y0, y1, r, z=0.0):
@@ -351,9 +312,11 @@ def grille_holes():
     return pts
 
 
+
+
 # ───────────────────────── board and stand-ins ─────────────────────────
 def board_placement():
-    """board.step: origin at KiCad (130, 100), back face at Z = 0, parts at +Z, X = x_kicad - 130.
+    """board.step: origin at KiCad (126, 100), back face at Z = 0, parts at +Z, X = x_kicad - 126.
     Rotate 180 degrees about Y (X -> -X, Z -> -Z), then lift the back face to BOARD_BACK_Z."""
     return App.Placement(V(0, 0, BOARD_BACK_Z), App.Rotation(V(0, 1, 0), 180))
 
@@ -371,33 +334,29 @@ def usb_receptacle():
 
 
 def usb_legs():
-    """The four shield legs sticking out of the board back."""
     return Part.makeCompound([cyl(x, y, 1.0, BOARD_BACK_Z, BOARD_BACK_Z + USB_LEG_PROUD) for x, y in USB_LEGS])
 
 
 def usb_plug():
-    """Overmould of a plugged-in cable, 0.5 short of the receptacle mouth."""
     y0 = USB_MOUTH_Y + 0.5
     return Part.Face(rrect_xz(USB_X, USB_Z, USB_PLUG_W, USB_PLUG_H, USB_PLUG_R, y0)).extrude(V(0, 50, 0))
 
 
-def jst():
-    x, y = JST_XY
-    return box(x - JST_X / 2, x + JST_X / 2, y - JST_Y / 2, y + JST_Y / 2, BOARD_COMP_Z - JST_H, BOARD_COMP_Z)
-
-
 def jst_plug():
-    x, y = JST_XY
-    return box(x - JST_X / 2, x + JST_X / 2, y - JST_Y / 2, y + JST_Y / 2, BOARD_COMP_Z - JST_PLUG_H, BOARD_COMP_Z)
+    x0, x1, y0, y1 = JST_PLUG_BOX
+    return box(x0, x1, y0, y1, BOARD_COMP_Z - JST_PLUG_H, BOARD_COMP_Z)
 
 
-def antenna():
-    return box(ANT_X0, ANT_X1, ANT_Y0, ANT_Y1, BOARD_COMP_Z - MODULE_H, BOARD_COMP_Z)
+def ufl_plug():
+    """Mated U.FL (IPEX 1) plug on the module's receptacle, cable leaving towards the antenna."""
+    x, y = UFL_XY
+    z1 = BOARD_COMP_Z - MODULE_PCB_BELOW
+    return box(x - 1.5, x + 1.5, y - 1.5, y + 1.5, z1 - UFL_PLUG_H, z1)
 
 
-def tact_switches():
-    return Part.makeCompound([box(x - 2, x + 2, y - 1.6, y + 1.6, BOARD_COMP_Z - 1.5, BOARD_COMP_Z)
-                              for x, y in TACT_XY])
+def tact_reach():
+    """Space straight below RESET and BOOT for a finger or a pin, base off."""
+    return Part.makeCompound([cyl(x, y, 4.0, -20, BOARD_COMP_Z - 1.6) for x, y in TACT.values()])
 
 
 def clamp_screw_z():
@@ -406,37 +365,38 @@ def clamp_screw_z():
     return zw, zw - CLAMP_HEAD_H, zw + CLAMP_SCREW_L
 
 
-def clamp_washers():
-    zw, _, _ = clamp_screw_z()
-    return Part.makeCompound([cyl(x, y, CLAMP_WASHER_D, zw, BOARD_COMP_Z) for x, y, _ in CLAMPS])
-
-
-def clamp_screws():
-    """M2 pan head + shank (the washer is separate)."""
-    zw, zh, zt = clamp_screw_z()
-    return Part.makeCompound([cyl(x, y, CLAMP_HEAD_D, zh, zw).fuse(cyl(x, y, 2.0, zw, zt)) for x, y, _ in CLAMPS])
-
-
 def clamp_boss_z():
     return BOARD_COMP_Z + CLAMP_FACE_GAP
 
 
-def base_screw_solids():
-    """Countersunk M2.5 x 8 from below: head in the base plate, shank up into the boss."""
-    out = []
-    for x, y in base_screws():
-        h = cone(x, y, BASE_SCREW_HEAD_D, 0.0, 2.5, (BASE_SCREW_HEAD_D - 2.5) / 2)
-        out.append(h.fuse(cyl(x, y, 2.5, 0.0, BASE_SCREW_L)))
-    return Part.makeCompound(out)
+def clamp_washers():
+    zw, _, _ = clamp_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_WASHER_D, zw, BOARD_COMP_Z) for x, y in notches()])
 
 
-def touch_pad():
-    return cyl(TOUCH_XY[0], TOUCH_XY[1], TOUCH_D, BOARD_BACK_Z - 0.035, BOARD_BACK_Z)
+def clamp_screws():
+    zw, zh, zt = clamp_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_HEAD_D, zh, zw).fuse(cyl(x, y, 2.0, zw, zt)) for x, y in notches()])
 
 
-def led_slot(z0, z1):
-    x, y = LED_XY
-    return box(x - LED_SLOT_X / 2, x + LED_SLOT_X / 2, y - LED_SLOT_Y / 2, y + LED_SLOT_Y / 2, z0, z1)
+def antenna_span():
+    """(a0, a1) degrees of the FPC on the wall."""
+    half = math.degrees(ANT_L / 2 / (R_IN + ANT_POCKET - ANT_T))
+    return ANT_CENTRE_ANGLE - half, ANT_CENTRE_ANGLE + half
+
+
+def antenna_fpc():
+    a0, a1 = antenna_span()
+    r1 = R_IN + ANT_POCKET
+    return sector(AXIS, r1 - ANT_T, r1, a0, a1, ANT_Z0, ANT_Z0 + ANT_W)
+
+
+def touch_pads():
+    return Part.makeCompound([cyl(x, y, d, BOARD_BACK_Z - 0.035, BOARD_BACK_Z) for (x, y), d, _ in TOUCH_PADS])
+
+
+def led_slot(a_deg, z0, z1):
+    return tan_box(a_deg, LED_R, LED_SLOT_RAD, -LED_SLOT_TAN / 2, LED_SLOT_TAN / 2, z0, z1)
 
 
 # ───────────────────────── logging, saving, fab files ─────────────────────────

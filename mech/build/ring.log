@@ -1,0 +1,5 @@
+ring valid: True solids: 1 volume cm3: 0.915
+ring 3.2 wide (r 26.4..29.6), 1.5 thick, 12 pegs 2.6 x 1.6 with 0.8 feet; twist 2.05 deg to lock
+exported /Users/drewradcliff/repos/chat-node/mech/ring.step (coloured, GUI)
+fab: {"volume_cm3": 0.915, "area_cm2": 18.17, "size_x_mm": 59.2, "size_y_mm": 59.2, "size_z_mm": 2.95}
+OK

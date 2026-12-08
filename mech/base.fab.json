@@ -9,10 +9,10 @@
     "color": "black"
   },
   "features": {
-    "volume_cm3": 7.291,
-    "area_cm2": 87.18,
-    "size_x_mm": 67.6,
-    "size_y_mm": 67.6,
-    "size_z_mm": 10.7
+    "volume_cm3": 7.95,
+    "area_cm2": 96.06,
+    "size_x_mm": 69.0,
+    "size_y_mm": 68.8,
+    "size_z_mm": 15.5
   }
 }

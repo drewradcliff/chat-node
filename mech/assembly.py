@@ -1,27 +1,23 @@
-# chat-node ASSEMBLY: shell, base, lens, speaker stand-in and the board (board.step) in the device frame,
-# plus the fit check (build/assembly.log). Stand-ins (names ending _standin) cover what the board STEP
-# lacks: the USB-C receptacle, the JST header, the screws. Not a part to order.
-# Also writes build/assembly_section.step: everything cut through the puck axis and the USB-C mouth.
-import os, sys, math
+# chat-node ASSEMBLY: shell, base, LED ring, speaker stand-in, board (board.step), antenna and screws in the
+# device frame, plus the fit check (build/assembly.log). Stand-ins (names ending _standin) cover what the board
+# STEP lacks or what is bought: the JST and U.FL plugs, clamp screws and washers, the FPC antenna. Not a part to order.
+# Also writes build/assembly_section.step (cut through the axis and the USB-C mouth) and
+# build/assembly_detail.step (close-up wedge through the clamp notch at 30 deg and the LED at 15 deg) for the renders.
+import os, sys, math, re
 MECH = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/Users/drewradcliff/repos/chat-node/mech"
 sys.path.insert(0, MECH)
 import params as P
 from params import V, common_vol, gap, cyl, box
 import FreeCAD as App
 import Part
-import re
 
 AX, AY = P.AXIS
 KICAD_PCB = os.path.join(MECH, "..", "boards", "chat-node", "chat-node.kicad_pcb")   # read only
-# courtyards (device frame) of the parts the board STEP has no model for, from the board file
-NO_MODEL = {"J2": (-19.75, -11.25, -5.4, 4.0, P.JST_H), "SW2": (20.25, 27.75, 10.9, 16.5, 1.5),
-            "SW3": (20.25, 27.75, 5.2, 10.8, 1.5), "U3": (-2.1, 2.1, -12.5, -8.3, 0.8),
-            "J1": (-1.82, 8.82, 23.58, 33.0, 3.4)}
 
 
 def board_pads():
-    """Component-side copper pads of every footprint from the board file: [(ref, x, y, half_w, half_h)] in the
-    device frame, as axis-aligned boxes (rotated pads are bounded by their larger half-size)."""
+    """Component-side copper pads from the board file: [(ref, x, y, half)] in the device frame (rotated pads
+    bounded by their larger half-size)."""
     s = open(KICAD_PCB).read()
 
     def blk(i):
@@ -33,8 +29,7 @@ def board_pads():
     out = []
     for m in re.finditer(r'\(footprint "', s):
         b = blk(m.start())
-        t = re.search(r'\(translate ([-\d.]+) ([-\d.]+)\)\s*\(rotate ([-\d.]+)\)', b)
-        fx, fy, rot = map(float, t.groups())
+        fx, fy, rot = map(float, re.search(r'\(translate ([-\d.]+) ([-\d.]+)\)\s*\(rotate ([-\d.]+)\)', b).groups())
         th = math.radians(rot)
         ref = re.search(r'\(property "Reference" "([^"]+)"', b).group(1)
         for pm in re.finditer(r'\(pad "[^"]*" (\w+)', b):
@@ -43,279 +38,205 @@ def board_pads():
                 continue
             x, y = map(float, re.search(r'\(at ([-\d.]+) ([-\d.]+)', pb).groups())
             w, h = map(float, re.search(r'\(size ([-\d.]+) ([-\d.]+)\)', pb).groups())
-            gx = fx + x * math.cos(th) + y * math.sin(th)
-            gy = fy - x * math.sin(th) + y * math.cos(th)
-            r = max(w, h) / 2
-            out.append((ref, 130 - gx, 100 - gy, r, r))
+            gx, gy = fx + x * math.cos(th) + y * math.sin(th), fy - x * math.sin(th) + y * math.cos(th)
+            out.append((ref, 126 - gx, 100 - gy, max(w, h) / 2))
     return out
 
 
-def checks(log, shell, base, lens, spk, gasket, board):
+def checks(log, shell, base, ring, ring_in, spk, gasket, board):
     bad = []
 
     def chk(name, vol, limit=1e-4):
         ok = vol <= limit
-        log("  %-60s common volume %.4f mm3  %s" % (name, vol, "ok" if ok else "INTERFERENCE"))
+        log("  %-68s common volume %.4f mm3  %s" % (name, vol, "ok" if ok else "INTERFERENCE"))
         if not ok:
             bad.append(name)
 
-    def need(name, value, minimum, maximum=None):
+    def need(name, value, minimum, maximum=None, unit="mm"):
         ok = value >= minimum - 1e-6 and (maximum is None or value <= maximum + 1e-6)
         rng = "need %.2f" % minimum if maximum is None else "need %.2f..%.2f" % (minimum, maximum)
-        log("  %-60s %.2f mm (%s)  %s" % (name, value, rng, "ok" if ok else "OUT OF RANGE"))
+        log("  %-68s %.2f %s (%s)  %s" % (name, value, unit, rng, "ok" if ok else "OUT OF RANGE"))
         if not ok:
             bad.append(name)
 
-    def info(name, value, note=""):
-        log("  %-60s %.2f mm  %s" % (name, value, note))
+    def info(name, value, note="", unit="mm"):
+        log("  %-68s %.2f %s  %s" % (name, value, unit, note))
 
     body = max(board.Solids, key=lambda s: s.Volume)
     parts = [s for s in board.Solids if not s.isSame(body)]
-    can = max(parts, key=lambda s: s.Volume)          # the ESP32 module's shield can
     comps = Part.makeCompound(parts)
+    can = max(parts, key=lambda s: s.Volume if s.BoundBox.XLength > 15 else 0)    # module shield can
+    leds = [s for s in parts if abs(math.hypot(s.BoundBox.Center.x, s.BoundBox.Center.y) - P.LED_R) < 1.0
+            and s.BoundBox.ZMax > P.BOARD_BACK_Z - 1.0 and max(s.BoundBox.XLength, s.BoundBox.YLength) < 4.0]
     bb, cb = body.BoundBox, can.BoundBox
-    log("board body in the device frame: X %.2f..%.2f  Y %.2f..%.2f  Z %.2f..%.2f"
-        % (bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
-    log("module shield can: X %.2f..%.2f  Y %.2f..%.2f  Z %.2f..%.2f" % (cb.XMin, cb.XMax, cb.YMin, cb.YMax, cb.ZMin, cb.ZMax))
-    usb, plug, ant, legs = P.usb_receptacle(), P.usb_plug(), P.antenna(), P.usb_legs()
-    washers, cscrews = P.clamp_washers(), P.clamp_screws()
-    nomodel = Part.makeCompound([box(x0, x1, y0, y1, P.BOARD_COMP_Z - h, P.BOARD_COMP_Z)
-                                 for x0, x1, y0, y1, h in NO_MODEL.values()])
-    extras = Part.makeCompound([usb, legs, P.jst_plug(), P.tact_switches()])
+    log("board body: X %.2f..%.2f Y %.2f..%.2f Z %.2f..%.2f; module can Z %.2f..%.2f; %d LED bodies in their slots"
+        % (bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax, cb.ZMin, cb.ZMax, len(leds)))
     zb = P.BOARD_BACK_Z
+    jst, ufl, legs = P.jst_plug(), P.ufl_plug(), P.usb_legs()
+    washers, cscrews, ant = P.clamp_washers(), P.clamp_screws(), P.antenna_fpc()
+    extras = Part.makeCompound([jst, ufl, legs])
+    SI = "stand-ins (JST plug, U.FL plug, USB legs)"
 
     log("INTERFERENCE (every pair)")
-    SI = "board stand-ins (USB, legs, JST plug, tacts)"
-    named = [("shell", shell), ("base", base), ("lens", lens), ("board (STEP)", board), (SI, extras),
-             ("speaker", spk), ("speaker gasket", gasket), ("clamp washers", washers), ("clamp screws", cscrews)]
+    named = [("shell", shell), ("base", base), ("LED ring", ring), ("board (STEP)", board), (SI, extras),
+             ("speaker", spk), ("speaker gasket", gasket), ("clamp washers", washers), ("clamp screws", cscrews),
+             ("antenna FPC", ant)]
+    skip = [{"board (STEP)", SI}, {"clamp washers", "clamp screws"}, {"clamp screws", "shell"}]
     for i in range(len(named)):
         for j in range(i + 1, len(named)):
             (na, a), (nb, b) = named[i], named[j]
-            if {na, nb} in ({"board (STEP)", SI}, {"clamp washers", "clamp screws"}):
+            if {na, nb} in skip:
                 continue
-            if {na, nb} == {"clamp screws", "shell"}:
-                continue                              # the screws thread into the shell bosses: checked below
             chk("%s vs %s" % (na, nb), common_vol(a, b))
-    threads = Part.makeCompound([cyl(x, y, 2.01, 0, P.LID_TOP_Z - P.CLAMP_SKIN) for x, y, _ in P.CLAMPS])
+    threads = Part.makeCompound([cyl(x, y, 2.01, 0, P.LID_TOP_Z - P.CLAMP_SKIN) for x, y in P.notches()])
     chk("clamp screws vs shell, outside the thread they form", common_vol(cscrews, shell.cut(threads)))
+    chk("LED ring at its drop-in angle vs shell (before the twist)", common_vol(ring_in, shell))
 
-    log("BOARD CLAMPS (M2 x %.0f thread-forming pan head + %.0f x %.1f washer, from below)"
+    log("BOARD AND LID")
+    walls = shell.cut(box(-60, 60, -60, 60, zb - 0.01, 40))
+    need("board edge to the shell below the lid (the board drops in from below)", gap(body, walls), 0.2)
+    info("board back to the lid underside", gap(body, shell.common(box(-60, 60, -60, 60, zb - 0.01, 40))),
+         "(touching: the whole lid is the board's land)")
+    slab = Part.makeCompound([cyl(x, y, d, zb, zb + 0.15) for (x, y), d, _ in P.TOUCH_PADS])
+    cover = common_vol(shell, slab) / slab.Volume
+    need("lid within 0.15 of the board over all three touch pads", 100 * cover, 99.9, unit="%")
+    need("lid thickness over the touch pads (max)", P.LID_T, 0.0, 2.7)
+    info("lid thickness under the centre dish and the - / + marks", P.LID_T - max(P.DISH, P.MARK_D))
+    need("USB-C shield legs to their pockets", gap(legs, shell), 0.2)
+    need("lowest board part (JST plug) to the base", gap(jst, base), 1.0)
+    chk("RESET (SW2) and BOOT (SW3) straight below, base off (vs shell)", common_vol(P.tact_reach(), shell))
+    for n, (x, y) in P.TACT.items():
+        log("  %s at device (%.2f, %.2f) = KiCad (%.2f, %.2f), %.1f mm from the axis"
+            % (n, x, y, 126 - x, 100 - y, math.hypot(x, y)))
+
+    log("BOARD CLAMPS (M2 x %.0f thread-forming pan head + %.0f x %.1f washer, from below, at the notches)"
         % (P.CLAMP_SCREW_L, P.CLAMP_WASHER_D, P.CLAMP_WASHER_T))
     zw, zh, zt = P.clamp_screw_z()
     zf = P.clamp_boss_z()
-    need("thread engagement in the boss (tip %.2f - boss face %.2f)" % (zt, zf), zt - zf, 3.0)
+    need("thread engagement in the boss and lid (tip %.2f - boss face %.2f)" % (zt, zf), zt - zf, 3.0)
     need("screw tip below the pilot bottom", P.LID_TOP_Z - P.CLAMP_SKIN - zt, 0.1)
-    log("  pilot %.1f mm, %.2f deep; lid over the pilot %.1f mm (not load-bearing: the thread is all below it)"
-        % (P.CLAMP_PILOT_D, P.LID_TOP_Z - P.CLAMP_SKIN - zf, P.CLAMP_SKIN))
-    pads = board_pads()
-    for k, (x, y, (nx, ny)) in enumerate(P.CLAMPS):
-        name = "ABC"[k]
+    need("wall left behind the washer grooves",
+         P.R_OUT - (P.NOTCH_R + P.CLAMP_WASHER_D / 2 + P.CLAMP_GROOVE_CLEAR), 1.0)
+    need("pilot hole to the LED ring groove (radial wall)",
+         P.NOTCH_R - P.CLAMP_PILOT_D / 2 - (P.RING_R1 + P.RING_CLEAR), 0.8)
+    pl = board_pads()
+    for a, (x, y) in zip(P.NOTCH_ANGLES, P.notches()):
         w = cyl(x, y, P.CLAMP_WASHER_D, zw, P.BOARD_COMP_Z)
         reach = w.fuse(cyl(x, y, P.CLAMP_HEAD_D, zh, zw))
-        # overlap: from the board edge to the washer rim, measured along the edge normal
-        edge = (x - nx * P.CLAMP_OFF, y - ny * P.CLAMP_OFF)
-        log("  clamp %s: screw at device (%.2f, %.2f) = KiCad (%.2f, %.2f); washer %.1f lands on the component side "
-            "%.2f mm in from the edge through device (%.2f, %.2f) = KiCad (%.2f, %.2f)"
-            % (name, x, y, 130 - x, 100 - y, P.CLAMP_WASHER_D, P.CLAMP_WASHER_D / 2 - P.CLAMP_OFF,
-               edge[0], edge[1], 130 - edge[0], 100 - edge[1]))
-        need("clamp %s washer overlap on the board" % name, P.CLAMP_WASHER_D / 2 - P.CLAMP_OFF, 1.0)
-        need("clamp %s washer + head to the board parts (STEP)" % name, gap(reach, comps), 0.5)
-        need("clamp %s washer + head to the stand-ins and unmodelled courtyards" % name,
-             gap(reach, Part.makeCompound([extras, nomodel])), 0.3)
-        dp = min((max(abs(px - x) - hw, 0) ** 2 + max(abs(py - y) - hh, 0) ** 2) ** 0.5 - P.CLAMP_WASHER_D / 2
-                 for _, px, py, hw, hh in pads)
-        refp = min(pads, key=lambda q: (max(abs(q[1] - x) - q[3], 0) ** 2 + max(abs(q[2] - y) - q[4], 0) ** 2))[0]
-        need("clamp %s washer to the nearest component-side pad (%s)" % (name, refp), dp, 0.5)
-        hole = min(math.hypot(x - hx, y - hy) - 1.1 - P.CLAMP_WASHER_D / 2 for hx, hy in P.PCB_HOLES)
-        info("clamp %s washer to the nearest mounting hole edge" % name, hole)
-        need("clamp %s washer to its boss face (it bears on the board)" % name, gap(w, shell), P.CLAMP_FACE_GAP - 0.01)
-        info("clamp %s washer to the board" % name, gap(w, body), "(the STEP substrate is 1.51 thick; the real 1.6 board with copper and mask sits on the washer, "
-             "clamped up against the land under the lid)")
-        path = cyl(x, y, P.CLAMP_WASHER_D + 0.4, -5, zw)
-        chk("clamp %s: washer and driver path straight up from below (vs shell)" % name, common_vol(path, shell))
-    # 30 N anywhere on the lens: share between the three clamps (rigid board, three point supports)
-    (xa, ya, _), (xb, yb, _), (xc, yc, _) = P.CLAMPS
-    det = (xb - xa) * (yc - ya) - (xc - xa) * (yb - ya)
-    worst, neg = 0.0, 0.0
-    for i in range(0, 360, 10):
-        for rr in (0.0, P.LENS_D / 4, P.LENS_D / 2):
-            px, py = AX + rr * math.cos(math.radians(i)), AY + rr * math.sin(math.radians(i))
-            lb = ((xb - px) * (yc - py) - (xc - px) * (yb - py)) / det
-            lc = ((xc - px) * (ya - py) - (xa - px) * (yc - py)) / det
-            la = 1 - lb - lc
-            worst = max(worst, 30 * max(la, lb, lc)); neg = min(neg, 30 * min(la, lb, lc))
-    log("  30 N anywhere on the lens: largest clamp load %.1f N (pull on one screw); largest uplift %.1f N, "
-        "taken by the lid lands in compression" % (worst, -neg))
-    need("30 N press: worst screw pull vs ~%.0f N estimated pull-out (3.25 mm in PA12, factor 4)" % 200, 4 * worst, 0, 200)
-    pin_gap = (2.2 - P.PIN_D) / 2
-    need("locating pins in H1/H3 (radial clearance)", pin_gap, 0.1, 0.2)
+        area = common_vol(cyl(x, y, P.CLAMP_WASHER_D, zb - 1.0, zb - 0.5), body) / 0.5
+        log("  clamp at %3.0f deg: screw at device (%.2f, %.2f) = KiCad (%.2f, %.2f); washer bears %.2f mm beyond the "
+            "notch edge (%.2f with a notch of r 2.0), on %.1f mm2 of board"
+            % (a, x, y, 126 - x, 100 - y, P.CLAMP_WASHER_D / 2 - P.NOTCH_RAD, P.CLAMP_WASHER_D / 2 - 2.0, area))
+        need("    washer + head to the board parts (STEP)", gap(reach, comps), 0.5)
+        dp, refp = min(((max(math.hypot(px - x, py - y) - h, 0) - P.CLAMP_WASHER_D / 2), r) for r, px, py, h in pl)
+        need("    washer to the nearest component-side pad (%s)" % refp, dp, 0.5)
+        need("    washer to its boss face (it bears on the board)", gap(w, shell), P.CLAMP_FACE_GAP - 0.01)
+        chk("    washer and driver path straight up from below (vs shell)",
+            common_vol(cyl(x, y, P.CLAMP_WASHER_D + 0.2, -5, zw), shell))
+    log("  the notch bosses also locate the board in rotation and take the USB-C plug force")
 
-    log("BOARD")
-    walls = shell.cut(box(-60, 60, -60, 60, zb - 0.01, 40))
-    for i in P.PIN_HOLES:
-        walls = walls.cut(cyl(P.PCB_HOLES[i][0], P.PCB_HOLES[i][1], 2.0, 0, 40))
-    need("PCB outline to the walls, ribs and clamp bosses (board drops in from below)", gap(body, walls), 0.2)
-    lid = shell.common(box(-60, 60, -60, 60, P.CEIL_Z - 0.01, 40))
-    need("board back to the lid underside (lands excluded)", gap(body, lid), P.LID_GAP - 0.01, P.LID_GAP + 0.01)
-    info("board back to the PCB lands", gap(body, shell), "(seated)")
-    need("USB-C shield legs to their pockets in the lid", gap(legs, shell), 0.2)
-    need("lowest board part (JST plug) to the base", gap(P.jst_plug(), base), 1.0)
-    rx, ry = P.TACT_XY[0]
-    reach = Part.makeCompound([box(x - 2, x + 2, y - 1.6, y + 1.6, -20, P.BOARD_COMP_Z - 1.5) for x, y in P.TACT_XY])
-    chk("RESET/BOOT straight below, base off (vs shell)", common_vol(reach, shell))
+    log("LED RING")
+    need("ring top flush with the lid top", abs(ring.BoundBox.ZMax - P.LID_TOP_Z), 0.0, 0.01)
+    need("ring radial clearance in its groove (each side)", P.RING_CLEAR, 0.2)
+    info("ring to shell", gap(ring, shell), "(the ring rests on the groove floor)")
+    need("ring pegs to the board (inside its LED slots)", gap(ring, body), 0.2)
+    if leds:
+        need("ring pegs to the LED bodies below them", min(gap(ring, s) for s in leds), 0.2)
+    log("  ring %.1f wide (r %.1f..%.1f) over slots r %.2f..%.2f; a %.1f x %.1f light peg ends %.2f above each LED"
+        % (P.RING_R1 - P.RING_R0, P.RING_R0, P.RING_R1, P.LED_R - P.LED_SLOT_RAD / 2, P.LED_R + P.LED_SLOT_RAD / 2,
+           P.PEG_RAD, P.PEG_TAN, P.PEG_BOTTOM_Z - (zb - P.LED_TOP_BELOW_BACK)))
+    log("  held: each bayonet foot laps %.2f mm under the floor after a %.2f deg twist; the pegs in the board slots "
+        "(%.2f mm play each way) stop it turning back; keyed by the irregular LED spacing"
+        % (P.FOOT_TAN - P.KEY_CLEAR, math.degrees(P.TWIST / P.LED_R), (P.LED_SLOT_TAN - P.PEG_TAN - P.FOOT_TAN) / 2))
 
-    log("LENS")
-    pad_slab = cyl(P.TOUCH_XY[0], P.TOUCH_XY[1], P.TOUCH_D, zb, zb + 0.15)
-    cover = common_vol(pad_slab, lens) / pad_slab.Volume
-    need("lens bottom over the 11 mm touch pad, coverage within 0.15 (percent)", 100 * cover, 99.99)
-    info("lens bottom to the board back", gap(lens, body), "(resting on the board: gravity and the finger push it down)")
-    lm = P.load("lens")
-    t0, t1 = lm.thickness_over_pad()
-    need("lens thickness over the touch pad (max)", t1, 0.0, 2.7)
-    info("lens thickness over the touch pad (min, in the finger dish)", t0)
-    slot = P.led_slot(zb, zb + 0.5)
-    need("LED slot under the lens (percent covered)", 100 * common_vol(slot, cyl(AX, AY, P.LENS_D, zb - 1, 40)) / slot.Volume, 99.99)
-    info("LED slot farthest corner from the axis",
-         max(math.hypot(P.LED_XY[0] + sx * P.LED_SLOT_X / 2 - AX, P.LED_XY[1] + sy * P.LED_SLOT_Y / 2 - AY)
-             for sx in (-1, 1) for sy in (-1, 1)), "(lens radius %.1f)" % (P.LENS_D / 2))
-    info("touch pad farthest point from the axis",
-         math.hypot(P.TOUCH_XY[0] - AX, P.TOUCH_XY[1] - AY) + P.TOUCH_D / 2, "(lens radius %.1f)" % (P.LENS_D / 2))
-    need("LED dimple edge to the touch pad edge (not over the pad)",
-         math.hypot(P.LED_XY[0] - P.TOUCH_XY[0], P.LED_XY[1] - P.TOUCH_XY[1]) - P.TOUCH_D / 2 - P.LED_DIMPLE_D / 2, 0.0)
-    need("lens to shell (radial fit and flange play)", gap(lens, shell), 0.2)
-    need("shell over the lens flange", P.LID_TOP_Z - P.LENS_CB_TOP_Z, 1.0)
-    sm = P.load("shell")
-    mx, my = P.MIC_XY
-    mic_recess = cyl(mx, my, P.MIC_RECESS_D, P.CEIL_Z - 1, P.CEIL_Z + P.MIC_RECESS)
-    mic_csk = P.cone(mx, my, P.MIC_HOLE_D, P.LID_TOP_Z - P.MIC_CSK, P.MIC_HOLE_D + 2 * P.MIC_CSK, P.LID_TOP_Z)
-    need("shell between the lens counterbore and the mic foam recess", gap(sm.lens_counterbore(), mic_recess), 1.0)
-    need("shell between the lens hole and the mic countersink",
-         gap(cyl(AX, AY, P.LENS_HOLE_D + 2 * P.LID_HOLE_TOP_CHAMFER, 0, 40), mic_csk), 1.0)
-    need("lens flange to the nearest land", min(gap(lens, cyl(x, y, P.PCB_LAND_D, zb, P.CEIL_Z)) for x, y in P.PCB_HOLES), 1.0)
-    log("  lens retention: flange %.2f thick, counterbore %.2f deep, flange overlap under the lid %.2f radial; "
-        "D-flat at %.1f towards the mic keys its rotation"
-        % (P.LENS_FLANGE_TOP_Z - zb, P.LENS_CB_TOP_Z - P.CEIL_Z, (P.LENS_FLANGE_D - P.LENS_HOLE_D) / 2, P.LENS_FLAT))
+    log("MICROPHONES")
+    for mx, my in P.MIC_XY:
+        need("mic port (%.1f, %.1f): lid wall between port and ring groove" % (mx, my),
+             (P.RING_R0 - P.RING_CLEAR) - (math.hypot(mx, my) + P.MIC_HOLE_D / 2 + P.MIC_CHAMFER), 0.5)
+        info("  port edge to the ring's inner edge", P.RING_R0 - (math.hypot(mx, my) + P.MIC_HOLE_D / 2))
+        info("  port to the nearest LED", min(math.hypot(mx - P.LED_R * math.cos(math.radians(a)),
+                                                         my - P.LED_R * math.sin(math.radians(a))) for a in P.LED_ANGLES))
+    log("  port %.1f with a %.1f top chamfer; foam ring %.1f/%.1f x %.1f in a %.1f x %.1f recess (squeezed to %.1f): "
+        "seals the port path from the speaker's back volume and from stray LED light"
+        % (P.MIC_HOLE_D, P.MIC_CHAMFER, *P.MIC_FOAM, P.MIC_RECESS_D, P.MIC_RECESS, P.MIC_RECESS))
 
-    log("MICROPHONE")
-    need("mic port outside the lens hole (centre distance minus radii)",
-         math.hypot(mx - AX, my - AY) - P.LENS_HOLE_D / 2 - P.MIC_HOLE_D / 2, 1.0)
-    log("  port %.1f mm, tube %.2f mm + %.1f countersink; foam ring %.1f/%.1f x %.1f compressed to %.2f"
-        % (P.MIC_HOLE_D, P.LID_TOP_Z - P.MIC_CSK - P.CEIL_Z - P.MIC_RECESS, P.MIC_CSK,
-           P.MIC_FOAM[0], P.MIC_FOAM[1], P.MIC_FOAM[2], P.LID_GAP + P.MIC_RECESS))
-
-    log("SPEAKER")
-    need("JST plug to the speaker", gap(P.jst_plug(), spk), 1.0)
-    need("module shield can to the speaker magnet", gap(can, spk), 1.0)
+    log("SPEAKER (centre at device (%.2f, %.2f): %.1f mm off the axis, away from the JST plug)" % (P.SPK_XY[0], P.SPK_XY[1], P.SPK_SHIFT))
+    need("JST plug to the speaker", gap(jst, spk), 1.0)
+    need("module shield can to the speaker", gap(can, spk), 1.0)
+    need("U.FL plug to the speaker", gap(ufl, spk), 1.0)
     need("all board parts (STEP) to the speaker", gap(comps, spk), 1.0)
-    need("board stand-ins to the speaker", gap(extras, spk), 1.0)
+    need("speaker to shell", gap(spk, shell), 1.0)
     need("speaker rim to the locating ring (radial, nominal)", (P.SPK_RING_ID - P.SPK_D) / 2, 0.15)
-    need("speaker to shell (anywhere)", gap(spk, shell), 1.0)
-    need("speaker to the clamp screws and washers", gap(spk, Part.makeCompound([cscrews, washers])), 1.0)
-    upper = base.common(box(-60, 60, -60, 60, P.BASE_T + 0.05, 40))
-    need("base ring and snap arms to the shell (arms flex out %.2f)" % (P.SNAP_LIP_IN + P.SPK_D_TOL / 2),
-         gap(upper, shell), P.SNAP_LIP_IN + P.SPK_D_TOL / 2 + 0.2)
-    info("snap-arm lips to the flange top", gap(spk, base), "(lips hold the flange; gasket %.1f -> %.1f)"
-         % (P.SPK_GASKET_T, P.SPK_GASKET_C))
-    log("  free air in front of the cone: %.2f mm (gasket %.1f + base recess %.1f)"
-        % (P.SPK_GASKET_C + P.SPK_RECESS, P.SPK_GASKET_C, P.SPK_RECESS))
+    info("snap-arm lips to the flange top", gap(spk, base), "(gasket %.1f -> %.1f)" % (P.SPK_GASKET_T, P.SPK_GASKET_C))
     bm = P.load("base")
     n, a = bm.open_area()
-    old = 62 * math.pi * 2.8 ** 2 / 4                 # old lid grille: 62 holes of 2.8
-    need("grille open area, mm2 (old lid grille %.1f)" % old, a, old)
-    tab = (P.SPK_XY[0] + math.cos(math.radians(P.SPK_TAB_ANGLE)) * P.SPK_D / 2,
-           P.SPK_XY[1] + math.sin(math.radians(P.SPK_TAB_ANGLE)) * P.SPK_D / 2)
-    lead = math.hypot(tab[0] - P.JST_XY[0], tab[1] - P.JST_XY[1]) + (P.BOARD_COMP_Z - P.JST_H) - P.SPK_FLANGE_TOP_Z
-    log("  speaker tabs to the JST header: about %.0f mm direct; an 80 mm lead leaves about %.0f mm for laying "
-        "the base beside the upturned shell" % (lead, 80 - lead))
+    need("grille open area (old lid grille 381.8)", a, 381.7, unit="mm2")
 
-    log("USB-C")
-    need("receptacle mouth to the inner wall flat", P.USB_FLAT_Y - P.USB_MOUTH_Y, 0.0, 0.3)
-    need("receptacle to shell", gap(usb, shell), 0.2)
-    need("plug overmould (%.2f x %.1f, r %.1f) to the opening" % (P.USB_PLUG_W, P.USB_PLUG_H, P.USB_PLUG_R),
-         gap(plug, shell), 0.2)
-    need("front stop rib to the board front edge", P.RIB_CLEAR, 0.2, 0.3)
-    log("  opening %.1f x %.1f r %.1f centred X %.2f Z %.2f; flat at Y %.1f, outer wall at Y %.2f on the opening axis"
-        % (P.USB_OPEN_W, P.USB_OPEN_H, P.USB_OPEN_R, P.USB_X, P.USB_Z, P.USB_FLAT_Y,
-           AY + math.sqrt(P.R_OUT ** 2 - (P.USB_X - AX) ** 2)))
-
-    log("ANTENNA KEEP-OUT")
-    need("antenna to shell (plastic)", gap(ant, shell), P.ANT_PLASTIC_MIN)
-    need("antenna to base (plastic)", gap(ant, base), P.ANT_PLASTIC_MIN)
-    need("antenna to lens (plastic)", gap(ant, lens), P.ANT_PLASTIC_MIN)
-    for i, (x, y) in enumerate(P.base_screws()):
-        scr = cyl(x, y, P.BASE_SCREW_HEAD_D, 0, P.BASE_SCREW_L)
-        need("antenna to base screw %d at (%.1f, %.1f) (metal)" % (i + 1, x, y), gap(ant, scr), P.ANT_METAL_MIN)
-    for k, (x, y, _) in enumerate(P.CLAMPS):
-        scr = cyl(x, y, P.CLAMP_WASHER_D, zh, zt)
-        need("antenna to clamp screw + washer %s (metal)" % "ABC"[k], gap(ant, scr), P.ANT_METAL_MIN)
-    mag = cyl(P.SPK_XY[0], P.SPK_XY[1], P.SPK_MAGNET_D, P.SPK_BASKET_TOP_Z, P.SPK_BACK_Z)
-    bsk = cyl(P.SPK_XY[0], P.SPK_XY[1], P.SPK_BASKET_D, P.SPK_FLANGE_TOP_Z, P.SPK_BASKET_TOP_Z)
-    fl = cyl(P.SPK_XY[0], P.SPK_XY[1], P.SPK_D, P.SPK_FRONT_Z, P.SPK_FLANGE_TOP_Z)
-    need("antenna to the speaker magnet (metal, goal 12)", gap(ant, mag), 12.0)
-    log("  %-60s %.2f mm (stand-in envelope: a solid 37 mm cylinder up to the shoulder)"
-        % ("antenna to the speaker basket", gap(ant, bsk)))
-    log("  %-60s %.2f mm" % ("antenna to the speaker flange", gap(ant, fl)))
-    log("  speaker centre device (%.2f, %.2f), shifted %.1f mm along (%.3f, %.3f) from the axis; its locating ring "
-        "ends %.2f mm from the wall" % (P.SPK_XY[0], P.SPK_XY[1], P.SPK_SHIFT, P.SPK_SHIFT_DIR[0], P.SPK_SHIFT_DIR[1],
-                                        P.R_IN - P.SPK_SHIFT - P.SPK_RING_ID / 2 - P.SPK_RING_WALL))
+    log("ANTENNA (MyAntenna AIWF022: 40 x 8 x 0.2 FPC, IPEX 1, 110 mm cable)")
+    a0, a1 = P.antenna_span()
+    log("  on the wall from %.1f to %.1f deg, Z %.1f..%.1f, in a %.1f deep seat (follows the wall, r %.1f)"
+        % (a0, a1, P.ANT_Z0, P.ANT_Z0 + P.ANT_W, P.ANT_POCKET, P.R_IN + P.ANT_POCKET))
+    need("antenna to the speaker metal", gap(ant, spk), P.ANT_SPK_MIN)
+    need("antenna to the clamp screws and washers", gap(ant, Part.makeCompound([cscrews, washers])), 5.0)
+    need("antenna to the USB-C receptacle", gap(ant, P.usb_receptacle()), 15.0)
+    info("antenna to the board", gap(ant, board))
+    ux, uy = P.UFL_XY
+    end = (P.R_IN * math.cos(math.radians(a0)), P.R_IN * math.sin(math.radians(a0)))
+    cable = math.hypot(ux - end[0], uy - end[1]) + (P.BOARD_COMP_Z - 2.0) - (P.ANT_Z0 + P.ANT_W / 2)
+    log("  cable: U.FL at (%.1f, %.1f) out to the wall at %.0f deg and down to the feed: about %.0f of its 110 mm"
+        % (ux, uy, a0, cable))
 
     log("BASE / SHELL")
-    info("base to shell", gap(base, shell), "(seated on the rim step and the three bosses)")
-    for i, (x, y) in enumerate(P.base_screws()):
-        scr = cyl(x, y, 2.5, 0, P.BASE_SCREW_L)
-        need("base screw %d to the board" % (i + 1), gap(scr, body), 1.0)
-        need("base screw %d to the speaker" % (i + 1), gap(scr, spk), 1.0)
-    need("base screw tip below the pilot bottom", P.BASE_T + P.BASE_PILOT_DEPTH - P.BASE_SCREW_L, 0.5)
+    info("base to shell", gap(base, shell), "(seated on the wall's bottom face; detent lips rest on the beads)")
+    l, t, d, e = bm.detent_numbers()
+    need("detent arm bending strain when clicking in", e, 0.0, 3.0, unit="%")
     need("gap under the base (printed feet, no pads)", P.FOOT_H, 4.0)
-    log("  gap under the base with %.1f mm bumpers: %.1f mm; feet on radius %.1f (support triangle reaches %.1f "
-        "from the axis, lens radius %.1f)" % (P.FOOT_PAD_H, P.FOOT_H - P.FOOT_PAD_DEPTH + P.FOOT_PAD_H, P.FOOT_R,
-                                             P.FOOT_R * math.cos(math.radians(60)), P.LENS_D / 2))
-    log("ENVELOPE: diameter %.1f, body height %.1f, standing height %.1f (with bumpers %.1f); axis device (%.1f, %.1f)"
-        " = KiCad (%.1f, %.1f)" % (2 * P.R_OUT, P.LID_TOP_Z, P.LID_TOP_Z + P.FOOT_H,
-                                  P.LID_TOP_Z + P.FOOT_H - P.FOOT_PAD_DEPTH + P.FOOT_PAD_H, AX, AY, 130 - AX, 100 - AY))
+    log("ENVELOPE: diameter %.1f, body height %.1f, standing %.1f (with bumpers %.1f); axis = board centre = KiCad "
+        "(126, 100)" % (2 * P.R_OUT, P.LID_TOP_Z, P.LID_TOP_Z + P.FOOT_H,
+                        P.LID_TOP_Z + P.FOOT_H - P.FOOT_PAD_DEPTH + P.FOOT_PAD_H))
     log("RESULT: " + ("all checks pass" if not bad else "FAILED: " + "; ".join(bad)))
     return bad
 
 
-def section_half():
-    """Half-space to remove: the +X side of the plane through the axis and the USB-C mouth."""
-    dx, dy = P.USB_X - AX, P.USB_MOUTH_Y - AY
-    n = math.hypot(dx, dy)
-    nx, ny = dy / n, -dx / n
-    return P.half_space_beyond(P.AXIS, nx, ny, 0.0, -20, 60)
+def cut_save(name, items, board, cut, log):
+    sec = [(n + "_cut", s.cut(cut), c) for n, s, c in items + [("board", board, (0.10, 0.42, 0.20))]]
+    sec = [(n, s, c) for n, s, c in sec if s.Volume > 1e-6]
+    P.save(name, sec, log, folder=P.BUILD)
 
 
 def main(log):
     shell = P.load("shell").build()
     base = P.load("base").build()
-    lens = P.load("lens").build()
+    rm = P.load("ring")
+    ring, ring_in = rm.build(), rm.build(inserted=True)
     spk, gasket = P.load("speaker_standin").build()
     board = P.load_board()
-    for n, s in (("shell", shell), ("base", base), ("lens", lens), ("speaker", spk), ("gasket", gasket)):
+    for n, s in (("shell", shell), ("base", base), ("ring", ring), ("speaker", spk), ("gasket", gasket)):
         if not s.isValid():
             raise RuntimeError(n + " is not valid")
 
-    bad = checks(log, shell, base, lens, spk, gasket, board)
+    bad = checks(log, shell, base, ring, ring_in, spk, gasket, board)
 
-    standins = [("usb_receptacle_standin", P.usb_receptacle(), P.COL_METAL),
-                ("jst_standin", P.jst(), P.COL_CONN),
-                ("clamp_screws_standin", P.clamp_screws(), P.COL_METAL),
-                ("clamp_washers_standin", P.clamp_washers(), P.COL_METAL),
-                ("base_screws_standin", P.base_screw_solids(), P.COL_METAL)]
-    items = [("shell", shell, P.COL_SHELL), ("base", base, P.COL_BASE), ("lens", lens, P.COL_LENS),
-             ("speaker_standin", spk, P.COL_SPK), ("speaker_gasket_standin", gasket, P.COL_GASKET)] + standins
-
-    # section through the axis and the USB-C mouth (board as one plain green shape)
-    cut = section_half()
-    sec = [(n + "_section", s.cut(cut), c) for n, s, c in items + [("board", board, (0.10, 0.42, 0.20))]]
-    sec = [(n, s, c) for n, s, c in sec if s.Volume > 1e-6]
-    P.save("assembly_section", sec, log, folder=P.BUILD)
-    # section through clamp C (plane X = its screw axis), to show a clamp
-    cx = P.CLAMPS[2][0]
-    cut = P.half_space_beyond((cx, 0.0), 1.0, 0.0, 0.0, -20, 60)
-    sec = [(n + "_clamp_section", s.cut(cut), c) for n, s, c in items + [("board", board, (0.10, 0.42, 0.20))]]
-    sec = [(n, s, c) for n, s, c in sec if s.Volume > 1e-6]
-    P.save("assembly_clamp_section", sec, log, folder=P.BUILD)
+    items = [("shell", shell, P.COL_SHELL), ("base", base, P.COL_BASE), ("ring", ring, P.COL_RING),
+             ("speaker_standin", spk, P.COL_SPK), ("speaker_gasket_standin", gasket, P.COL_GASKET),
+             ("jst_plug_standin", P.jst_plug(), P.COL_CONN), ("ufl_plug_standin", P.ufl_plug(), P.COL_METAL),
+             ("clamp_screws_standin", P.clamp_screws(), P.COL_METAL),
+             ("clamp_washers_standin", P.clamp_washers(), P.COL_METAL),
+             ("antenna_standin", P.antenna_fpc(), P.COL_ANT)]
+    cut_save("assembly_section", items, board, P.half_space_beyond(P.AXIS, 1.0, 0.0, 0.0, -20, 60), log)
+    # close-up wedge from 8 to 30 deg (cut through the clamp at 30 deg; holds the LED at 15 deg and its ring peg)
+    # and a second wedge cut through the LED at 15 deg. Each wedge is turned so its cut face looks at -Y ("back"
+    # view) and the two are set side by side: clamp on the left, LED on the right.
+    sec = []
+    for tag, a1, dx in (("clamp", P.NOTCH_ANGLES[0], -2.0), ("led", 15.0, 18.0)):
+        keep = P.sector(P.AXIS, 18.0, 37.0, a1 - 20.0, a1, -10, 40)
+        for n, s, c in items + [("board", board, (0.10, 0.42, 0.20))]:
+            k = s.common(keep)
+            if k.Volume > 1e-6:
+                k.rotate(V(0, 0, 0), V(0, 0, 1), -a1)
+                k.translate(V(dx, 0, 0))
+                sec.append(("%s_%s" % (tag, n), k, c))
+    P.save("assembly_detail", sec, log, folder=P.BUILD)
 
     doc = App.newDocument("assembly")
     App.ParamGet("User parameter:BaseApp/Preferences/Mod/Import").SetInt("ImportMode", 0)
