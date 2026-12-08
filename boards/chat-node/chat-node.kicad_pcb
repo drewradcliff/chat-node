@@ -21684,10 +21684,10 @@
 			)
 		)
 	)
-	(gr_text "chat-node r2"
+	(gr_text "chat-node"
 		(at 110 104.7 0)
 		(layer "F.SilkS")
-		(uuid "5d036b05-117c-4dc0-8caa-cba191fe9356")
+		(uuid "bb774603-3d5a-46d0-b3a1-7012dec4bdc6")
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -21695,10 +21695,10 @@
 			)
 		)
 	)
-	(gr_text "chat-node r2\nBACK: faces the lid"
+	(gr_text "chat-node\nBACK: faces the lid"
 		(at 126 86.5 0)
 		(layer "B.SilkS")
-		(uuid "dfac70d8-77be-4660-b254-ffa778fcea71")
+		(uuid "8de32e04-518d-4f9c-a432-278b2c102dcc")
 		(effects
 			(font
 				(size 0.9 0.9)
