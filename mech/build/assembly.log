@@ -1,4 +1,4 @@
-board body: X -32.00..32.00 Y -31.91..31.43 Z 25.29..26.80; module can Z 22.01..24.41; 8 LED bodies in their slots
+board body: X -32.00..32.00 Y -31.94..31.43 Z 25.29..26.80; module can Z 22.01..24.41; 8 LED bodies in their slots
 INTERFERENCE (every pair)
   shell vs base                                                        common volume 0.0000 mm3  ok
   shell vs LED ring                                                    common volume 0.0000 mm3  ok
@@ -45,7 +45,7 @@ INTERFERENCE (every pair)
   clamp screws vs shell, outside the thread they form                  common volume 0.0000 mm3  ok
   LED ring at its drop-in angle vs shell (before the twist)            common volume 0.0000 mm3  ok
 BOARD AND LID
-  board edge to the shell below the lid (the board drops in from below) 0.66 mm (need 0.20)  ok
+  board edge to the shell below the lid (the board drops in from below) 0.20 mm (need 0.20)  ok
   board back to the lid underside                                      0.00 mm  (touching: the whole lid is the board's land)
   lid within 0.15 of the board over all three touch pads               100.00 % (need 99.90)  ok
   lid thickness over the touch pads (max)                              2.50 mm (need 0.00..2.70)  ok
@@ -60,17 +60,20 @@ BOARD CLAMPS (M2 x 4 thread-forming pan head + 6 x 0.5 washer, from below, at th
   screw tip below the pilot bottom                                     0.10 mm (need 0.10)  ok
   wall left behind the washer grooves                                  1.00 mm (need 1.00)  ok
   pilot hole to the LED ring groove (radial wall)                      0.85 mm (need 0.80)  ok
-  clamp at  30 deg: screw at device (27.28, 15.75) = KiCad (98.72, 84.25); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+  clamp at  30 deg: screw at device (27.28, 15.75) = KiCad (98.72, 84.25); washer bears 1.00 mm beyond the notch edge (notch r 2.0), on 8.7 mm2 of board
+      boss to the notch edge, measured on the board STEP (nominal 0.20) 0.20 mm (need 0.15)  ok
       washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
       washer to the nearest component-side pad (C17)                   3.65 mm (need 0.50)  ok
       washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok
       washer and driver path straight up from below (vs shell)         common volume 0.0000 mm3  ok
-  clamp at 150 deg: screw at device (-27.28, 15.75) = KiCad (153.28, 84.25); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+  clamp at 150 deg: screw at device (-27.28, 15.75) = KiCad (153.28, 84.25); washer bears 1.00 mm beyond the notch edge (notch r 2.0), on 8.7 mm2 of board
+      boss to the notch edge, measured on the board STEP (nominal 0.20) 0.20 mm (need 0.15)  ok
       washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
       washer to the nearest component-side pad (C25)                   3.65 mm (need 0.50)  ok
       washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok
       washer and driver path straight up from below (vs shell)         common volume 0.0000 mm3  ok
-  clamp at 270 deg: screw at device (-0.00, -31.50) = KiCad (126.00, 131.50); washer bears 0.50 mm beyond the notch edge (1.00 with a notch of r 2.0), on 4.7 mm2 of board
+  clamp at 270 deg: screw at device (-0.00, -31.50) = KiCad (126.00, 131.50); washer bears 1.00 mm beyond the notch edge (notch r 2.0), on 8.7 mm2 of board
+      boss to the notch edge, measured on the board STEP (nominal 0.20) 0.20 mm (need 0.15)  ok
       washer + head to the board parts (STEP)                          3.76 mm (need 0.50)  ok
       washer to the nearest component-side pad (C21)                   3.65 mm (need 0.50)  ok
       washer to its boss face (it bears on the board)                  0.10 mm (need 0.09)  ok

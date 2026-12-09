@@ -43,7 +43,7 @@ def inner_features():
     # clamp bosses through the notches, webbed to the wall
     for a, (x, y) in zip(P.NOTCH_ANGLES, P.notches()):
         f.append(cyl(x, y, P.CLAMP_BOSS_D, P.clamp_boss_z(), P.CEIL_Z + 0.5))
-        f.append(P.radial_box(P.AXIS, a, P.NOTCH_R, P.R_IN + 1.0, P.CLAMP_BOSS_D, P.clamp_boss_z(), P.CEIL_Z + 0.5))
+        f.append(P.radial_box(P.AXIS, a, P.NOTCH_R, P.R_IN + 1.0, P.CLAMP_WEB_W, P.clamp_boss_z(), P.CEIL_Z + 0.5))
     # beads for the base detents
     for a in P.DETENT_ANGLES:
         f.append(detent_bead(a))

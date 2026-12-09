@@ -44,7 +44,7 @@ LID_TOP_Z = CEIL_Z + LID_T          # 29.3
 BOARD_STEP = os.path.join(MECH, "board.step")   # kicad-cli --user-origin 126x100mm: back face Z = 0, parts at +Z
 BOARD_R = 32.0
 BOARD_FLAT_Y, BOARD_FLAT_X = 31.433, 6.0        # flat at the back for J1
-NOTCH_R, NOTCH_RAD = 31.5, 2.5                  # three rim notches
+NOTCH_R, NOTCH_RAD = 31.5, 2.0                  # three rim notches (radius as on the board)
 NOTCH_ANGLES = (30.0, 150.0, 270.0)
 LED_R = 28.0
 LED_ANGLES = (15.0, 45.0, 72.0, 108.0, 135.0, 165.0, 195.0, 225.0, 255.0, 285.0, 315.0, 345.0)
@@ -94,7 +94,8 @@ USB_OPEN_CHAMFER = 0.4
 USB_PLUG_W, USB_PLUG_H, USB_PLUG_R = 12.35, 6.5, 1.5
 
 # ───────────────────────── board clamps at the notches ─────────────────────────
-CLAMP_BOSS_D = 3.6                  # boss through each notch (fits a notch of r 2.0 too)
+CLAMP_BOSS_D = 3.6                  # boss through each notch (0.2 radial clearance in a notch of r 2.0)
+CLAMP_WEB_W = 3.0                   # rib from each boss to the wall: narrower than the boss, to clear the notch mouth
 CLAMP_PILOT_D = 1.7                 # M2 thread-forming
 CLAMP_FACE_GAP = 0.1                # boss face above the component side: the washer bears on the board
 CLAMP_SKIN = 0.5                    # lid over the pilot

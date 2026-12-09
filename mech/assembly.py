@@ -125,8 +125,11 @@ def checks(log, shell, base, ring, ring_in, spk, gasket, board):
         reach = w.fuse(cyl(x, y, P.CLAMP_HEAD_D, zh, zw))
         area = common_vol(cyl(x, y, P.CLAMP_WASHER_D, zb - 1.0, zb - 0.5), body) / 0.5
         log("  clamp at %3.0f deg: screw at device (%.2f, %.2f) = KiCad (%.2f, %.2f); washer bears %.2f mm beyond the "
-            "notch edge (%.2f with a notch of r 2.0), on %.1f mm2 of board"
-            % (a, x, y, 126 - x, 100 - y, P.CLAMP_WASHER_D / 2 - P.NOTCH_RAD, P.CLAMP_WASHER_D / 2 - 2.0, area))
+            "notch edge (notch r %.1f), on %.1f mm2 of board"
+            % (a, x, y, 126 - x, 100 - y, P.CLAMP_WASHER_D / 2 - P.NOTCH_RAD, P.NOTCH_RAD, area))
+        boss = cyl(x, y, P.CLAMP_BOSS_D, zb - 1.0, zb - 0.5)
+        need("    boss to the notch edge, measured on the board STEP (nominal %.2f)"
+             % (P.NOTCH_RAD - P.CLAMP_BOSS_D / 2), gap(boss, body), 0.15)
         need("    washer + head to the board parts (STEP)", gap(reach, comps), 0.5)
         dp, refp = min(((max(math.hypot(px - x, py - y) - h, 0) - P.CLAMP_WASHER_D / 2), r) for r, px, py, h in pl)
         need("    washer to the nearest component-side pad (%s)" % refp, dp, 0.5)

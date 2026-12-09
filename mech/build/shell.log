@@ -2,5 +2,5 @@ shell valid: True solids: 1 volume cm3: 23.40
 outer diameter 71.6, body height 29.3; lid 2.5 (2.1 under the markings); ring groove 26.2..29.8, floor 1.0 under it
 clamp bosses: face Z 25.30, pilot 1.7 to Z 28.80 (3.50 deep), 0.5 of lid over it; washer grooves leave 1.00 of wall
 exported /Users/drewradcliff/repos/chat-node/mech/shell.step (coloured, GUI)
-fab: {"volume_cm3": 23.399, "area_cm2": 206.42, "size_x_mm": 71.6, "size_y_mm": 71.6, "size_z_mm": 29.3}
+fab: {"volume_cm3": 23.397, "area_cm2": 206.45, "size_x_mm": 71.6, "size_y_mm": 71.6, "size_z_mm": 29.3}
 OK
