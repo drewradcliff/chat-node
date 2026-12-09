@@ -1,6 +1,6 @@
 # chat-node ASSEMBLY: shell, base, LED ring, speaker stand-in, board (board.step), antenna and screws in the
 # device frame, plus the fit check (build/assembly.log). Stand-ins (names ending _standin) cover what the board
-# STEP lacks or what is bought: the JST and U.FL plugs, clamp screws and washers, the FPC antenna. Not a part to order.
+# STEP lacks or what is off-the-shelf: the JST and U.FL plugs, clamp screws and washers, the FPC antenna. Not a part to order.
 # Also writes build/assembly_section.step (cut through the axis and the USB-C mouth) and
 # build/assembly_detail.step (close-up wedge through the clamp notch at 30 deg and the LED at 15 deg) for the renders.
 import os, sys, math, re

@@ -1,4 +1,4 @@
-# STAND-IN for the bought speaker Same Sky CMS-4017-34SP and its foam gasket ring. NOT a part to order
+# STAND-IN for the off-the-shelf speaker Same Sky CMS-4017-34SP and its foam gasket ring. NOT a part to order
 # or print: it only shows the envelope for fit checks. Firing DOWN onto the base plate, in the device frame.
 # All dimensions are named parameters in params.py.
 import os, sys, math
