@@ -13,8 +13,9 @@ household integrations, device authentication and sessions.
 The wire protocol (version 2) is in [PROTOCOL.md](PROTOCOL.md). A bring-up
 gateway stub (echo / tone, no AI) is in [`../gateway`](../gateway).
 
-> Status: written against ESP-IDF v5.3 and esp-sr 2.6.2 APIs but **never
-> compiled or run on hardware**. Expect fixes at the first build. The two
+> Status: compiles cleanly with ESP-IDF v5.3.6 and esp-sr 2.6.2 (first build
+> 2026-12-09, no warnings in the project's own code; versions pinned in
+> `dependencies.lock`) but has **never run on hardware**. The two
 > microphones, the three touch pads, the LED ring and its current cap, the
 > echo canceller with its software reference, the wake word and the
 > conversation flow are all untested; the numbers below (thresholds, delays,
@@ -568,8 +569,9 @@ uplink queue: under 2 MB of 8 MB. Internal RAM is the tighter one (AFE
 
 ## Unverified
 
-ESP-IDF and esp-sr are not installed on the machine this was written on and
-nothing has been compiled. What was checked, and how:
+The firmware was written without ESP-IDF or esp-sr installed, then compiled
+once (ESP-IDF v5.3.6, 2026-12-09): it builds, which proves the API names and
+types only. Nothing has run on a board. What was checked before that, and how:
 
 - **Checked against source:** the esp-sr 2.6.2 public headers (AFE config
   fields, `afe_config_init`, `esp_afe_handle_from_config`, the

@@ -10,7 +10,7 @@ gateway streams back. No speech recognition, no AI assistant and no third-party 
 | `boards/chat-node/` | KiCad project of the round main board (schematic, layout, project library with its own 3D models); `scripts/` holds the export script and the retired generator |
 | `mfg/chat-node/` | Generated manufacturing set: Gerbers, drill, BOM, placement, schematic PDF, check reports. Never edit by hand |
 | `mech/` | 3D-printed enclosure: FreeCAD scripts, STEP files, renders, fit-check log (`build/assembly.log`) |
-| `firmware/` | ESP-IDF firmware and the wire protocol (`PROTOCOL.md`). Not yet compiled or run on hardware |
+| `firmware/` | ESP-IDF firmware and the wire protocol (`PROTOCOL.md`). Compiles; not yet run on hardware |
 | `gateway/` | Small Python bring-up server. Not the real gateway, no AI |
 
 ## How it is used
@@ -124,11 +124,12 @@ at the front left. Only BOOT is labelled on the board.
   through 1.5 mm of resin may show as dots), the ring's twist-lock, the base's click-on and pull-off force,
   how the clamp screws hold, lid flatness over the touch pads, and light leaking from the ring groove into
   the microphone ports.
-- The enclosure fit check was run with 2.5 mm clamp notches; the board now has 2.0 mm notches (more washer
-  bearing). The bosses are 3.6 mm, so they fit, but the check has not been re-run.
+- The clamp bosses (3.6 mm) sit in the board's 2.0 mm-radius notches with 0.2 mm of clearance all round. That
+  passes the fit check but is the tightest fit in the enclosure: try it on the test print before ordering.
 - Untested until a real unit exists: touch through 2.1 to 2.5 mm of nylon (the left microphone's data line and
   a 3.3 V trace pass under the volume pads on the other layer), Wi-Fi with the antenna on the curved wall,
   and whether talking over the assistant works without tripping on its own voice.
 - The fab's assembly preview: confirm part rotations, above all the module, regulator, amplifier, USB socket,
   the twelve LEDs (reverse mount) and both microphones.
-- The firmware has not been built. `firmware/README.md` lists what is unverified and what to measure first.
+- The firmware compiles (ESP-IDF v5.3.6) but has never run on a board. `firmware/README.md` lists what is
+  unverified and what to measure first.
