@@ -3728,19 +3728,6 @@
 				)
 			)
 		)
-		(property "MPN" "MMICT3902-00-012"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d382fee4-96ea-41cf-9b86-c10f384ad962")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "Manufacturer" "Knowles (Syntiant)"
 			(at 0 0 90)
 			(unlocked yes)
@@ -3767,49 +3754,12 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK InvenSense"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6b9274a8-b6cb-4b04-94b5-eb685bec23ff")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C497724"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6a33b390-6200-4698-b0aa-a6f627b419f1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e64f7499-5f92-4a9c-9d13-8d0ffc587694")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3362510a-6b40-4f17-855e-d3e39a114f3c")
 			(effects
 				(font
 					(size 1 1)
@@ -12634,19 +12584,6 @@
 				)
 			)
 		)
-		(property "MPN" "MMICT3902-00-012"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "18808fbe-6fe5-4ba9-bfb7-184f5e6d2bdd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "Manufacturer" "Knowles (Syntiant)"
 			(at 0 0 270)
 			(unlocked yes)
@@ -12673,49 +12610,12 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK InvenSense"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "699b50d6-d190-40ed-9f54-76cdd1a78a0f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C497724"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3f678fd1-eca6-4291-bf95-2967c50df8de")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ceee52f-bbe2-4176-b6da-318bcb7d908c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9ea97901-dd2d-43d7-9bac-aa0cc503cde3")
 			(effects
 				(font
 					(size 1 1)
