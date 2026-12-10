@@ -1875,7 +1875,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1889,7 +1889,7 @@
 		(path "/a57052d1-def4-498f-9a1b-82b48c325a69")
 		(sheetname "/")
 		(sheetfile "chat-node.kicad_sch")
-		(attr smd exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -9743,7 +9743,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "672da6cb-e8da-4418-92ad-f979d30ab82d")
+			(uuid "dd7924c1-3971-4d65-8f6f-82cd921cf889")
 			(effects
 				(font
 					(size 1 1)
@@ -9755,7 +9755,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e67caa42-79a6-4811-ae52-24bd73287623")
+			(uuid "9c653e7e-a6b9-4773-adbd-b883061d4c8f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9767,7 +9767,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "de9c5cd0-584a-480b-b48c-739ec12470f0")
+			(uuid "ff070236-5f56-4f90-9115-5d2be0eee3a0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9779,7 +9779,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "9c4c42a6-e36a-4344-9dd5-91ada6809a7a")
+			(uuid "e3c1c57a-b857-49e4-abed-e52186d6fba4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9791,7 +9791,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "b13cd985-7bf9-450e-a7f4-7970d985a5da")
+			(uuid "0dee17b4-86ce-4e2b-a56c-bb521b6ea76d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9803,7 +9803,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "f9e62454-51c7-437a-9c9b-ce7f38c549a5")
+			(uuid "b9da6a5a-5a1c-4f31-ae06-d7c5df6656ab")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9821,7 +9821,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd dnp)
+		(attr smd exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.153641 -0.38)
@@ -12482,7 +12482,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12496,7 +12496,7 @@
 		(path "/bf0d4e23-bf44-42ce-a21e-e6f2a3c426e2")
 		(sheetname "/")
 		(sheetfile "chat-node.kicad_sch")
-		(attr smd exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -14974,7 +14974,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fiducial Marker"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14988,7 +14988,7 @@
 		(path "/9ce437cd-f11a-45cf-afcf-54510e55afff")
 		(sheetname "/")
 		(sheetfile "chat-node.kicad_sch")
-		(attr smd exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
