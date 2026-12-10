@@ -129,11 +129,15 @@ SPK_RING_WALL = 1.3
 SPK_RING_TOP_Z = BASE_T + 2.0
 SPK_RECESS = 0.6
 GRILLE_HOLE_D, GRILLE_PITCH, GRILLE_RINGS = 2.8, 4.0, 4
-SNAP_ANGLES = (90.0, 210.0, 330.0)  # speaker snap arms (post angle, arm counter-clockwise), clear of the tabs
-SNAP_POST_A, SNAP_ARM_A, SNAP_LIP_A = 6.0, 28.0, 5.0
-SNAP_ARM_T = 1.2
-SNAP_TOP_Z = SPK_FLANGE_TOP_Z + 1.7
-SNAP_LIP_IN, SNAP_LIP_LAND = 0.5, 0.4
+# speaker held by three screws with washers (the board clamp hardware: M2 x 4 thread-forming + 6 x 0.5 washer) in
+# posts on the locating ring; each washer laps the flange. (Replaces three snap arms, which were thin and needed
+# supports on an FDM test print.)
+SPK_SCREW_ANGLES = (75.0, 180.0, 270.0)     # about the speaker centre: clear of the solder tabs at 37 deg and
+                                            # away from the antenna on the wall (295..365 deg)
+SPK_SCREW_R = 22.0                  # post centre from the speaker centre: washer laps the flange by 1.0
+SPK_POST_D = 5.0                    # post, cut by the locating bore on its inner side
+SPK_POST_GAP = 0.1                  # post top below the flange top: the washer bears on the flange first
+SPK_PILOT_SKIN = 0.9                # base plate left under the pilot hole
 
 # ───────────────────────── base: seat, snap-on detents, tongues in the clamp grooves ─────────────────────────
 LIP_T = 1.2
@@ -364,6 +368,31 @@ def clamp_screw_z():
     """(washer bottom, head bottom, screw tip) Z of a clamp screw."""
     zw = BOARD_COMP_Z - CLAMP_WASHER_T
     return zw, zw - CLAMP_HEAD_H, zw + CLAMP_SCREW_L
+
+
+def spk_screw_xy():
+    return [(SPK_XY[0] + SPK_SCREW_R * math.cos(math.radians(a)), SPK_XY[1] + SPK_SCREW_R * math.sin(math.radians(a)))
+            for a in SPK_SCREW_ANGLES]
+
+
+def spk_screw_z():
+    """(washer bottom, washer top = head bottom, head top, screw tip) Z of a speaker screw, washer on the flange."""
+    zw = SPK_FLANGE_TOP_Z
+    return zw, zw + CLAMP_WASHER_T, zw + CLAMP_WASHER_T + CLAMP_HEAD_H, zw + CLAMP_WASHER_T - CLAMP_SCREW_L
+
+
+def spk_post_top_z():
+    return SPK_FLANGE_TOP_Z - SPK_POST_GAP
+
+
+def spk_washers():
+    z0, z1, _, _ = spk_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_WASHER_D, z0, z1) for x, y in spk_screw_xy()])
+
+
+def spk_screws():
+    _, z1, zh, zt = spk_screw_z()
+    return Part.makeCompound([cyl(x, y, CLAMP_HEAD_D, z1, zh).fuse(cyl(x, y, 2.0, zt, z1)) for x, y in spk_screw_xy()])
 
 
 def clamp_boss_z():

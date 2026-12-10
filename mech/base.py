@@ -1,6 +1,6 @@
 # chat-node BASE plate: closes the shell from below and clicks in with four detent arms over beads on the
-# wall (pull to remove), carries the speaker (cone down) in a locating ring with three snap arms, fires it
-# through a grille, and stands on three printed feet (MJF PA12, black). Three tongues rise into the clamp
+# wall (pull to remove), carries the speaker (cone down) in a locating ring, held by three screws with washers
+# in posts on that ring, fires it through a grille, and stands on three printed feet (MJF PA12, black). Three tongues rise into the clamp
 # washer grooves of the wall: they key the base and close the grooves.
 # All dimensions are named parameters in params.py (device frame: mm, Z up, front faces -Y).
 import os, sys, math
@@ -13,17 +13,14 @@ import Part
 C = P.SPK_XY
 
 
-def snap_arm(a):
-    """Speaker snap: post at angle a, tangential arm counter-clockwise, lip at the free end over the flange."""
-    r_in = P.SPK_RING_ID / 2
-    zt, zl = P.SNAP_TOP_Z, P.SPK_FLANGE_TOP_Z
-    post = sector(C, r_in, r_in + 2 * P.SNAP_ARM_T, a - P.SNAP_POST_A, a, P.BASE_T - 0.1, zt)
-    arm = sector(C, r_in, r_in + P.SNAP_ARM_T, a - 0.5, a + P.SNAP_ARM_A, zl, zt)
-    lip_r0 = P.SPK_D / 2 - P.SNAP_LIP_IN
-    lip = sector(C, lip_r0, r_in + 0.01, a + P.SNAP_ARM_A - P.SNAP_LIP_A, a + P.SNAP_ARM_A, zl, zt)
-    z0 = zl + P.SNAP_LIP_LAND
-    lip = lip.cut(cone(C[0], C[1], 2 * lip_r0, z0, 2 * (lip_r0 + (zt + 0.5 - z0)), zt + 0.5))
-    return post.fuse(arm).fuse(lip)
+def screw_post(x, y):
+    """Post for a speaker screw: a stub on the locating ring, open to the bore on its inner side."""
+    post = cyl(x, y, P.SPK_POST_D, P.BASE_T - 0.1, P.spk_post_top_z())
+    return post.cut(cyl(C[0], C[1], P.SPK_RING_ID, 0, 10))
+
+
+def pilot_bottom_z():
+    return P.SPK_PILOT_SKIN
 
 
 def detent_arm(a):
@@ -49,15 +46,14 @@ def build():
     b = b.cut(cyl(C[0], C[1], P.SPK_OPEN_D, P.BASE_T - P.SPK_RECESS, P.BASE_T + 1))
     for x, y in P.grille_holes():
         b = b.cut(cyl(x, y, P.GRILLE_HOLE_D, -1, P.BASE_T + 1))
-    # speaker locating ring, broken where the snap arms flex
-    r_in = P.SPK_RING_ID / 2
+    # speaker locating ring with three screw posts
     ring = cyl(C[0], C[1], P.SPK_RING_ID + 2 * P.SPK_RING_WALL, P.BASE_T - 0.1, P.SPK_RING_TOP_Z)
     ring = ring.cut(cyl(C[0], C[1], P.SPK_RING_ID, 0, 10))
-    for a in P.SNAP_ANGLES:
-        ring = ring.cut(sector(C, r_in - 1, r_in + 5, a, a + P.SNAP_ARM_A + 3, 0, 10))
     b = b.fuse(ring)
-    for a in P.SNAP_ANGLES:
-        b = b.fuse(snap_arm(a))
+    for x, y in P.spk_screw_xy():
+        b = b.fuse(screw_post(x, y))
+    for x, y in P.spk_screw_xy():
+        b = b.cut(cyl(x, y, P.CLAMP_PILOT_D, pilot_bottom_z(), 10))
     for a in P.DETENT_ANGLES:
         b = b.fuse(detent_arm(a))
     for x, y in P.notches():
@@ -92,6 +88,8 @@ def main(log):
     log("grille: %d holes of %.1f, open area %.0f mm2" % (n, P.GRILLE_HOLE_D, a))
     l, t, d, e = detent_numbers()
     log("detent arms: length %.1f, thickness %.1f, deflection %.2f -> strain %.1f %%" % (l, t, d, e))
+    log("speaker screw posts: %d of %.1f at r %.1f from the speaker centre, top Z %.2f, pilot %.1f from Z %.2f"
+        % (len(P.SPK_SCREW_ANGLES), P.SPK_POST_D, P.SPK_SCREW_R, P.spk_post_top_z(), P.CLAMP_PILOT_D, pilot_bottom_z()))
     P.save("base", [("base", s, P.COL_BASE)], log)
     P.write_fab("base", "Base plate", s, {"process": "mjf", "material": "pa12", "color": "black"}, log)
 

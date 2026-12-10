@@ -8,6 +8,8 @@ INTERFERENCE (every pair)
   shell vs speaker gasket                                              common volume 0.0000 mm3  ok
   shell vs clamp washers                                               common volume 0.0000 mm3  ok
   shell vs antenna FPC                                                 common volume 0.0000 mm3  ok
+  shell vs speaker washers                                             common volume 0.0000 mm3  ok
+  shell vs speaker screws                                              common volume 0.0000 mm3  ok
   base vs LED ring                                                     common volume 0.0000 mm3  ok
   base vs board (STEP)                                                 common volume 0.0000 mm3  ok
   base vs stand-ins (JST plug, U.FL plug, USB legs)                    common volume 0.0000 mm3  ok
@@ -16,6 +18,7 @@ INTERFERENCE (every pair)
   base vs clamp washers                                                common volume 0.0000 mm3  ok
   base vs clamp screws                                                 common volume 0.0000 mm3  ok
   base vs antenna FPC                                                  common volume 0.0000 mm3  ok
+  base vs speaker washers                                              common volume 0.0000 mm3  ok
   LED ring vs board (STEP)                                             common volume 0.0000 mm3  ok
   LED ring vs stand-ins (JST plug, U.FL plug, USB legs)                common volume 0.0000 mm3  ok
   LED ring vs speaker                                                  common volume 0.0000 mm3  ok
@@ -23,26 +26,43 @@ INTERFERENCE (every pair)
   LED ring vs clamp washers                                            common volume 0.0000 mm3  ok
   LED ring vs clamp screws                                             common volume 0.0000 mm3  ok
   LED ring vs antenna FPC                                              common volume 0.0000 mm3  ok
+  LED ring vs speaker washers                                          common volume 0.0000 mm3  ok
+  LED ring vs speaker screws                                           common volume 0.0000 mm3  ok
   board (STEP) vs speaker                                              common volume 0.0000 mm3  ok
   board (STEP) vs speaker gasket                                       common volume 0.0000 mm3  ok
   board (STEP) vs clamp washers                                        common volume 0.0000 mm3  ok
   board (STEP) vs clamp screws                                         common volume 0.0000 mm3  ok
   board (STEP) vs antenna FPC                                          common volume 0.0000 mm3  ok
+  board (STEP) vs speaker washers                                      common volume 0.0000 mm3  ok
+  board (STEP) vs speaker screws                                       common volume 0.0000 mm3  ok
   stand-ins (JST plug, U.FL plug, USB legs) vs speaker                 common volume 0.0000 mm3  ok
   stand-ins (JST plug, U.FL plug, USB legs) vs speaker gasket          common volume 0.0000 mm3  ok
   stand-ins (JST plug, U.FL plug, USB legs) vs clamp washers           common volume 0.0000 mm3  ok
   stand-ins (JST plug, U.FL plug, USB legs) vs clamp screws            common volume 0.0000 mm3  ok
   stand-ins (JST plug, U.FL plug, USB legs) vs antenna FPC             common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs speaker washers         common volume 0.0000 mm3  ok
+  stand-ins (JST plug, U.FL plug, USB legs) vs speaker screws          common volume 0.0000 mm3  ok
   speaker vs speaker gasket                                            common volume 0.0000 mm3  ok
   speaker vs clamp washers                                             common volume 0.0000 mm3  ok
   speaker vs clamp screws                                              common volume 0.0000 mm3  ok
   speaker vs antenna FPC                                               common volume 0.0000 mm3  ok
+  speaker vs speaker washers                                           common volume 0.0000 mm3  ok
+  speaker vs speaker screws                                            common volume 0.0000 mm3  ok
   speaker gasket vs clamp washers                                      common volume 0.0000 mm3  ok
   speaker gasket vs clamp screws                                       common volume 0.0000 mm3  ok
   speaker gasket vs antenna FPC                                        common volume 0.0000 mm3  ok
+  speaker gasket vs speaker washers                                    common volume 0.0000 mm3  ok
+  speaker gasket vs speaker screws                                     common volume 0.0000 mm3  ok
   clamp washers vs antenna FPC                                         common volume 0.0000 mm3  ok
+  clamp washers vs speaker washers                                     common volume 0.0000 mm3  ok
+  clamp washers vs speaker screws                                      common volume 0.0000 mm3  ok
   clamp screws vs antenna FPC                                          common volume 0.0000 mm3  ok
+  clamp screws vs speaker washers                                      common volume 0.0000 mm3  ok
+  clamp screws vs speaker screws                                       common volume 0.0000 mm3  ok
+  antenna FPC vs speaker washers                                       common volume 0.0000 mm3  ok
+  antenna FPC vs speaker screws                                        common volume 0.0000 mm3  ok
   clamp screws vs shell, outside the thread they form                  common volume 0.0000 mm3  ok
+  speaker screws vs base, outside the thread they form                 common volume 0.0000 mm3  ok
   LED ring at its drop-in angle vs shell (before the twist)            common volume 0.0000 mm3  ok
 BOARD AND LID
   board edge to the shell below the lid (the board drops in from below) 0.20 mm (need 0.20)  ok
@@ -102,7 +122,19 @@ SPEAKER (centre at device (-0.78, -0.62): 1.0 mm off the axis, away from the JST
   all board parts (STEP) to the speaker                                1.66 mm (need 1.00)  ok
   speaker to shell                                                     6.50 mm (need 1.00)  ok
   speaker rim to the locating ring (radial, nominal)                   0.30 mm (need 0.15)  ok
-  snap-arm lips to the flange top                                      0.00 mm  (gasket 1.0 -> 0.8)
+  held by 3 x M2 x 4 thread-forming screws + 6 x 0.5 washers (the board clamp hardware) in posts on the locating ring
+  washer lap over the flange (nominal)                                 1.00 mm (need 0.80)  ok
+  washer lap, smallest flange pushed fully away from the screw         0.55 mm (need 0.50)  ok
+  washer to the speaker basket above the flange (radial)               0.50 mm (need 0.30)  ok
+  screw shank to the largest flange (radial)                           0.85 mm (need 0.50)  ok
+  thread engagement in the post and base (post top 4.40 - tip 1.00)    3.40 mm (need 3.00)  ok
+  screw tip above the pilot bottom                                     0.10 mm (need 0.10)  ok
+  base left under the pilot                                            0.90 mm (need 0.80)  ok
+  pilot wall to the locating bore                                      0.85 mm (need 0.80)  ok
+  washer to its post (it bears on the flange; gasket 1.0 -> 0.8)       0.10 mm (need 0.09)  ok
+  screw heads to the board parts and plugs                             11.45 mm (need 2.00)  ok
+  screws and washers to the shell                                      7.21 mm (need 1.00)  ok
+  screws and washers to the antenna                                    14.54 mm (need 5.00)  ok
   grille open area (old lid grille 381.8)                              381.77 mm2 (need 381.70)  ok
 ANTENNA (MyAntenna AIWF022: 40 x 8 x 0.2 FPC, IPEX 1, 110 mm cable)
   on the wall from 295.4 to 364.6 deg, Z 10.0..18.0, in a 0.3 deep seat (follows the wall, r 33.3)

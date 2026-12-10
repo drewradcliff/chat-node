@@ -74,14 +74,16 @@ def checks(log, shell, base, ring, ring_in, spk, gasket, board):
     zb = P.BOARD_BACK_Z
     jst, ufl, legs = P.jst_plug(), P.ufl_plug(), P.usb_legs()
     washers, cscrews, ant = P.clamp_washers(), P.clamp_screws(), P.antenna_fpc()
+    swashers, sscrews = P.spk_washers(), P.spk_screws()
     extras = Part.makeCompound([jst, ufl, legs])
     SI = "stand-ins (JST plug, U.FL plug, USB legs)"
 
     log("INTERFERENCE (every pair)")
     named = [("shell", shell), ("base", base), ("LED ring", ring), ("board (STEP)", board), (SI, extras),
              ("speaker", spk), ("speaker gasket", gasket), ("clamp washers", washers), ("clamp screws", cscrews),
-             ("antenna FPC", ant)]
-    skip = [{"board (STEP)", SI}, {"clamp washers", "clamp screws"}, {"clamp screws", "shell"}]
+             ("antenna FPC", ant), ("speaker washers", swashers), ("speaker screws", sscrews)]
+    skip = [{"board (STEP)", SI}, {"clamp washers", "clamp screws"}, {"clamp screws", "shell"},
+            {"speaker washers", "speaker screws"}, {"speaker screws", "base"}]
     for i in range(len(named)):
         for j in range(i + 1, len(named)):
             (na, a), (nb, b) = named[i], named[j]
@@ -90,6 +92,8 @@ def checks(log, shell, base, ring, ring_in, spk, gasket, board):
             chk("%s vs %s" % (na, nb), common_vol(a, b))
     threads = Part.makeCompound([cyl(x, y, 2.01, 0, P.LID_TOP_Z - P.CLAMP_SKIN) for x, y in P.notches()])
     chk("clamp screws vs shell, outside the thread they form", common_vol(cscrews, shell.cut(threads)))
+    sthreads = Part.makeCompound([cyl(x, y, 2.01, 0, 10) for x, y in P.spk_screw_xy()])
+    chk("speaker screws vs base, outside the thread they form", common_vol(sscrews, base.cut(sthreads)))
     chk("LED ring at its drop-in angle vs shell (before the twist)", common_vol(ring_in, shell))
 
     log("BOARD AND LID")
@@ -170,7 +174,24 @@ def checks(log, shell, base, ring, ring_in, spk, gasket, board):
     need("all board parts (STEP) to the speaker", gap(comps, spk), 1.0)
     need("speaker to shell", gap(spk, shell), 1.0)
     need("speaker rim to the locating ring (radial, nominal)", (P.SPK_RING_ID - P.SPK_D) / 2, 0.15)
-    info("snap-arm lips to the flange top", gap(spk, base), "(gasket %.1f -> %.1f)" % (P.SPK_GASKET_T, P.SPK_GASKET_C))
+    log("  held by %d x M2 x %.0f thread-forming screws + %.0f x %.1f washers (the board clamp hardware) in posts on the "
+        "locating ring" % (len(P.SPK_SCREW_ANGLES), P.CLAMP_SCREW_L, P.CLAMP_WASHER_D, P.CLAMP_WASHER_T))
+    z0, z1, zh, zt = P.spk_screw_z()
+    lap = P.CLAMP_WASHER_D / 2 - (P.SPK_SCREW_R - P.SPK_D / 2)
+    need("washer lap over the flange (nominal)", lap, 0.8)
+    need("washer lap, smallest flange pushed fully away from the screw", lap - (P.SPK_RING_ID - P.SPK_D) / 2 - P.SPK_D_TOL / 2, 0.5)
+    need("washer to the speaker basket above the flange (radial)", P.SPK_SCREW_R - P.CLAMP_WASHER_D / 2 - P.SPK_BASKET_D / 2, 0.3)
+    need("screw shank to the largest flange (radial)", P.SPK_SCREW_R - 1.0 - (P.SPK_D + P.SPK_D_TOL) / 2, 0.5)
+    need("thread engagement in the post and base (post top %.2f - tip %.2f)" % (P.spk_post_top_z(), zt),
+         P.spk_post_top_z() - zt, 3.0)
+    need("screw tip above the pilot bottom", zt - P.SPK_PILOT_SKIN, 0.1)
+    need("base left under the pilot", P.SPK_PILOT_SKIN, 0.8)
+    need("pilot wall to the locating bore", P.SPK_SCREW_R - P.CLAMP_PILOT_D / 2 - P.SPK_RING_ID / 2, 0.8)
+    need("washer to its post (it bears on the flange; gasket %.1f -> %.1f)" % (P.SPK_GASKET_T, P.SPK_GASKET_C),
+         gap(swashers, base), P.SPK_POST_GAP - 0.01)
+    need("screw heads to the board parts and plugs", gap(sscrews, Part.makeCompound([comps, jst, ufl])), 2.0)
+    need("screws and washers to the shell", gap(Part.makeCompound([sscrews, swashers]), shell), 1.0)
+    need("screws and washers to the antenna", gap(Part.makeCompound([sscrews, swashers]), ant), 5.0)
     bm = P.load("base")
     n, a = bm.open_area()
     need("grille open area (old lid grille 381.8)", a, 381.7, unit="mm2")
@@ -225,6 +246,8 @@ def main(log):
              ("jst_plug_standin", P.jst_plug(), P.COL_CONN), ("ufl_plug_standin", P.ufl_plug(), P.COL_METAL),
              ("clamp_screws_standin", P.clamp_screws(), P.COL_METAL),
              ("clamp_washers_standin", P.clamp_washers(), P.COL_METAL),
+             ("speaker_screws_standin", P.spk_screws(), P.COL_METAL),
+             ("speaker_washers_standin", P.spk_washers(), P.COL_METAL),
              ("antenna_standin", P.antenna_fpc(), P.COL_ANT)]
     cut_save("assembly_section", items, board, P.half_space_beyond(P.AXIS, 1.0, 0.0, 0.0, -20, 60), log)
     # close-up wedge from 8 to 30 deg (cut through the clamp at 30 deg; holds the LED at 15 deg and its ring peg)
