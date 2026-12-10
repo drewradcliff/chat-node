@@ -10847,7 +10847,7 @@
 				)
 			)
 		)
-		(property "Value" "T3902"
+		(property "Value" "SPH0641LM4H-1"
 			(at 142.24 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10857,7 +10857,7 @@
 				)
 			)
 		)
-		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
+		(property "Footprint" "chat-node:Knowles_SPH0641LM4H-1_LGA-5_3.5x2.65mm"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10868,7 +10868,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10879,7 +10879,7 @@
 				)
 			)
 		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10890,7 +10890,7 @@
 				)
 			)
 		)
-		(property "MPN" "MMICT3902-00-012"
+		(property "MPN" "SPH0641LM4H-1"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10901,7 +10901,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK InvenSense"
+		(property "Manufacturer" "Knowles (Syntiant)"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10912,7 +10912,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3171752"
+		(property "LCSC" "C497724"
 			(at 133.35 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -14468,7 +14468,7 @@
 				)
 			)
 		)
-		(property "Value" "T3902"
+		(property "Value" "SPH0641LM4H-1"
 			(at 173.99 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14478,7 +14478,7 @@
 				)
 			)
 		)
-		(property "Footprint" "chat-node:TDK_T3902_LGA-5_3.5x2.65mm"
+		(property "Footprint" "chat-node:Knowles_SPH0641LM4H-1_LGA-5_3.5x2.65mm"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -14489,7 +14489,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -14500,7 +14500,7 @@
 				)
 			)
 		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -14511,7 +14511,7 @@
 				)
 			)
 		)
-		(property "MPN" "MMICT3902-00-012"
+		(property "MPN" "SPH0641LM4H-1"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -14522,7 +14522,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK InvenSense"
+		(property "Manufacturer" "Knowles (Syntiant)"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -14533,7 +14533,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3171752"
+		(property "LCSC" "C497724"
 			(at 165.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -17971,7 +17971,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Mechanical:Fiducial")
 		(lib_id "Mechanical:Fiducial")
 		(at 330.2 215.9 0)
 		(unit 1)
@@ -18007,6 +18006,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 330.2 215.9 0)
@@ -18232,7 +18236,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Mechanical:Fiducial")
 		(lib_id "Mechanical:Fiducial")
 		(at 330.2 203.2 0)
 		(unit 1)
@@ -18268,6 +18271,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 330.2 203.2 0)
@@ -18968,7 +18976,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Mechanical:Fiducial")
 		(lib_id "Mechanical:Fiducial")
 		(at 330.2 209.55 0)
 		(unit 1)
@@ -19004,6 +19011,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 330.2 209.55 0)
