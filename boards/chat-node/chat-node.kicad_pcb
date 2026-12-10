@@ -3702,7 +3702,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
 			(at 78.32 -121.405 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3715,7 +3715,7 @@
 				)
 			)
 		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
 			(at 78.32 -121.405 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3733,7 +3733,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "25c5484f-218c-4390-9d31-e4269648d203")
+			(uuid "d382fee4-96ea-41cf-9b86-c10f384ad962")
 			(effects
 				(font
 					(size 1 1)
@@ -3746,7 +3746,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7fed1bf3-380f-4500-aa2a-f2bdc915b8ee")
+			(uuid "b8c89837-894f-4226-8b87-8e3718f3a0b1")
 			(effects
 				(font
 					(size 1 1)
@@ -3759,7 +3759,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "eb09f686-8af0-4687-a9f8-d531d36e5f7e")
+			(uuid "05086d05-6ce4-4b99-8cd9-c5b8dbbe09d6")
 			(effects
 				(font
 					(size 1 1)
@@ -3772,7 +3772,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "10ccdb69-1cf9-4bfa-82fc-6a5a1d590b39")
+			(uuid "6b9274a8-b6cb-4b04-94b5-eb685bec23ff")
 			(effects
 				(font
 					(size 1 1)
@@ -3785,7 +3785,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "036bde14-be67-4812-b349-1274e9bb3734")
+			(uuid "6a33b390-6200-4698-b0aa-a6f627b419f1")
 			(effects
 				(font
 					(size 1 1)
@@ -3797,7 +3797,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff0ee5e9-e67f-4f54-9352-7d36d6979f32")
+			(uuid "e64f7499-5f92-4a9c-9d13-8d0ffc587694")
 			(effects
 				(font
 					(size 1 1)
@@ -3809,7 +3809,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ee9a9784-0742-43ba-bce0-0c4c136886a8")
+			(uuid "3362510a-6b40-4f17-855e-d3e39a114f3c")
 			(effects
 				(font
 					(size 1 1)
@@ -3821,12 +3821,6 @@
 		(path "/03448ddb-44ff-4c09-a6a0-1a9df33db475")
 		(sheetname "/")
 		(sheetfile "chat-node.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "5" "3" "2" "4" "1")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12614,7 +12608,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TDK InvenSense DS-000357 (T3902 datasheet v1.0)"
+		(property "Datasheet" "Knowles SPH0641LM4H-1 datasheet Rev D"
 			(at -78.32 78.33 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12627,7 +12621,7 @@
 				)
 			)
 		)
-		(property "Description" "PDM digital MEMS microphone, bottom port, 1.65-3.63 V, LGA-5 3.5x2.65 mm (TDK T3902; same pads and pinout as Knowles SPH0641LU4H-1)"
+		(property "Description" "PDM digital MEMS microphone, bottom port, 1.6-3.6 V, LGA-5 3.5x2.65 mm (Knowles/Syntiant SPH0641LM4H-1; same pads and pinout as the TDK T3902 it replaces)"
 			(at -78.32 78.33 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12645,7 +12639,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "55a27b48-f358-446a-88ec-d8879721fd78")
+			(uuid "18808fbe-6fe5-4ba9-bfb7-184f5e6d2bdd")
 			(effects
 				(font
 					(size 1 1)
@@ -12658,7 +12652,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "79116d95-0c16-49e2-bc01-5711694bccf7")
+			(uuid "ff4f2133-91b8-4733-ad81-94b49fc981a6")
 			(effects
 				(font
 					(size 1 1)
@@ -12671,7 +12665,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a9d10127-c4d5-4254-854d-05a109c7c918")
+			(uuid "6cb3cdd3-01a2-491c-9392-9089210fb393")
 			(effects
 				(font
 					(size 1 1)
@@ -12684,7 +12678,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5d43f2de-a257-4c51-a91d-6037e752753b")
+			(uuid "699b50d6-d190-40ed-9f54-76cdd1a78a0f")
 			(effects
 				(font
 					(size 1 1)
@@ -12697,7 +12691,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cde63d64-9447-4efa-ae10-8b6eacf61b46")
+			(uuid "3f678fd1-eca6-4291-bf95-2967c50df8de")
 			(effects
 				(font
 					(size 1 1)
@@ -12709,7 +12703,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c8a22e8b-47cc-45d3-8fe8-7c9ffd94aa24")
+			(uuid "3ceee52f-bbe2-4176-b6da-318bcb7d908c")
 			(effects
 				(font
 					(size 1 1)
@@ -12721,7 +12715,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f7ed92d3-e649-4ba6-b2d1-da9b1d63d76f")
+			(uuid "9ea97901-dd2d-43d7-9bac-aa0cc503cde3")
 			(effects
 				(font
 					(size 1 1)
@@ -12733,12 +12727,6 @@
 		(path "/45641a67-9eb6-4237-91c5-2cb864a9d281")
 		(sheetname "/")
 		(sheetfile "chat-node.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "5" "3" "2" "4" "1")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
