@@ -69,7 +69,7 @@ rubber bumpers). Three printed parts, nothing moves:
 | Part | Print | What it does |
 |---|---|---|
 | `shell` | MJF PA12, black | Wall and lid in one piece: ring groove, centre dish and - / + marks, two microphone ports, board clamps, USB-C opening, antenna seat |
-| `base` | MJF PA12, black | Holds the speaker cone-down over a grille, three feet, clicks onto the shell (no screws) |
+| `base` | MJF PA12, black | Holds the speaker cone-down over a grille (three screws with washers), three feet, clicks onto the shell (no screws) |
 | `ring` | SLA clear resin, translucent | Light ring over the twelve LEDs, flush with the lid; twist-locks into the lid and is held by the board |
 
 The speaker fires down through the base and the sound leaves sideways under the rim. The whole cavity is the
@@ -96,7 +96,7 @@ KiCad 10.0 can open.
 | Speaker | Same Sky CMS-4017-34SP (40 mm, 4 ohm, 3 W, solder tabs) |
 | Speaker lead | 2-pin JST PH plug on about 80 mm of wire, soldered to the speaker tabs |
 | Antenna | MyAntenna AIWF022: flexible 40 x 8 mm stick-on 2.4 GHz antenna with a 110 mm U.FL (IPEX 1) lead |
-| Board screws | 3x M2 x 4 thread-forming pan head, each with a DIN 9021 M2 washer (2.2 x 6 x 0.5 mm) |
+| Screws | 6x M2 x 4 thread-forming pan head, each with a DIN 9021 M2 washer (2.2 x 6 x 0.5 mm): three hold the board, three hold the speaker |
 | Speaker gasket | Foam ring, inner 36 / outer 38.8 mm, 1.0 mm thick |
 | Microphone gaskets | 2x adhesive foam ring, inner 1.6 / outer 3.6 mm, 0.5 mm thick |
 | Feet | 3x stick-on rubber bumpers, 8 mm, about 2.2 mm tall |
@@ -110,8 +110,9 @@ KiCad 10.0 can open.
 4. Lower the board in, component side toward you, USB socket toward its opening, notches over the three
    bosses. Fasten it with the three M2 screws and washers.
 5. Stick the antenna into its seat on the inside of the wall and plug its lead into the module.
-6. Put the foam gasket in the ring on the base and snap the speaker in, cone toward the grille. Plug the
-   lead into the speaker connector.
+6. Put the foam gasket in the ring on the base and set the speaker on it, cone toward the grille, turned so
+   its solder tabs sit in the widest gap between the screw posts. Fasten it with three M2 screws and washers,
+   snug only: each washer laps the speaker's rim. Plug the lead into the speaker connector.
 7. Push the base on until it clicks, then stick the three bumpers on the feet.
 
 Flashing, provisioning and the bring-up tests (LED ring, touch pads, speaker tone, both microphones, loopback,
@@ -126,6 +127,8 @@ at the front left. Only BOOT is labelled on the board.
   the microphone ports.
 - The clamp bosses (3.6 mm) sit in the board's 2.0 mm-radius notches with 0.2 mm of clearance all round. That
   passes the fit check but is the tightest fit in the enclosure: try it on the test print before ordering.
+- The speaker screws' washers lap the speaker's rim by 1.0 mm and pass 0.5 mm from its basket, by the
+  datasheet's dimensions. Try this with the real speaker in a printed base before ordering the nylon parts.
 - Untested until a real unit exists: touch through 2.1 to 2.5 mm of nylon (the left microphone's data line and
   a 3.3 V trace pass under the volume pads on the other layer), Wi-Fi with the antenna on the curved wall,
   and whether talking over the assistant works without tripping on its own voice.
